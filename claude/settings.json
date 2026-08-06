@@ -26,7 +26,7 @@
     ],
     "deny": []
   },
-  "model": "sonnet",
+  "model": "fable",
   "statusLine": {
     "type": "command",
     "command": "bash \"$HOME/.dotfiles/bin/kol-statusline\""
