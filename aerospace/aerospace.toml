@@ -360,7 +360,7 @@ run = "move-node-to-workspace B"
 
 [[on-window-detected]]
 if.app-id = 'org.mozilla.firefoxdeveloperedition'
-run = "move-node-to-workspace B"
+run = "layout floating"
 
 
 # P for graphic editors

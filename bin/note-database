@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# note-database — alias of `note database` (bin/note owns the engine).
+exec "$HOME/.dotfiles/bin/note" database "$@"

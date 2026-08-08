@@ -86,6 +86,7 @@ brew "uv"          # Fast Python project/dep/version manager (+ uvx tool runner)
                    #   uv-tool-managed (run per machine): emoji-fzf — fzf emoji picker, `emo` function in shell/.zshrc
 brew "jq"          # Command-line JSON processor
 brew "yq"          # Command-line YAML/JSON processor (jq for YAML; reads .md frontmatter — au-tag.sh)
+brew "duckdb"      # In-process analytical SQL — queries JSON/CSV/parquet in place, no server; feeds sqlit via bin/vault-db; docs/documentation/04-dev-languages/16-duckdb.md
 brew "gh"          # GitHub CLI — PRs/issues/releases/CI + `gh api`; docs/documentation/04-dev-languages/12-gh.md
 brew "lazygit"     # Git TUI — stage hunks, commit, branch, rebase, stash, resolve conflicts from a keyboard UI; tmux popup on prefix C-g; docs/documentation/04-dev-languages/15-lazygit.md
 

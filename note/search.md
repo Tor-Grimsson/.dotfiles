@@ -1,0 +1,81 @@
+# search — explainer notes
+
+Filter: `note-search <word …>` · which tool finds WHAT, and how they compose.
+Four tools, four jobs — most "I can't find it" moments are the right query
+in the wrong tool.
+
+## the map — who finds what
+
+Each tool answers ONE question. Reaching for fzf to *find* something, or rg
+to find a *file*, is the mismatch that makes search feel weak.
+
+| tool  | answers                                  |
+|-------|------------------------------------------|
+| fd    | "where is the FILE named …"              |
+| rg    | "which files CONTAIN the text …"         |
+| fzf   | "narrow THIS LIST as I type"             |
+| ugrep | rg's job, plus an interactive TUI (`-Q`) |
+
+fzf searches nothing — it filters a list that something else produced.
+That is why it composes with everything: any command that prints lines
+can feed it.
+
+## fd — files by name
+
+Fast tree walk, regex on the NAME, gitignore-aware by default.
+
+| you type        | you get                             |
+|-----------------|-------------------------------------|
+| fd conf         | every path with "conf" in the name  |
+| fd -e md        | every .md file                      |
+| fd -e md yazi   | .md files with "yazi" in the name   |
+| fd -H           | include hidden files                |
+| fd -t d lobby   | directories only                    |
+| fd -e jpg -x du -h {} | run a command per hit         |
+
+## rg — text inside files
+
+Fast content grep, gitignore-aware, line numbers on by default.
+
+| you type          | you get                             |
+|-------------------|-------------------------------------|
+| rg popup          | matching lines, grouped by file     |
+| rg -i popup       | case-insensitive                    |
+| rg -l popup       | file NAMES only — feeds fzf well    |
+| rg -t md popup    | only in markdown files              |
+| rg -F 'a->b'      | literal string, no regex            |
+| rg -C3 popup      | 3 lines of context around each hit  |
+
+ugrep flags · regex syntax · the `-Q` TUI: `ref-grep`
+
+## fzf — the three shell keys
+
+Wired in `.zshrc` via `source <(fzf --zsh)` — these work at any prompt.
+History is SPLIT on purpose: Ctrl-R is fzf, Ctrl-P / Shift-Up is atuin.
+
+| keys      | does                                   |
+|-----------|----------------------------------------|
+| Ctrl-R    | fuzzy history search                   |
+| Ctrl-T    | fuzzy file pick → paste onto the line  |
+| Alt-C     | fuzzy dir pick (tree preview) → cd     |
+| `**<Tab>` | fuzzy-complete a path in place         |
+
+Ctrl-T and Alt-C are fd-backed (`FZF_DEFAULT_COMMAND` in `.zshrc`), so
+they obey gitignore and include hidden files.
+
+## composing — pipes
+
+The pattern is always: producer | fzf | consumer. fd and rg -l are the
+producers; the shell substitution consumes the pick.
+
+[e] — as typed:
+
+```sh
+nvim $(fd -e md | fzf)
+nvim $(rg -l popup | fzf)
+brew list | fzf
+fd -t d | fzf | pbcopy
+```
+
+----
+doc: docs/documentation/02-file-management/INDEX.md

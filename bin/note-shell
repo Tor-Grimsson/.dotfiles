@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# note-shell — alias of `note shell` (bin/note owns the engine).
+exec "$HOME/.dotfiles/bin/note" shell "$@"

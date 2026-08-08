@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# notes — explainer cards: what a thing MEANS, filtered by words in section titles.
+# note — explainer cards (renamed from `notes` 2026-08-06): what a thing MEANS, filtered by words in section titles.
 #
 # Sibling of `ref` (bin/ref): a separate ENGINE, not a separate format. ref cards
-# document what a TOOL does; notes cards explain what a thing MEANS. **The dialect
+# document what a TOOL does (keybinds, steps); note cards explain SYSTEMS — what a thing MEANS. **The dialect
 # is the same one** — /ref-admin is the arbiter for both, and `ref --lint` checks
-# notes/*.md alongside ref/*.md. Prose lives in the paragraphs around the table,
+# note/*.md alongside ref/*.md. Prose lives in the paragraphs around the table,
 # never inside a cell, exactly as ref/yazi.md already does it.
-# (Exempting notes from the dialect was tried on 2026-08-04 and reversed the next
+# (Exempting this family from the dialect was tried on 2026-08-04 and reversed the next
 # day: two ways to express the same thing always drift.)
 #
-#   notes                    list the cards
-#   notes shell [word …]     read a card, narrowed   (alias: notes-shell)
-#   notes shell --help       that card's section list
+#   note                     list the cards
+#   note shell [word …]      read a card, narrowed   (alias: note-shell)
+#   note shell --help        that card's section list
 #
-# One flat .md per card in ~/.dotfiles/notes/. Hand-kept — edit the card.
+# One flat .md per card in ~/.dotfiles/note/. Hand-kept — edit the card.
 set -euo pipefail
 
 dot="$HOME/.dotfiles"
-dir="$dot/notes"
+dir="$dot/note"
 
 # No hardcoded registry: the directory IS the list. bin/ref carries a card_list()
 # that drifted seven cards behind before `ref --cards` was added to read it — this
@@ -37,7 +37,12 @@ card_list() {
 # CLICOLOR_FORCE — glow strips colour on a non-TTY, which the pipe above makes it.
 show() {
   if command -v glow >/dev/null; then
-    CLICOLOR_FORCE=1 glow -s "$dot/ref/glow-style.json" -w "$(tput cols 2>/dev/null || echo 100)" | cat
+    # /dev/tty, not `tput cols` — tput inside a pipeline finds no tty and
+    # answers 80, which hard-wraps in a narrower pane. Same fix as bin/ref.
+    local cols
+    cols=$( { stty size </dev/tty 2>/dev/null || echo '0 0'; } | awk '{print $2}' )
+    [ "${cols:-0}" -gt 0 ] 2>/dev/null || cols=${COLUMNS:-80}
+    CLICOLOR_FORCE=1 glow -s "$dot/ref/glow-style.json" -w "$cols" | cat
   else
     bat --language md --style plain --paging=never
   fi
@@ -45,16 +50,16 @@ show() {
 
 usage() {
   {
-    printf '# notes — explainer cards\n\n'
+    printf '# note — explainer cards\n\n'
     printf 'What a thing MEANS. Sibling of `ref`, which documents what a tool DOES.\n\n'
     printf '| you type | you get |\n|---|---|\n'
-    printf '| `notes-<card>` | the whole card |\n'
-    printf '| `notes-<card> <word>` | only sections whose title has that word |\n'
-    printf '| `notes-<card> <word> <word>` | only titles containing BOTH |\n'
-    printf '| `notes-<card> --help` | that card'"'"'s section list |\n\n'
+    printf '| `note-<card>` | the whole card |\n'
+    printf '| `note-<card> <word>` | only sections whose title has that word |\n'
+    printf '| `note-<card> <word> <word>` | only titles containing BOTH |\n'
+    printf '| `note-<card> --help` | that card'"'"'s section list |\n\n'
     printf '## Cards\n\n'
     card_list | sed 's/^/- /'
-    printf '\nData: `~/.dotfiles/notes/<card>.md` · one `bin/notes-<card>` alias each.\n'
+    printf '\nData: `~/.dotfiles/note/<card>.md` · one `bin/note-<card>` alias each.\n'
   } | show
 }
 
@@ -65,11 +70,11 @@ esac
 
 card="$1"; shift
 data="$dir/$card.md"
-[ -f "$data" ] || { printf 'notes: no card "%s" — try: %s\n' "$card" "$(card_list | tr '\n' ' ')" >&2; exit 1; }
+[ -f "$data" ] || { printf 'note: no card "%s" — try: %s\n' "$card" "$(card_list | tr '\n' ' ')" >&2; exit 1; }
 
 case "${1:-}" in
   -h|--help)
-    { printf '# notes-%s\n\n`%s`\n\n## Sections\n\n' "$card" "${data/#$HOME/~}"
+    { printf '# note-%s\n\n`%s`\n\n## Sections\n\n' "$card" "${data/#$HOME/~}"
       grep '^## ' "$data" | sed 's/^## /- /'; } | show
     exit 0 ;;
 esac
@@ -86,6 +91,6 @@ out=$(awk -v tags="$*" '
 if [ -n "$out" ]; then
   printf '%s\n' "$out" | show
 else
-  printf 'notes: nothing tagged "%s" in %s\n' "$*" "$card" >&2
+  printf 'note: nothing tagged "%s" in %s\n' "$*" "$card" >&2
   exit 1
 fi

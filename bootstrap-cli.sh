@@ -82,6 +82,10 @@ if command -v pipx >/dev/null 2>&1; then
 fi
 if command -v uv >/dev/null 2>&1; then
   uv tool install llm --with llm-anthropic || note_fail "uv: llm"        # terminal LLM client + Claude plugin — docs/documentation/04-dev-languages/09-llm.md
+  uv tool install kanban-tui || note_fail "uv: kanban-tui"               # terminal kanban board (`ktui`)
+  uv tool install emoji-fzf || note_fail "uv: emoji-fzf"                 # the zshrc `emo` picker's data + fuzzy index
+  uv tool install fonttools || note_fail "uv: fonttools"                 # glyph-level font work — cmap scans, outline extraction
+  uv tool install sqlit-tui || note_fail "uv: sqlit"                     # SQL database TUI — 30+ engines incl. sqlite/duckdb/postgres
 fi
 
 # ── Shell + git symlinks ──────────────────────────────────────────────────────

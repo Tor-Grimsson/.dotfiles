@@ -72,5 +72,19 @@ jump to a saved path — tmux bookmarks: `ref-tmux bookmark`
 
 [e] where they live · `~/.dotfiles/shell/functions/paths.zsh`
 
+## lsof — ports
+
+what is LISTENING and who owns a port — stray dev servers, mostly
+
+| you type                    | you get                     |
+|-----------------------------|-----------------------------|
+| lsof -iTCP -sTCP:LISTEN -nP | every listening port + PID  |
+| lsof -i :3000               | who holds port 3000         |
+| lsof -ti :3000              | just the PID — pipeable     |
+| kill $(lsof -ti :3000)      | stop whatever owns 3000     |
+
+`-nP` skips DNS and port-name lookups — without it lsof stalls and
+prints `http-alt` where you expect `8080`
+
 ----
 doc: docs/documentation/01-shell-terminal/28-zsh-vi-mode.md

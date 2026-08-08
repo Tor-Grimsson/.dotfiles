@@ -2,8 +2,8 @@
 title: Dev Languages & Tooling
 type: index
 status: active
-updated: 2026-08-05
-description: Language runtimes, package managers, editors, the container engine, and the terminal LLM client that make up the local development environment. Git tooling now lives in its own category.
+updated: 2026-08-06
+description: Language runtimes, package managers, editors, the container engine, the terminal LLM client, and the SQL TUI (sqlit) that make up the local development environment. Git tooling now lives in its own category.
 tags:
   - domain/dev
 ---
@@ -24,6 +24,8 @@ The runtimes, package managers, editors, and container tooling this machine deve
 | [[13-framer-agent|framer-agent]] | Framer's official external-agent bridge — two skills giving Claude Code direct access to a Framer project's canvas, CMS and analytics. No MCP server. |
 | [[12-ponytail|ponytail]] | Claude Code plugin that forces the laziest working solution — an over-engineering reviewer with six /ponytail-* skills. |
 | [[14-figma-mcp|Figma MCP server]] | Figma's official MCP server — reads design context and writes native layers since Code to Canvas. **Not installed here**; doc is the decision record. |
+| [[15-sqlit|sqlit]] | Terminal UI for SQL databases — 28 engines (SQLite, DuckDB, Postgres, …) in one keyboard-driven client, plus a headless `query` subcommand. uv-installed. |
+| [[16-duckdb|DuckDB]] | In-process analytical SQL — one binary, no server; queries JSON/CSV/parquet in place. Feeds sqlit via `bin/vault-db`. |
 
 ## Guides
 - [[11-neovim-cheatsheet|Neovim cheatsheet (beginner)]] — zero-assumptions reference for writing and navigating text in [[03-neovim|Neovim]]: modes, movement, editing, search/replace, panic button.

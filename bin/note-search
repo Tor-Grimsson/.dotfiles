@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# note-search — alias of `note search` (bin/note owns the engine).
+exec "$HOME/.dotfiles/bin/note" search "$@"

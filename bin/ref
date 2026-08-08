@@ -59,7 +59,15 @@ show() {
     # so. A pager draws on the alternate screen — quitting ERASES the card; piping
     # through cat means no TTY, so no pager can engage and the print stays in the
     # scrollback. CLICOLOR_FORCE=1 because glow also strips color on a non-TTY.
-    CLICOLOR_FORCE=1 glow -s "$dot/ref/glow-style.json" -w "$(tput cols 2>/dev/null || echo 100)" | cat
+    # Width comes from /dev/tty, NOT `tput cols`: inside this pipeline stdout is
+    # a pipe, tput finds no tty and silently answers 80 — glow then renders 80
+    # columns into a narrower pane and the terminal hard-wraps every line
+    # (margins gone, table borders split — the iMac break of 2026-08-06).
+    # stty on /dev/tty reads the real pane whatever stdout is.
+    local cols
+    cols=$( { stty size </dev/tty 2>/dev/null || echo '0 0'; } | awk '{print $2}' )
+    [ "${cols:-0}" -gt 0 ] 2>/dev/null || cols=${COLUMNS:-80}
+    CLICOLOR_FORCE=1 glow -s "$dot/ref/glow-style.json" -w "$cols" | cat
   else
     bat --language md --style plain --paging=never
   fi
@@ -85,6 +93,7 @@ Glow-rendered tables. One card per subject, narrowed by section-title words.
 |                     |                                                |
 | `ref-bingo --help`  | that card's own section list                   |
 | `ref --lint`        | check every card against the dialect           |
+| `ref --grep <word>` | every section, any card, whose TEXT has it     |
 
 Words NARROW, they don't drill — every word is matched against the same
 section title, case-insensitive, substring. Cards have no subsections.
@@ -152,10 +161,10 @@ EOF
 card_lint() {
   local files=""
   for c in $(card_list); do files="$files $(card_def "$c" | cut -d'|' -f1)"; done
-  # notes/ cards too — same arbiter of layout and structure, different content.
+  # note/ cards too — same arbiter of layout and structure, different content.
   # A second dialect would be a second way to express the same thing, and those
-  # always drift. bin/notes is a separate ENGINE, not a separate format.
-  for f in "$dot"/notes/*.md; do [ -e "$f" ] && files="$files $f"; done
+  # always drift. bin/note is a separate ENGINE, not a separate format.
+  for f in "$dot"/note/*.md; do [ -e "$f" ] && files="$files $f"; done
   python3 - "$dot" $files <<'PY'
 import os, re, sys
 
@@ -212,10 +221,36 @@ sys.exit(bad)
 PY
 }
 
+# ── content grep ────────────────────────────────────────────────────────────
+# ref --grep <word …> — "card<TAB>section title" for every section whose text
+# (title + body) contains ALL the words, case-insensitive, literal. Lives in
+# the engine because only card_def knows card → file; bin/ref-pick calls it as
+# the typed-query fallback (same --print-query pattern as bin/llm-pick).
+ref_grep() {
+  local c file
+  for c in $(card_list); do
+    file=$(card_def "$c" | cut -d'|' -f1)
+    [ -f "$file" ] || continue
+    awk -v card="$c" -v q="$1" '
+      BEGIN { nq = split(tolower(q), want, " ") }
+      function flush(  hay, ok, i) {
+        if (sec == "") return
+        hay = tolower(sec "\n" body); ok = 1
+        for (i = 1; i <= nq; i++) if (index(hay, want[i]) == 0) ok = 0
+        if (ok) print card "\t" sec
+      }
+      /^## / { flush(); sec = $0; sub(/^## /, "", sec); gsub(/#/, "", sec); body = ""; next }
+      { body = body "\n" $0 }
+      END { flush() }
+    ' "$file"
+  done
+}
+
 case "${1:-}" in
   ""|-h|--help) usage; exit 0 ;;
   --cards)      card_list; exit 0 ;;   # machine-readable; bin/ref-pick reads this
   --lint)       card_lint; exit $? ;;  # dialect check across every card
+  --grep)       shift; ref_grep "$*"; exit 0 ;;  # content search; ref-pick's fallback
 esac
 
 card="$1"; shift

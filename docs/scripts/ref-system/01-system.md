@@ -33,7 +33,7 @@ ref keys tmux popover   # same as `keys tmux popover`
 ref-pick                # interactive: pick a card, pick a section, read it
 ```
 
-In tmux, **Prefix + Ctrl+F** opens `ref-pick` in a popup — fuzzy-pick at both levels, Enter drills in, Esc walks out.
+In tmux, **Prefix + Ctrl+F** opens `ref-pick` in a popup — fuzzy-pick at both levels, Enter drills in, Esc walks out. A query matching no card name falls through to `ref --grep <word …>` (content search — every section, any card, whose text carries all the words), so "pop" lands on tmux's popup sections instead of a dead 0/21.
 `ref-<card> --help` prints the card's data path + live section list (pulled from the data file, never stale).
 
 ## The pipeline
@@ -58,15 +58,15 @@ In tmux, **Prefix + Ctrl+F** opens `ref-pick` in a popup — fuzzy-pick at both 
 
 The `keys` pattern (one concern, flat tagged data, zero prose) proved the most-used shell utility — worth systematising. One dispatcher owns the engine; each new reference costs a data file plus a registry line, not a new script.
 
-## The sibling family — `notes` (2026-08-05)
+## The sibling family — `note` (2026-08-05, renamed from `notes` 2026-08-06)
 
-`bin/notes` + `notes/*.md` + `notes-<card>` is a **second engine, not a second format**. ref cards say what a *tool does*; notes cards explain what a thing *means*. The dialect in [[02-cards|02 — cards]] governs both, `ref --lint` checks `notes/*.md` alongside `ref/*.md`, and `~/.claude/skills/ref-admin` is the arbiter for either.
+`bin/note` + `note/*.md` + `note-<card>` is a **second engine, not a second format**. ref cards say what a *tool does* — keybinds and steps; note cards explain *systems* — what a thing means. The dialect in [[02-cards|02 — cards]] governs both, `ref --lint` checks `note/*.md` alongside `ref/*.md`, and `~/.claude/skills/ref-admin` is the arbiter for either.
 
-Notes was briefly built *exempt* from the dialect on the grounds that a 46-char cell suits keybinds and not prose. Wrong call, reversed the next day: prose belongs in the paragraphs around the table, exactly as `ref/yazi.md` already does it. Two ways to express the same thing always drift — the reason is recorded in `card_lint()` itself so the next family hits it before writing a file. Own record: [[notes-system|notes system]].
+Notes was briefly built *exempt* from the dialect on the grounds that a 46-char cell suits keybinds and not prose. Wrong call, reversed the next day: prose belongs in the paragraphs around the table, exactly as `ref/yazi.md` already does it. Two ways to express the same thing always drift — the reason is recorded in `card_lint()` itself so the next family hits it before writing a file. Own record: [[note-system|note system]].
 
 ## Adding a card
 
-Five edits for a **ref** card, **two** for a notes card — and the easiest to miss is `card_list()`, because a card omitted there still prints fine by name while being invisible to `ref --cards` and therefore to `ref-pick`. A notes card has no registry at all: `bin/notes` reads the directory.
+Five edits for a **ref** card, **two** for a note card — and the easiest to miss is `card_list()`, because a card omitted there still prints fine by name while being invisible to `ref --cards` and therefore to `ref-pick`. A note card has no registry at all: `bin/note` reads the directory.
 
 1. Drop a table-dialect `.md` in `ref/` — natural `## ` titles carrying the filter words, tables with NO per-row spacers, cells under 46 characters ([[02-cards|02]] for the rules; **`ref --lint` checks all of it**).
 2. Add the name to `card_list()` in `bin/ref`, alphabetically — this is what `ref --cards` and `bin/ref-pick` read.

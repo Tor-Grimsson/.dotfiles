@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# pad — an nvim scratchpad that never needs saving. Opens BOTH pages as tabs:
+# pad (~/.cache/pad.md, your notes) and plan (~/.cache/plan.md, the agent-kept
+# checkbox status page). Autosaves on every change; close it like any nvim.
+# Its own look: bg one step darker than the theme, line numbers, 2-cell left
+# margin, a blank top-padding row, two clean tabs up top, tool + date in the
+# message line below. Normal line height — a terminal row is the line.
+#
+#   pad              open both tabs, pad focused (gt / click switches)
+#   pad plan         same, plan tab focused
+#   pad [plan] -s    print that page to the terminal
+#   pad [plan] --path  print that page's file path
+#
+# Agents read both files live — say "check the pad" / "check the plan".
+set -euo pipefail
+padf="$HOME/.cache/pad.md"; planf="$HOME/.cache/plan.md"
+name="pad"; file="$padf"; focus=1
+if [ "${1:-}" = "plan" ]; then name="plan"; file="$planf"; focus=2; shift; fi
+
+case "${1:-}" in
+  -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -s|--show) cat "$file" 2>/dev/null || echo "$name: empty"; exit 0 ;;
+  --path)    printf '%s\n' "$file"; exit 0 ;;
+esac
+
+# -c runs after the user config, so these win over lualine/bufferline/theme.
+# tabline= resets bufferline's takeover to nvim's default tab-page bar (two
+# tabs, clickable); winbar of one space is the top padding row; foldcolumn=2
+# painted in the pad bg is the left margin; eob:space kills the ~ column.
+# nvim hard-caps -c at 10 — hit at 11 on 2026-08-06 ("Too many -c command
+# arguments"), so these stay consolidated. Count before adding one.
+exec nvim -p \
+  -c 'set laststatus=0 showtabline=2 tabline= noruler noshowcmd signcolumn=no number norelativenumber cursorline foldcolumn=2 wrap linebreak winbar=\ ' \
+  -c 'set fillchars=eob:\ ,fold:\ ' \
+  -c 'hi Normal guibg=#161616 ctermbg=234 | hi NormalNC guibg=#161616 ctermbg=234 | hi EndOfBuffer guibg=#161616 ctermbg=234 | hi MsgArea guibg=#161616 ctermbg=234 | hi FoldColumn guibg=#161616 ctermbg=234 | hi WinBar guibg=#161616 | hi WinBarNC guibg=#161616 | hi TabLine guibg=#161616 guifg=#6a6a6a | hi TabLineFill guibg=#161616 | hi TabLineSel guibg=#1e1e1e guifg=#c0c0c0 | hi LineNr guifg=#4d4d4d guibg=#161616 | hi CursorLine guibg=#1e1e1e ctermbg=235 | hi CursorLineNr guifg=#9a9a9a guibg=#1e1e1e' \
+  -c 'autocmd TextChanged,TextChangedI * silent! update' \
+  -c "exe 'normal! G' | tabnext $focus | redraw | echo \"$name — \" . strftime('%Y-%m-%d %H:%M')" \
+  "$padf" "$planf"

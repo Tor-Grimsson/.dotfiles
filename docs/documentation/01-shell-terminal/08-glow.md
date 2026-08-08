@@ -57,7 +57,9 @@ width: 100      # word-wrap column (0 = off)
 pager: true     # always page → `glow file.md` becomes scrollable (q to quit)
 ```
 
-`pager: true` is the best default — every `glow file.md` opens as a clean scrollable reader, no `-p` needed. To version-control it, drop `glow.yml` in the repo and symlink it to that path via `bootstrap.sh`.
+`pager: true` is the best default — every `glow file.md` opens as a clean scrollable reader, no `-p` needed. To version-control it, drop `glow.yml` in the repo and symlink it to that path via `bootstrap-cli.sh` (which does exactly this).
+
+**Gotcha — the path is the only path.** A `~/.config/glow/glow.yml` is **silently ignored** on macOS: glow reads `~/Library/Preferences/glow/` and nothing else (unless `XDG_CONFIG_HOME` is set, which this setup doesn't). The iMac ran glow configless for weeks this way (found 2026-08-06) — a hand-made `~/.config/glow` symlink sat there looking correct while glow never opened it. Fix: `mkdir -p ~/Library/Preferences/glow && ln -sf ~/.dotfiles/glow/glow.yml ~/Library/Preferences/glow/glow.yml`.
 
 ## Open a .md from Finder
 
@@ -90,4 +92,4 @@ What the MBP reconcile got right, what it missed, and what remains open:
 Update this section when the chain works end-to-end.
 
 ## Future use
-Pipe rendered docs (`glow doc.md | less -R`), set a default style/width via `~/.config/glow/glow.yml`. Note: terminals can't show images, so embedded `![]()` images render as nothing — text-only. (yazi's `.md` previewer is now [[15-mdcat|mdcat]], not glow — glow stays for scripts + the "Open in glow" Quick Action.)
+Pipe rendered docs (`glow doc.md | less -R`), set a default style/width via `~/Library/Preferences/glow/glow.yml` (the only path glow reads — see Config). Note: terminals can't show images, so embedded `![]()` images render as nothing — text-only. (yazi's `.md` previewer is now [[15-mdcat|mdcat]], not glow — glow stays for scripts + the "Open in glow" Quick Action.)

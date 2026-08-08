@@ -92,6 +92,9 @@ Both manage Python, different jobs — they overlap only at "run a CLI tool".
 
 `uv tool` / `uvx` does exactly what pipx does. **uv is the modern superset** — recommend consolidating onto uv and migrating pipx tools (`pipx list` → reinstall via `uv tool install`), then dropping pipx. Kept both for now to avoid breaking muscle memory.
 
+### The install lanes (2026-08-06)
+Five lanes deliver tools; each records itself differently. brew — the two brewfiles. pipx/uv CLIs — `bootstrap-cli.sh` (edge-tts; llm, kanban-tui, emoji-fzf, fonttools, sqlit-tui). TPM — tmux plugins, `tmux/.tmux.conf` § 5. **ya pkg** — yazi plugins/flavors, pinned in `yazi/package.toml` *and* the plugin code is repo-tracked in `yazi/plugins/`, so a pull delivers them without running `ya pkg`. Claude Code plugins — self-track into `claude/settings.json` on install. A dependency that arrives outside these five is untracked drift — the potrace case (2026-08-05).
+
 **4th variant found 2026-06-05: miniconda on the MBP** (`/opt/miniconda3`, installed outside brew — not in the Brewfile). Its `conda init` block sits in the *shared* `shell/.zshrc`, so on the iMac the else-branch prepends a nonexistent `/opt/miniconda3/bin` to PATH on every shell. Recommendation: audit what actually uses conda on the MBP (`conda env list`); if nothing conda-specific (compiled DS stacks), uninstall it, let uv own Python end-to-end, and drop the init block from the shared zshrc. If it must stay, guard the block with `[ -d /opt/miniconda3 ]` so the iMac stops inheriting it.
 
 **5th variant found 2026-06-05: python.org framework 3.13 on the MBP** (`/Library/Frameworks/Python.framework/Versions/3.13`). Evidence: `~/.zprofile.pysave` — the python.org installer's backup; it appended its PATH block **through the bootstrap symlink into the tracked `shell/.zprofile`** (removed same day, along with a hardcoded `/opt/homebrew` brew-shellenv — now arch-guarded). Uninstall on the MBP:

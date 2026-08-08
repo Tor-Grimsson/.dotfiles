@@ -13,6 +13,7 @@ editing a card is written. The tmux prefix is `C-a`, so `pfx C-f` browses.
 | `ref <card> ping`   | same — `ref-<card>` is a wrapper       |
 | `ref-<card> --help` | that card's own section list           |
 | `ref --lint`        | check every card against the dialect   |
+| `ref --grep <w>`    | any card — sections whose TEXT has it  |
 
 words NARROW, they don't drill — every word is matched against the same
 section title, case-insensitive, substring. cards have no subsections.
@@ -27,6 +28,7 @@ don't hand-copy the list anywhere; these three print the live one
 | `ref --cards`  | just the names, one per line           |
 | `ref-pick`     | fzf-browse card → section → read       |
 | pfx C-f        | the same picker, in a tmux popup       |
+| no-card query  | Enter falls through to the grep        |
 
 ## ref — where it lives
 

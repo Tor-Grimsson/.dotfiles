@@ -40,13 +40,15 @@ git push -u origin main
 ----
 doc: docs/documentation/17-git/01-git.md
 
-## branch
+## branch — merge back
 
 | keys     | does                        |
 |----------|-----------------------------|
 | create   | git switch -c NAME          |
 | publish  | git push -u origin NAME     |
 | back     | git switch main             |
+| merge    | git merge NAME — from main  |
+| ship     | git push                    |
 | list     | git branch                  |
 | delete   | git branch -d NAME          |
 
@@ -55,6 +57,14 @@ doc: docs/documentation/17-git/01-git.md
 ```sh
 git switch -c fix-topnav
 git push -u origin fix-topnav
+```
+
+[e] — done on the branch, fold it into main and ship:
+
+```sh
+git switch main
+git merge fix-topnav
+git push
 ```
 
 ----

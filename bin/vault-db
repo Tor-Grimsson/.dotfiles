@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# vault-db — build a DuckDB database from the docs/ vault's frontmatter.
+# One row per doc: path · shelf · category · title · type · status · updated ·
+# description · tags · words. Rebuilt from scratch on every run — derived
+# data, so it lives in ~/.cache, never in the repo.
+#
+#   vault-db [out.duckdb]     default: ~/.cache/vault.duckdb
+#   vault-db -h|--help
+#
+# Frontmatter is read with yq's --front-matter (the same mechanism au-tag.sh
+# uses), jq shapes the row, duckdb loads the NDJSON. No new parsers.
+set -euo pipefail
+dot="$HOME/.dotfiles"
+
+case "${1:-}" in
+  -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+esac
+
+out="${1:-$HOME/.cache/vault.duckdb}"
+json="$(mktemp)"; trap 'rm -f "$json"' EXIT
+
+{
+  cd "$dot/docs"
+  # fd skips hidden (.obsidian) by default; _* keeps _files/_assets out.
+  fd -e md --exclude '_*' | while IFS= read -r f; do
+    fm=$(yq --front-matter=extract -o json '.' "$f" 2>/dev/null) || fm='{}'
+    [ -n "$fm" ] || fm='{}'
+    jq -c --arg path "$f" --argjson words "$(wc -w < "$f" | tr -d ' ')" '
+      { path: $path,
+        shelf: ($path | split("/") | if length > 1 then .[0] else "(root)" end),
+        category: ($path | split("/") | if length > 2 then .[1] else "" end),
+        title: (.title // "" | tostring),
+        type: (.type // "" | tostring),
+        status: (.status // "" | tostring),
+        updated: (.updated // "" | tostring),
+        description: (.description // "" | tostring),
+        tags: ((.tags // []) | map(tostring)),
+        words: $words }' <<<"$fm"
+  done
+} > "$json"
+
+duckdb "$out" -c "create or replace table docs as select * from read_json_auto('$json', format='newline_delimited');"
+n=$(duckdb -noheader -list "$out" -c 'select count(*) from docs;')
+printf 'vault-db: %s docs -> %s\n' "$n" "$out"
+printf 'open:     sqlit --db-type duckdb --file-path %s\n' "$out"

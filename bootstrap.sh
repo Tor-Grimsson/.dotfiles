@@ -96,9 +96,9 @@ if [ -d "$DOT/tmuxinator" ]; then
   ln -sfn "$DOT/tmuxinator" "$HOME/.config/tmuxinator"
 fi
 
-# TUI file managers on trial (vifm · lf · xplr) — each config is ANSI-only or
-# style-free on purpose, so the terminal palette from kol-theme tints all three.
-for fm in vifm lf xplr; do
+# TUI file managers (vifm · lf · xplr on trial, broot in use) — each config is
+# ANSI-only or style-free on purpose, so the kol-theme terminal palette tints all.
+for fm in vifm lf xplr broot; do
   if [ -d "$DOT/$fm" ]; then
     mkdir -p "$HOME/.config"
     ln -sfn "$DOT/$fm" "$HOME/.config/$fm"
