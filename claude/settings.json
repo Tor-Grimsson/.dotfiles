@@ -27,14 +27,37 @@
     "deny": []
   },
   "model": "fable",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.dotfiles/claude/hooks/git-gate.sh\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.dotfiles/claude/hooks/goal-loop.sh\""
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
-    "command": "bash \"$HOME/.dotfiles/bin/kol-statusline\""
+    "command": "bash \"$HOME/.dotfiles/claude/hooks/statusline.sh\""
   },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "humpty@humpty": true,
+    "humpty@humpty": false,
     "figma@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
