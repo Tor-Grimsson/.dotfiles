@@ -10,14 +10,14 @@ sep=" $(printf '\033[2m\342\224\202\033[0m') "
 out=""
 add() { [ -n "$1" ] && out="${out:+$out$sep}$1"; }
 
-# ── ponytail mode badge — verbatim from the pre-humpty original (df-024 era) ─
+# ── ponytail mode badge — [UBU ROI], humpty yellow 214 (user, 2026-08-09) ────
 flag="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.ponytail-active"
 if [ -f "$flag" ]; then
   mode=$(head -n1 "$flag" | tr -d '[:space:]')
   if [ -z "$mode" ] || [ "$mode" = "full" ]; then
-    add "$(printf '\033[38;5;108m[PONYTAIL]\033[0m')"
+    add "$(printf '\033[38;5;214m[UBU ROI]\033[0m')"
   else
-    add "$(printf '\033[38;5;108m[PONYTAIL:%s]\033[0m' "$(printf '%s' "$mode" | tr '[:lower:]' '[:upper:]')")"
+    add "$(printf '\033[38;5;214m[UBU ROI:%s]\033[0m' "$(printf '%s' "$mode" | tr '[:lower:]' '[:upper:]')")"
   fi
 fi
 
