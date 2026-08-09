@@ -56,7 +56,6 @@
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
-    "humpty@humpty": false,
     "figma@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
@@ -64,12 +63,6 @@
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
-      }
-    },
-    "humpty": {
-      "source": {
-        "source": "github",
-        "repo": "Tor-Grimsson/ubu-roi"
       }
     }
   },
