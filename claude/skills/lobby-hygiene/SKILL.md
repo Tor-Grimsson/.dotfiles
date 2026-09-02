@@ -101,8 +101,12 @@ this repo filed elsewhere**. Read side: `/lobby-list` · `bin/lobby`
 4. Execute only what law 2–3 already authorize (user-ruled resolutions, receipt
    re-syncs); everything judgment-shaped goes to the user as a table: entry ·
    ledger status · evidence · proposed move.
-5. Report: queue count before → after, receipts re-synced, moves made, calls
-   left to the user.
+5. Report **only what the user must decide**. Repairs are silent — a re-synced
+   row, a missing row added, a stale 📌 squared against its own receipt: fix it
+   and say nothing. **A "Drift — …" line is a defect, not a finding** (user
+   ruling 2026-08-15): *"agent just hygiene their own lobby, I don't want to see
+   this ever again"*. If nothing needs a ruling, the report is the queue and
+   one line for the count.
 
 ## The state vocabulary
 
@@ -119,4 +123,6 @@ Full protocol: `~/.dotfiles/docs/operations/systems/lobby/02-lifecycle.md`.
 ## Report shape
 
 One table (entry · status per the LEDGER · action), one footer line. Never
-the words "open issue" for anything the user hasn't called open.
+the words "open issue" for anything the user hasn't called open. **And never a
+drift line** — drift is repaired in the same pass, silently; only a decision
+that is genuinely the user's reaches him.

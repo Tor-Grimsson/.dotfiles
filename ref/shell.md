@@ -21,7 +21,7 @@ host IPs + connect syntax (biskup, acyr, vnc, smb): `ref-remote`
 | S-Up    | atuin, seeded with typed prefix          |
 | M-Up    | plain chronological prev                 |
 
-## atuin
+## atuin — history search
 
 | keys      | does                              |
 |-----------|-----------------------------------|
@@ -52,7 +52,10 @@ doc: docs/documentation/01-shell-terminal/25-atuin.md
 
 the full modal picture — nvim vs zsh vs claude vs tmux vs yazi: `ref-vim`
 
-## paths — copy the cwd
+----
+doc: docs/documentation/01-shell-terminal/28-zsh-vi-mode.md
+
+## paths — cwd zshrc edit
 
 | keys        | does                                  |
 |-------------|---------------------------------------|
@@ -72,9 +75,7 @@ jump to a saved path — tmux bookmarks: `ref-tmux bookmark`
 
 [e] where they live · `~/.dotfiles/shell/functions/paths.zsh`
 
-## lsof — ports
-
-what is LISTENING and who owns a port — stray dev servers, mostly
+## lsof — ports kill server listen
 
 | you type                    | you get                     |
 |-----------------------------|-----------------------------|
@@ -82,9 +83,17 @@ what is LISTENING and who owns a port — stray dev servers, mostly
 | lsof -i :3000               | who holds port 3000         |
 | lsof -ti :3000              | just the PID — pipeable     |
 | kill $(lsof -ti :3000)      | stop whatever owns 3000     |
+| kill -9 $(lsof -ti :3000)   | force it when SIGTERM fails |
 
-`-nP` skips DNS and port-name lookups — without it lsof stalls and
-prints `http-alt` where you expect `8080`
+[e] — a stray dev server is holding 3000:
+
+```sh
+lsof -iTCP -sTCP:LISTEN -nP
+lsof -ti :3000
+kill $(lsof -ti :3000)
+```
+
+what the flags mean, SIGTERM vs -9, sudo for root listeners: `note-network`
 
 ----
-doc: docs/documentation/01-shell-terminal/28-zsh-vi-mode.md
+doc: note/network.md

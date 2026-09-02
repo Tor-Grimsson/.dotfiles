@@ -22,9 +22,11 @@ related:
 | **kol-ds-ui** | the design system — 15 published packages under `@kolkrabbi/*` (component · framework · icons · theme · content · store · dashboards · foundry · styleguide · workshop · brand · chess · media-client · scrape · brand-template), plus in-repo `showcase/` + `workbench/` that dogfood them | publishes to → website · chess · ds-fxr · its own showcase/workbench |
 | **kol-website** | the public site (`apps/web`) — the biggest package consumer, 10 of them | consumes ds-ui packages |
 | **kol-chess** | the chess app — and publishes `@kolkrabbi/kol-chess` back into the set | consumes 6 ds-ui packages · publishes 1 |
-| **kol-ds-fxr** | `editor.kolkrabbi.io` — the fx/editor surface | consumes 4 ds-ui packages |
+| **kol-fxr** | `editor.kolkrabbi.io` — the fx/editor surface (was `kol-ds-fxr`, renamed on disk; map caught up 2026-08-14) | consumes 4 ds-ui packages |
 | **kol-vault** | the personal Obsidian vault — markdown, not code; the law lives in `_system/_kol-rules/` | read by the desk widgets (`desk-notes.md`) |
 | **kol-glass** | the aggregator lens — owns nothing, symlinks every repo's `docs/` and `.kol/llm-memory/` into one vault | symlinks everything · `sync.sh` regenerates |
+| **kol-monitor** | `monitor.kolkrabbi.io` — the live monitoring surface | consumes ds-ui packages |
+| **kol-mirror** | the mirror surface | consumes ds-ui packages |
 
 ## kol-apps/ — the family (20 repos)
 
@@ -32,9 +34,11 @@ Clients, experiments and one-offs. No shared build; each is standalone. Names ar
 
 **Client work:** `kol-client-ac` · `kol-client-acyr-website` · `kol-client-aftra` · `kol-client-canalix` · `kol-client-canalix-contract` · `kol-client-kolkrabbi`.
 
-**Tools / experiments:** `kol-chrome-vcap` · `kol-docs` · `kol-docs-md` · `kol-docs-noter` · `kol-draw-3d` · `kol-editor-radar` · `kol-labs-single` · `kol-lightroom` · `kol-mirror` · `kol-modulator` · `kol-monitor` · `kol-radial` · `kol-svg-distress` · `kol-years`.
+**Tools / experiments:** `kol-chrome-vcap` · `kol-docs` · `kol-docs-md` · `kol-docs-noter` · `kol-draw-3d` · `kol-editor-radar` · `kol-labs-single` · `kol-lightroom` · `kol-modulator` · `kol-radial` · `kol-svg-distress` · `kol-years`.
 
-Live surfaces: `kol-monitor` → monitor.kolkrabbi.io · `kol-chrome-vcap` → vcap.kolkrabbi.io.
+Live surfaces: `kol-chrome-vcap` → vcap.kolkrabbi.io.
+
+`kol-mirror` and `kol-monitor` were listed here until 2026-08-14; both actually sit at **top level** on disk, so they have Top-level rows now.
 
 ## kol-dumpty/ — the agent stack (3 repos)
 
@@ -52,9 +56,9 @@ Live surfaces: `kol-monitor` → monitor.kolkrabbi.io · `kol-chrome-vcap` → v
 
 <!-- GENERATED: repo-map.sh --update — do not hand-edit below this line -->
 
-### Generated — the live estate (`repo-map.sh --update`, 2026-07-30)
+### Generated — the live estate (`repo-map.sh --update`, 2026-08-14)
 
-29 repos · 2 families
+30 repos · 2 families
 
 | repo | docs | .kol | memory | package |
 |---|---|---|---|---|
@@ -72,19 +76,20 @@ Live surfaces: `kol-monitor` → monitor.kolkrabbi.io · `kol-chrome-vcap` → v
 | `kol-apps/kol-editor-radar` | ✓ | · | · | ✓ |
 | `kol-apps/kol-labs-single` | ✓ | · | · | ✓ |
 | `kol-apps/kol-lightroom` | ✓ | · | · | ✓ |
-| `kol-apps/kol-mirror` | ✓ | · | · | ✓ |
 | `kol-apps/kol-modulator` | ✓ | · | · | ✓ |
-| `kol-apps/kol-monitor` | ✓ | · | · | ✓ |
 | `kol-apps/kol-radial` | ✓ | · | · | ✓ |
 | `kol-apps/kol-svg-distress` | ✓ | · | · | ✓ |
 | `kol-apps/kol-years` | ✓ | · | · | ✓ |
 | `kol-chess` | ✓ | ✓ | ✓ | ✓ |
-| `kol-ds-fxr` | ✓ | ✓ | · | ✓ |
 | `kol-ds-ui` | ✓ | ✓ | ✓ | ✓ |
 | `kol-dumpty/humpty` | ✓ | ✓ | · | · |
 | `kol-dumpty/jabberwocky` | ✓ | ✓ | · | · |
 | `kol-dumpty/memory-glass` | ✓ | ✓ | · | · |
+| `kol-dumpty/ubu-roi` | · | · | · | · |
+| `kol-fxr` | ✓ | ✓ | · | ✓ |
 | `kol-glass` | · | ✓ | · | · |
+| `kol-mirror` | ✓ | ✓ | · | ✓ |
+| `kol-monitor` | ✓ | ✓ | · | ✓ |
 | `kol-vault` | · | · | · | · |
 | `kol-website` | ✓ | ✓ | ✓ | ✓ |
 

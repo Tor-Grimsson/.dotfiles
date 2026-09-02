@@ -119,6 +119,20 @@ in: `i a o I A O` (see Modes) · out: `Esc` or `jk`
 
 yanks also land in the mac clipboard (`clipboard = unnamedplus`)
 
+## Undo · redo · repeat
+
+| keys         | does                                  |
+|--------------|---------------------------------------|
+| u            | undo the last change                  |
+| C-r          | redo                                  |
+| .            | repeat the last change                |
+| U            | undo every change on this line        |
+| :earlier 10m | rewind the buffer ten minutes         |
+| :later 10m   | roll it forward again                 |
+| :undolist    | every undo branch, with timestamps    |
+
+undo survives quitting — undofile keeps it, see `ref-recovery undo`
+
 ## Visual mode
 
 in: `v` chars · `V` lines · `C-v` block · out: `Esc`
@@ -179,7 +193,7 @@ the syntax composes: w write · q quit · a all · ! force —
 | delete a word          | daw                                   |
 | get out of anything    | Esc (insert: jk)                      |
 
-## Plugins — find & files
+## Plugins — search · grep · find & files
 
 | plugin    | keys               | does                                  |
 |-----------|--------------------|---------------------------------------|
@@ -206,7 +220,7 @@ the syntax composes: w write · q quit · a all · ! force —
 | gitsigns | `<leader>`hd hD  | diff · diff ~             |
 | lazygit  | `<leader>`lg     | the whole git TUI         |
 
-## Plugins — code intel
+## Plugins — lsp · code intel
 
 | plugin   | keys              | does                                |
 |----------|-------------------|-------------------------------------|
@@ -241,16 +255,11 @@ Every .md buffer gets these on open; nothing to enable.
 | wrap         | true — OVERRIDES the global wrap = false         |
 | textwidth    | 80                                               |
 
-the trigger is the FILETYPE, not the filename and not saving. A `:enew`
-notepad has ft="" so it gets nothing — `<leader>`md sets it and the whole
-ftplugin fires at once, unsaved. Same trick $EDITOR handoffs use: they mint
-a temp file WITH a .md extension so detection does it for them.
-
-treesitter parses it (markdown + markdown_inline). No md LSP (no marksman
-in mason) and no render/preview plugin — conceal is the whole prose view.
+the trigger is the FILETYPE — `<leader>`md sets it on an unsaved scratch buffer
 
 ----
 doc: nvim/after/ftplugin/markdown.lua
+doc: docs/documentation/04-dev-languages/10-neovim-config.md
 
 ## Plugins — editing power-ups
 
@@ -266,7 +275,7 @@ cross-listed in the mode sections — collected here per plugin:
 | treesitter | C-Space  Bksp     | grow / shrink selection by node      |
 | treesitter | ]n [n · ]N [N     | next/prev node · sibling (visual)    |
 
-## Plugins — workspace
+## Plugins — splits · tabs · session · workspace
 
 | plugin         | keys                  | does                             |
 |----------------|-----------------------|----------------------------------|

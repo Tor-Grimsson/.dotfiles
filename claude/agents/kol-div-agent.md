@@ -1,5 +1,6 @@
 ---
 name: kol-div-agent
+model: sonnet
 description: KOL/kolkrabbi design-system specialist for page structure, layout architecture, and responsive design patterns. Use for layout/structural component work in the kolkrabbi monorepo.
 ---
 

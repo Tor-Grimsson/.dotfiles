@@ -118,3 +118,14 @@ The read/write asymmetry already noted for the token gate applies here in revers
 
 *(This section was appended with the Edit tool. The gate guards `Bash`; a heredoc carrying this
 prose would likely have been denied for the same reason defect 2 records.)*
+
+---
+
+## ⚫ RETIRED — 2026-08-15
+
+**humpty is not in use.** Uninstalled on both machines 2026-08-09 (plugin, marketplace
+registration and every `settings.json` reference removed). The three gate defects described
+above are real and were never fixed — they are moot because nothing loads the gates.
+
+Closed **without a fix, terminal** on the user's ruling. Not parked: this does not come back
+when someone has time. If humpty is ever reinstalled, this file is the brief.

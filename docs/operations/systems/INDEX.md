@@ -56,6 +56,10 @@ its source doc, and this table's "where the thing lives" column stays true.
 first — `05` points into it.
 
 **Agent behaviour is NOT on this list** — it did not ship as a concept, it *moved*.
-Seven hooks, the statusline and 35 skills went to the humpty plugin on 2026-08-03;
-`claude/settings.json` no longer carries a `hooks` key. See `agent-system/INDEX.md`
-for which docs that superseded.
+Seven hooks, the statusline and 35 skills went to the humpty plugin on 2026-08-03.
+**Corrected 2026-08-24:** humpty was **uninstalled 2026-08-09**, so the behavioural
+hooks are quarantined in `_tmp/` and run nowhere — but `claude/settings.json` carries
+a `hooks` key again, holding a later set of six non-behavioural scripts
+(gates + lobby pipeline). Live table:
+`claude-harness/08-grants-and-gates.md`. See `agent-system/INDEX.md` for which docs
+the 2026-08-03 move superseded.

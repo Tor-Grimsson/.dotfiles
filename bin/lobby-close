@@ -1,0 +1,184 @@
+#!/usr/bin/env bash
+# lobby-close — close a ticket in one command: entry, ledger, receipt, done.
+#
+# The closer's steps 1–4 (docs/operations/systems/lobby/03-tooling.md) are
+# mechanical text assembly from slug + version + one paragraph of substance.
+# Hand-typing them meant writing the SAME paragraph twice — once into the entry,
+# once into the filer's receipt — and they drifted, when they got written at all.
+# Step 5 (tell the filer) needs judgment and stays an agent's job; this prints
+# who to message and stops.
+#
+# WRITES. Deliberately NOT a bin/lobby subcommand: that tool is read-only by law
+# ("open/closed/stale is the user's call") and stays that way. Registry comes
+# from `lobby --paths` — reused, never re-parsed, per that file's own warning.
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+lobby-close — close a lobby ticket: entry + ledger + the filer's receipt.
+
+USAGE
+  lobby-close <slug> <version> -m <substance> [options]
+
+  <slug>      entry basename, no .md (e.g. ShellHeaderFilterRefinements)
+  <version>   what shipped, cited as the close bar (e.g. kol-shell@0.1.2)
+  -m TEXT     the substance — what landed and why. Goes into BOTH sides
+              verbatim, which is the point: one paragraph, no drift.
+  -r TEXT     the filer's remainder (default: "bump <version>")
+  --from REPO override the filing repo (default: read from the entry)
+  --dry       print every change, write nothing
+  -h|--help   this help
+
+WHAT IT DOES
+  1. appends "## RESOLUTION — <date> · <version>" + TEXT to the entry
+  2. moves inbox/<slug>.md → done/<slug>.md, repointing the ledger link
+  3. flips the ledger row's state glyph to 🟢 and appends a History line
+  4. appends "## RETURNED — <date> · <version>" + TEXT + the remainder to the
+     FILING repo's outbox/<slug>.md
+  5. prints who to message — it does not message anyone
+
+WHAT IT WILL NOT DO
+  Guess. No entry, no receipt, or an unresolvable filer → it stops and says
+  which, rather than writing half a close.
+EOF
+}
+
+case "${1:-}" in -h|--help|'') usage; exit 0 ;; esac
+
+slug="$1"; shift
+version="${1:-}"; shift || true
+[ -n "$version" ] || { echo "lobby-close: need a version — it is the close bar" >&2; exit 1; }
+
+body='' remainder='' from='' dry=''
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -m) body="${2:-}"; shift 2 ;;
+    -r) remainder="${2:-}"; shift 2 ;;
+    --from) from="${2:-}"; shift 2 ;;
+    --dry) dry=1; shift ;;
+    *) echo "lobby-close: unknown option $1" >&2; exit 1 ;;
+  esac
+done
+[ -n "$body" ] || { echo "lobby-close: -m is required — a close with no substance is a state change, not a resolution" >&2; exit 1; }
+[ -n "$remainder" ] || remainder="bump $version"
+
+today=$(date +%Y-%m-%d)
+
+# Registry via bin/lobby, never a second parse.
+paths=$(lobby --paths) || { echo "lobby-close: could not read the registry (bin/lobby --paths)" >&2; exit 1; }
+
+# Which lobby are we standing in?
+here=$(pwd)
+lobby_dir=''
+while read -r lp; do
+  [ -n "$lp" ] || continue
+  root="${lp%/lobby}"
+  case "$here" in "$root"|"$root"/*) lobby_dir="$lp"; break ;; esac
+done <<< "$paths"
+[ -n "$lobby_dir" ] || { echo "lobby-close: cwd is not inside a registered lobby's repo" >&2; exit 1; }
+
+entry=''
+for d in inbox done; do
+  [ -f "$lobby_dir/$d/$slug.md" ] && { entry="$lobby_dir/$d/$slug.md"; break; }
+done
+[ -n "$entry" ] || { echo "lobby-close: no entry $slug.md in $lobby_dir/{inbox,done}" >&2; exit 1; }
+
+# A 🗄️ collection has no close bar — it accrues and never closes. Same marker
+# the two reading hooks skip on; refusing here keeps one rule in one shape.
+if head -c 400 "$entry" | grep -q '🗄️'; then
+  echo "lobby-close: $slug is a 🗄️ collection — it has no close bar and never closes." >&2
+  exit 1
+fi
+
+# The filing repo. NOT parsed out of the prose — an early draft read "monitor"
+# from "from monitor's adoption QA" and then failed to find kol-monitor's
+# receipt. Instead: intersect the entry with the REGISTRY and take whichever
+# registered repo name appears earliest. A name that is not a real lobby cannot
+# win, and the header line is always the first mention.
+self=$(basename "${lobby_dir%/lobby}")
+if [ -z "$from" ]; then
+  best=''
+  while read -r lp; do
+    [ -n "$lp" ] || continue
+    cand=$(basename "${lp%/lobby}"); cand="${cand#.}"
+    [ "$cand" = "$self" ] && continue
+    ln=$(grep -n -m1 -F "$cand" "$entry" 2>/dev/null | cut -d: -f1) || true
+    [ -n "$ln" ] || continue
+    if [ -z "$best" ] || [ "$ln" -lt "$best" ]; then best="$ln"; from="$cand"; fi
+  done <<< "$paths"
+fi
+[ -n "$from" ] || { echo "lobby-close: cannot tell which repo filed $slug — pass --from REPO" >&2; exit 1; }
+
+# That repo's receipt, located through the registry (never a path guess).
+receipt=''
+while read -r lp; do
+  [ -n "$lp" ] || continue
+  cand=$(basename "${lp%/lobby}"); cand="${cand#.}"
+  if [ "$cand" = "$from" ] && [ -f "$lp/outbox/$slug.md" ]; then receipt="$lp/outbox/$slug.md"; fi
+done <<< "$paths"
+
+ledger=''
+for n in INDEX.md LEDGER.md; do
+  [ -f "$lobby_dir/$n" ] && { ledger="$lobby_dir/$n"; break; }
+done
+
+res_block="
+## ✅ RESOLUTION — $today · $version
+
+$body
+
+**Remainder here:** none — $from ${remainder}.
+"
+ret_block="
+## ✅ RETURNED — $today · $version
+
+$body
+
+**Remainder here:** $remainder"
+
+hist="| $today | **\`$slug\` closed** → **$version**. $body |"
+
+if [ -n "$dry" ]; then
+  echo "--- entry: $entry"; echo "$res_block"
+  echo "--- ledger: ${ledger:-— none —}"; echo "$hist"
+  echo "--- receipt: ${receipt:-— NONE FOUND in $from —}"; echo "$ret_block"
+  echo "--- would then say: message $from"
+  exit 0
+fi
+
+printf '%s\n' "$res_block" >> "$entry"
+
+# inbox → done, and the ledger link follows it.
+case "$entry" in
+  */inbox/*)
+    mkdir -p "$lobby_dir/done"
+    mv "$entry" "$lobby_dir/done/$slug.md"
+    entry="$lobby_dir/done/$slug.md"
+    [ -n "$ledger" ] && sed -i '' "s|](inbox/$slug\.md)|](done/$slug.md)|g" "$ledger"
+    ;;
+esac
+
+# The row's state glyph → 🟢, on the row naming this slug only.
+if [ -n "$ledger" ]; then
+  awk -v s="$slug" '
+    index($0, "[" s "]") && /^\| *[^|]* *\|/ {
+      sub(/^\| *[^|]* *\|/, "| 🟢 |")
+    }
+    { print }
+  ' "$ledger" > "$ledger.tmp" && mv "$ledger.tmp" "$ledger"
+  # History is the last table in every ledger — append, never reorder.
+  printf '%s\n' "$hist" >> "$ledger"
+fi
+
+if [ -n "$receipt" ]; then
+  printf '%s\n' "$ret_block" >> "$receipt"
+  echo "receipt returned → $receipt"
+else
+  echo "NO RECEIPT in $from for $slug — write one there, or the close is one-sided." >&2
+fi
+
+echo "closed  $slug  $version"
+echo "entry   $entry"
+[ -n "$ledger" ] && echo "ledger  $ledger"
+echo
+echo "NOW MESSAGE $from — that is the half no script can do."

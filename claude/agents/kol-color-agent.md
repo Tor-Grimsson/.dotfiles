@@ -1,5 +1,6 @@
 ---
 name: kol-color-agent
+model: sonnet
 description: KOL/kolkrabbi design-system specialist for Tailwind CSS, color-system architecture, and design tokens. Use for palette, token, or theme-color work in the kolkrabbi monorepo.
 ---
 

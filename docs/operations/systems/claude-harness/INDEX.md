@@ -11,12 +11,13 @@ tags:
 
 # Claude & Agents
 
-> **2026-08-03 — the hooks left this repo.** `claude/settings.json` no longer carries a
-> `hooks` key; all seven hooks plus the statusline now ship with the humpty plugin and
-> are registered in `humpty/hooks/hooks.json`. `statusLine` stays here (it is not a hook)
-> and points at `humpty/bin/humpty-statusline`. What remains under `claude/` is skills,
-> packages, agents, memory and settings. Quarantined originals:
-> `_tmp/2026-08-03-agent-behaviour-to-humpty/`.
+> **Corrected 2026-08-24 — the hooks are back, and this banner was false for two weeks.**
+> The 2026-08-03 hand-off to humpty was real, but **humpty was uninstalled on 2026-08-09**
+> and a new set was built here. `claude/settings.json` carries a `hooks` key with
+> **six scripts across seven registrations**; `statusLine` points at this repo's own
+> `claude/hooks/statusline.sh`. See [[08-grants-and-gates|08 — grants & gates]] for the
+> live table. The 2026-08-03 originals are still quarantined in
+> `_tmp/2026-08-03-agent-behaviour-to-humpty/` and none of them was restored.
 
 
 Everything under `claude/` is the **agent layer** of this repo — the Claude Code config that `bootstrap.sh` symlinks into `~/.claude/`. Per `ARCHITECTURE.md` §3, **git is the source of truth** for it (not iCloud); editing `~/.claude/<x>` edits the repo. Per §4, skills are sourced from kol-system and bundled self-contained.
@@ -29,9 +30,9 @@ This section explains that layer. It is **not** part of the tool catalog (the ot
 |---|---|
 | `CLAUDE.md` | global personality + working rules ("Grim") |
 | `settings.json` | permissions, statusline, plugins, voice/effort/tui |
-| `skills/` | 36 Claude Code skills (whole-dir symlink) |
-| `agents/` | 4 `kol-*` subagents |
-| `hooks/` | `statusline.sh` (the only hook) |
+| `skills/` | 74 Claude Code skills (whole-dir symlink) |
+| `agents/` | 5 `kol-*` subagents |
+| `hooks/` | 6 registered hook scripts + `statusline.sh` — see [[08-grants-and-gates\|08]] |
 | `commands/`, `output-styles/` | present but empty |
 | `packages/` | skill dependencies → `~/.local/bin` |
 
@@ -46,6 +47,7 @@ This section explains that layer. It is **not** part of the tool catalog (the ot
 | 05 | [[05-working-rules|Working rules]] | the `CLAUDE.md` "Grim" rule-sections (Tone / Answering / Report shape / …) — section map + change log |
 | 06 | [[06-claude|Grim — the persona]] | the character `CLAUDE.md` casts — name, personality, how he works, how his output reads |
 | 07 | [[07-output-formats|Output formats]] | the reply skeleton + a gallery of named worked layouts (one-liner / build report / findings / recommendation / staged) — the visual reference for the Report-shape rules |
+| 08 | [[08-grants-and-gates|Grants & gates]] | the three permission windows (`agent-grant` · `config-grant` · `publish-grant`), the gate hooks that read them, the six live hook scripts, and the hook-snapshot trap |
 
 ## Related
 - [[12-ponytail|ponytail]] — the Claude Code plugin catalogued under Dev & Languages (the laziness layer, always-on via a SessionStart hook).

@@ -51,16 +51,23 @@ defaults write com.apple.dock appswitcher-all-displays -bool true          # cmd
 # whole keymap lived in an opaque plist blob; Rectangle exposes every setting as
 # a `defaults` key, which is the only reason the geometry can live here.
 #
-# The numbers MIRROR aerospace's [gaps] so a floating window and a tiled one sit
-# on the same grid: 304 right clears the Übersicht widget column (280 + 12 + 12),
-# 48 top clears the bar. screenEdgeGapsOnMainScreenOnly confines those two to the
-# iMac, matching aerospace's `[{ monitor.main = N }, 10]` arrays — Rectangle has
-# no true per-display values, main-vs-rest is as fine as it gets.
-defaults write com.knollsoft.Rectangle gapSize -float 24                   # gutter BETWEEN windows
-defaults write com.knollsoft.Rectangle screenEdgeGapTop -int 48            # = aerospace outer.top (bar strip)
-defaults write com.knollsoft.Rectangle screenEdgeGapRight -int 304         # = aerospace outer.right (widget column)
-defaults write com.knollsoft.Rectangle screenEdgeGapLeft -int 10           # = aerospace outer.left
-defaults write com.knollsoft.Rectangle screenEdgeGapBottom -int 10         # = aerospace outer.bottom
+# The numbers land a floating window on aerospace's grid: 304 right clears the
+# Übersicht widget column (280 + 12 + 12), 48 top clears the bar.
+# screenEdgeGapsOnMainScreenOnly confines those to the iMac, matching aerospace's
+# `[{ monitor.main = N }, 10]` arrays — Rectangle has no true per-display values,
+# main-vs-rest is as fine as it gets.
+#
+# They are NOT a straight copy of aerospace's [gaps], because Rectangle STACKS
+# gapSize onto every screen edge and aerospace does not. Measured on the iMac
+# 2026-08-14 with the old straight-copy values: a tiled Ghostty sat at left 10 /
+# top 48 / bottom 10, a Rectangle window at 34 / 72 / 34 — exactly +24 (gapSize)
+# on every edge. So each edge key is aerospace's value MINUS gapSize; the sum is
+# what actually lands. Change gapSize and all four edge keys move with it.
+defaults write com.knollsoft.Rectangle gapSize -float 10                   # = aerospace inner.* — but ALSO added to each edge below
+defaults write com.knollsoft.Rectangle screenEdgeGapTop -int 38            # 38 + 10 = aerospace outer.top 48 (bar strip)
+defaults write com.knollsoft.Rectangle screenEdgeGapRight -int 294         # 294 + 10 = aerospace outer.right 304 (widget column)
+defaults write com.knollsoft.Rectangle screenEdgeGapLeft -int 0            # 0 + 10 = aerospace outer.left 10
+defaults write com.knollsoft.Rectangle screenEdgeGapBottom -int 0          # 0 + 10 = aerospace outer.bottom 10
 defaults write com.knollsoft.Rectangle screenEdgeGapsOnMainScreenOnly -bool true  # 304/48 apply to the iMac only
 defaults write com.knollsoft.Rectangle applyGapsToMaximize -int 2          # Maximize honours the gaps instead of filling the screen
 defaults write com.knollsoft.Rectangle launchOnLogin -bool true

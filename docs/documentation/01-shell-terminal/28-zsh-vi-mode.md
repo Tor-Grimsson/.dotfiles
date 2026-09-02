@@ -144,6 +144,16 @@ After `brew install zsh-vi-mode` + `exec zsh`, confirm:
 
 Deliberate skill-building: modal editing everywhere the terminal goes, so vim motions become reflex without living in nvim. Kept behind a flag because it's a real habit change — the off-switch means trying it costs nothing.
 
+## Config gotchas — evicted from ref-vim
+
+Three settings that a keybind card cannot usefully carry (moved here 2026-08-14 from `ref/vim.md` § `zsh — vim setup`, which keeps only the toggle + cursor rows):
+
+| setting | value | why it matters |
+|---|---|---|
+| `ZVM_TERM` | `xterm-256color` | cursor shapes reach the terminal from inside tmux. Without it the block/beam indicator dies at the tmux boundary. |
+| `KEYTIMEOUT` | **do NOT set** | zsh's own `KEYTIMEOUT` is owned by the plugin — it manages the Esc/keychord window itself, and setting it by hand fights the plugin. |
+| normal-mode binds | `zvm_after_lazy_keybindings` | normal/visual keymaps **lazy-load**, so a bind placed in `zvm_after_init` is applied before the keymap exists and is silently lost. Insert-mode binds are fine in `zvm_after_init`. |
+
 ## Related
 - [[11-neovim-cheatsheet|Neovim cheatsheet]] — the same motions in their native home; the transfer target.
 - [[25-atuin|atuin]] / [[12-fzf|fzf]] — the history/finder binds preserved through `zvm_after_init`.

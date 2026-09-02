@@ -3,7 +3,7 @@
 Filter: `ref-recovery <word …>` · what to do when nvim, tmux or yazi
 crashes and takes work with it
 
-## nvim — unsaved text after a crash
+## nvim — swapfile · undo · unsaved text after a crash
 
 swapfile holds text you never saved · undofile holds the history of what you did
 
@@ -23,36 +23,30 @@ swapfile holds text you never saved · undofile holds the history of what you di
 | :later 10m | roll it forward again                |
 | :undolist  | every undo branch with timestamps    |
 
-[e] — `nvim -r` prints one block per swap:
+read the swap list before picking: `modified: YES` = text in it ·
+`[No Name]` = a scratch buffer · `(still running)` = do NOT recover
 
-```
-2.    %Users%kolkrabbi%.dotfiles.swo
-          owned by: kolkrabbi   dated: Tue Aug 04 17:09:05 2026
-         file name: [No Name]
-          modified: YES
-        process ID: 39480
-```
+[e] from anywhere — the three steps, outside nvim then inside it:
 
-Three lines decide whether it is worth anything:
-
-```
-modified:    YES = unsaved text is in it. NO = nothing to get.
-file name:   a real path = that file. [No Name] = a scratch
-             buffer that was never saved anywhere.
-process ID:  "(still running)" = another nvim has it open NOW,
-             do NOT recover. No such note = it crashed, take it.
+```sh
+nvim -r                     # 1 · lists every orphan swap, numbered
+2                           # 2 · type the number you want, then Enter
+:w ~/_inbox/recovered.md    # 3 · the buffer is UNSAVED — keep it now
 ```
 
-Type the number. nvim opens the text in a buffer that is **still unsaved** —
-`:w ~/somewhere.md` or you lose it again on quit.
+[e] already inside nvim, on the file that crashed:
 
-nvim 0.10+ skips the ATTENTION prompt while the owning process is alive,
-so seeing that prompt at all means a real crash.
+```sh
+:Recovery                   # 1 · pick from every swap holding text
+:recover                    # 2 · or recover the file already open
+:e!                         # 3 · or throw it away, reload from disk
+```
 
 ----
 doc: docs/operations/systems/terminality/12-nvim-from-scratch.md
+doc: docs/documentation/04-dev-languages/10-neovim-config.md
 
-## tmux — the session after the server dies
+## tmux — restore the session after the server dies
 
 continuum autosaves every 15 min and replays the last save on the next start
 

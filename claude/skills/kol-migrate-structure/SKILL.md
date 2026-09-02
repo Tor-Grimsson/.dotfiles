@@ -105,7 +105,7 @@ cp -R ~/.dotfiles/claude/packages/kol-docs/{kol-docs-fm,kol-docs-md,kol-docs-lib
 # + write .kol/docs-framework/INDEX.md routing the three tiers (fm ⊂ md ⊂ lib)
 ```
 
-Then, per `scaffold-docs-system`: numbered `docs/documentation/` sections, a `docs/operations/` sibling for repo machinery, `.obsidian/` (shape picker + gitignore), an `INDEX.md` in every folder, and the render-target link rules. Fold the legacy RFCs/audits from step 2 into `docs/documentation/NN-research/`.
+Then, per `scaffold-docs-system`: numbered `docs/documentation/` sections, a `docs/operations/` sibling for repo machinery, `.obsidian/` (per-file symlinks from `02-kol-vault-shape` — fixed, not a picker, not a per-repo judgment call; + gitignore), an `INDEX.md` in every folder, and the render-target link rules. Fold the legacy RFCs/audits from step 2 into `docs/documentation/NN-research/`.
 
 ## 5. Repoint references
 

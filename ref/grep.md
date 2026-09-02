@@ -2,6 +2,31 @@
 
 Filter: `ref-grep <word …>` · `[e]` = example · your `grep` = **ugrep** (aliased); `rg` also installed
 
+## search — find text in files
+
+the front door · text lives in `grep` / `rg` · a FILENAME lives in `fd`
+
+| keys        | does                                  |
+|-------------|---------------------------------------|
+| text        | grep -rn "WORD" PATH                  |
+| ignore case | grep -rni "WORD" PATH                 |
+| files only  | grep -rl "WORD" PATH                  |
+| faster      | rg "WORD" PATH — `ref-grep rg`        |
+| a filename  | fd NAME — `ref-grep find`             |
+| in nvim     | telescope — `ref-nvim plugins`        |
+| shell histy | C-r fzf · C-p atuin — `ref-shell`     |
+
+[e] — as typed, from `~/.dotfiles`:
+
+```sh
+grep -rn "socket" bin
+grep -rni "kol-theme" docs
+grep -rl "aerospace" ref
+```
+
+----
+doc: note/search.md
+
 ## grep — ugrep flags
 
 | keys | does                          |
@@ -14,6 +39,7 @@ Filter: `ref-grep <word …>` · `[e]` = example · your `grep` = **ugrep** (ali
 | -c   | count matches                 |
 | -C 3 | 3 lines of context            |
 | -w   | whole word only               |
+| -Q   | the interactive TUI           |
 
 [e] — as typed:
 
@@ -22,26 +48,59 @@ grep -rn "socket" ~/.dotfiles/bin
 grep -ril "kol-theme" docs
 ```
 
-## regex
+## rg ripgrep
 
-| keys    | does                                |
-|---------|-------------------------------------|
-| .       | any one character                   |
-| .* .+   | any run (0+ · 1+)                   |
-| ^ $     | line start · line end               |
-| [abc]   | one of these — [0-9] digit          |
-| [^abc]  | anything BUT these                  |
-| \w \s \b | word char · whitespace · word edge |
-| a\|b    | a or b                              |
-| {2,4}   | repeat count                        |
-| \.      | a literal dot (escape the special)  |
+the same job in rg syntax · recursive and numbered by default, so no `-rn`
 
-[e] — as typed:
+| keys     | does                            |
+|----------|---------------------------------|
+| rg WORD  | recurses from cwd, line numbers |
+| -i       | ignore case                     |
+| -l       | matching files only             |
+| -v       | invert — lines NOT matching     |
+| -c       | count matches per file          |
+| -C 3     | 3 lines of context              |
+| -w       | whole word only                 |
+| -F       | literal string, no regex        |
+| -t md    | only markdown files             |
+| -g       | glob — rg -g '*.sh' WORD        |
+| --hidden | dotfiles too · --no-ignore all  |
+
+[e] — as typed, from `~/.dotfiles`:
 
 ```sh
-grep -rn "^## " ref
-grep -rniE "glow|mdcat" docs/scripts
+rg "socket" bin
+rg -i "kol-theme" docs
+rg -t md --hidden "aerospace"
 ```
+
+----
+doc: note/search.md
+
+## find — fd
+
+filenames, not contents · gitignore-aware, so add `-H` for dotfiles
+
+| keys        | does                                |
+|-------------|-------------------------------------|
+| fd NAME     | every path whose NAME matches       |
+| fd -e md    | only that extension                 |
+| fd -H       | include hidden files                |
+| fd -t d     | directories only · -t f files only  |
+| fd NAME DIR | search under DIR instead of cwd     |
+| fd -x CMD   | run CMD on every hit                |
+| the BSD one | find . -name "*.md"                 |
+
+[e] — as typed, from `~/.dotfiles`:
+
+```sh
+fd aerospace
+fd -e md -H ubersicht docs
+fd -t d ref
+```
+
+----
+doc: note/search.md
 
 ## fzf
 

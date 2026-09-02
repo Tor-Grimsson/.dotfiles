@@ -19,8 +19,8 @@ Docs for the kol-zine project. Use this folder as the reference shape when start
 
 | Section | Contents |
 |---|---|
-| `01-architecture/` | Load-bearing decisions (ADR-style). Single-doc folder — [[kol-knowledge/_framework/_example/01-architecture/INDEX\|the INDEX is the doc]]. |
-| `02-audit/` | Current-state snapshot. Single-doc folder — [[kol-knowledge/_framework/_example/02-audit/INDEX\|the INDEX is the doc]]. |
+| `01-architecture/` | Load-bearing decisions (ADR-style). One doc, so: `INDEX.md` routes → [[kol-knowledge/_framework/_example/01-architecture/01-decisions\|01-decisions]]. |
+| `02-audit/` | Current-state snapshot. One doc, so: `INDEX.md` routes → [[kol-knowledge/_framework/_example/02-audit/01-snapshot\|01-snapshot]]. |
 | `03-setup/` | Sequential playbook: [[kol-knowledge/_framework/_example/03-setup/INDEX\|overview]] → [[01-prerequisites\|prerequisites]] → [[02-install\|install]] → [[03-deploy\|deploy]] |
 | `04-guides/` | Catalog: [[01-build-system\|build-system]] · [[02-css-architecture\|css-architecture]] |
 | `05-reference/` | Catalog: [[kol-knowledge/_framework/_example/05-reference/01-colors\|colors]] · [[kol-knowledge/_framework/_example/05-reference/02-typography\|typography]] · [[03-components\|components]] |

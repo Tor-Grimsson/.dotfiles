@@ -68,7 +68,21 @@ humpty's own rule: a brief's value **is** the user's exact wording. Paraphrasing
 2. Append the ledger row to `<lobby>/INDEX.md` at 🔵 `filed`.
 3. Add a `History` line.
 4. **Write the receipt in the filing repo** — `<this repo>/lobby/outbox/<same-slug>.md`, plus its row under **Filed elsewhere** in this repo's own ledger. Skip only when the current repo has no `lobby/` at all, and say so in the report.
-5. Tell the user what landed, where, and that it is **not** started.
+5. **Tell the destination repo.** `ListAgents`; if a session is live there, `SendMessage` it the slug, the one-line ask and the ledger path. No live session → one line saying so; the row is enough.
+6. Tell the user what landed, where, and that it is **not** started.
+
+### The hook — `claude/hooks/lobby-peer.sh` (2026-08-15)
+
+`PostToolUse(Write|Edit)`, registered globally. It fires the moment a file is written into **any
+registered lobby's `inbox/`** and injects steps 2, 4 and 5 by name, with the real paths filled in.
+It reads `files/folders.md` § `lobby` — the same catalog `bin/lobby` and `clip-drop.sh` parse — so
+a newly registered lobby is covered with no code change. Fail-open and silent on any other write.
+
+**Step 5 is the part that did not exist.** Until this hook, a filed ticket sat in a folder until
+somebody happened to boot that repo and run `/ag-init` — the queue was a dead drop. Sessions can
+message each other directly, so the ticket now arrives as a message and the folder is only the
+record. The hook cannot send the message itself (a shell hook has no agent tools); it names the
+obligation at the exact moment the file lands, which is the difference between a law and a habit.
 
 Steps 2–4 are not optional bookkeeping. An entry without a row is drift the moment it lands, and a ticket without a receipt is the same drift one repo over ([[02-lifecycle|02-lifecycle]] law 5).
 
@@ -80,5 +94,36 @@ The mirror of the above, and the half that was missing until 2026-08-01:
 2. Move it to `done/` (or `archive/`), update the ledger row, fix the count, add the History line.
 3. **Return the receipt** — open the filing repo's `lobby/outbox/<slug>.md`, append `## ✅ RETURNED — <date>`, rewrite its `Last known` line, and name the **remainder**: what that repo still owes, or `none`. The field is never omitted.
 4. No receipt there to return (a ticket filed before this existed, or by `clip-drop.sh` from a repo with no lobby)? **Write one**, dated from the entry's `staged:` line, going straight to `## ✅ RETURNED`.
+5. **Tell the filing repo.** `ListAgents`; if a session is live there, `SendMessage` it the slug, the shipped version and its remainder. No live session → one line saying so; the receipt is enough.
 
 Step 3 is [[02-lifecycle|02-lifecycle]] law 2 in its second direction. The entry header's `from a <repo> session` line is what tells you where to send it.
+
+Step 5 is step 3's other half, and mirrors the writer's step 5 exactly. A receipt written into a folder nobody has opened is the same dead drop a filed ticket was before `lobby-peer.sh` existed — the filer's remainder waits for someone to boot that repo. Closing a ticket without telling the filer is the pipeline's whole point, missed.
+
+### The hook — `claude/hooks/lobby-return.sh` (2026-08-15)
+
+`PostToolUse(Bash)`, registered globally. It fires on `pnpm publish` inside any repo with a
+registered lobby holding live tickets, and injects steps 1–5 with the real paths filled in.
+
+**Publish is the anchor** — not the receipt write, not the ledger edit. A close is only real once a
+version ships (this estate's bar for 🟢 is a cited version), the publish always happens, and
+"remember to return the receipt" demonstrably does not. Hooking the receipt write would only fire
+once the agent had already remembered the thing it forgets.
+
+Candidates come from the live `inbox/`: at publish time a ticket being closed is still there,
+because its resolution cites the version the publish just created. Nothing live → the publish closes
+nothing → silent. Registry-driven and fail-open like its two siblings.
+
+**The set is now closed in all three directions:** `lobby-peer.sh` (filing → tell the destination) ·
+`lobby-inbox.sh` (arrival → announce the queue) · `lobby-return.sh` (closing → tell the filer).
+
+### 🗄️ collections are invisible to both reading hooks (2026-08-15)
+
+A 🗄️ collection is not queue work — it never closes, and it must never be announced or started.
+`lobby-inbox.sh` and `lobby-return.sh` both skip any `inbox/` entry whose heading carries 🗄️, by
+reading the head of the file rather than parsing the ledger.
+
+This fixes a defect that stood for three sessions: the session-start hook counted files, so
+`ListGridCards` — filed explicitly as a collection with **DO NOT WORK** in its own title — was
+announced as queued work at every boot. It had also begun stamping the publish window on arrival,
+which is the second reason the skip matters: a collection is not an event, and must not open one.

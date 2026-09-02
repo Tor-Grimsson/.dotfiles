@@ -1,14 +1,13 @@
 # yazi — quick reference
 
-Filter: `ref-yazi <word …>` · the daily-driver file manager · vi grammar
+Filter: `ref-yazi <word …>` · `[e]` = example · the daily-driver file manager · vi grammar
 
-## yazi — keys
+## keys — ops rename delete trash paste
 
 vi grammar · daily driver
 
 | keys      | does                                 |
 |-----------|--------------------------------------|
-| **## ops**    |                                  |
 | o · O     | open (default app) · open with…      |
 | Enter     | smart-enter: dir / file              |
 | y · x     | yank = COPY · cut = MOVE             |
@@ -19,59 +18,84 @@ vi grammar · daily driver
 | a · A     | create file (`/` = folder) · bulk    |
 | r         | rename (cursor before extension)     |
 | - · _     | symlink yanked: absolute / relative  |
-|           |                                       |
-| **## select** |                                  |
+
+[e] — hovering `~/dev/projects`, press `a` then type:
+
+```sh
+a kol-new-app/          # trailing / = a FOLDER
+a notes/2026/draft/     # nested — all three levels made
+a README.md             # no slash = a FILE
+```
+
+## keys — select
+
+| keys      | does                                 |
+|-----------|--------------------------------------|
 | Space     | toggle selection                     |
 | C-a · C-r | select all / invert                  |
 | v · V     | visual: add / remove                 |
 | Esc       | clear / exit visual                  |
-|           |                                       |
-| **## nav**    |                                  |
-| h · l       | parent / enter dir                 |
-| H · L       | history back / forward             |
-| gg · G      | top / bottom                       |
-| z · Z       | jump via fzf / via zoxide          |
-| gh gd gc    | go: home · Downloads · .config     |
+
+## keys — nav bookmark jump
+
+| keys        | does                                        |
+|-------------|---------------------------------------------|
+| h · l       | parent / enter dir                          |
+| H · L       | history back / forward                      |
+| gg · G      | top / bottom                                |
+| z · Z       | jump via fzf / via zoxide                   |
+| gh gd gc    | go: home · Downloads · .config              |
 | gD g. gt gp | go: Desktop · dotfiles · _temp · dev-projects |
-| gf          | follow the hovered symlink         |
-|           |                                       |
-| **## copy**   |                                  |
+| gf          | follow the hovered symlink                  |
+
+## keys — copy path filename
+
+| keys | does                                 |
+|------|--------------------------------------|
 | cc   | copy full path                       |
 | cd   | copy directory path                  |
 | cf   | copy filename                        |
 | cn   | copy filename, no extension          |
-|           |                                       |
-| **## find**   |                                  |
+
+## keys — find search filter
+
+| keys  | does                                |
+|-------|-------------------------------------|
 | f     | filter list (live)                  |
 | / · ? | find next / previous by name        |
 | s · S | search by name (fd) / content (rg)  |
-|           |                                       |
-| **## view**   |                                  |
-| .       | toggle hidden files                |
-| Tab     | spot — metadata/preview popup      |
-| C-y     | Quick Look                         |
-| M       | markdown fullscreen (mdcat)        |
-| T       | maximize / restore preview         |
+
+## keys — view preview sort hidden
+
+| keys     | does                                  |
+|----------|---------------------------------------|
+| .        | toggle hidden files                   |
+| Tab      | spot — metadata/preview popup         |
+| C-y      | Quick Look                            |
+| M        | markdown fullscreen (mdcat)           |
+| T        | maximize / restore preview            |
 | ,m ,s ,a | sort: mtime · size · alpha (,d reset) |
-|           |                                       |
-| **## tabs**   |                                  |
+
+## keys — tabs
+
+| keys    | does                                |
+|---------|-------------------------------------|
 | tt · tr | new tab · rename tab                |
 | 1 … 9   | switch to tab N                     |
 | [ · ]   | previous / next tab                 |
-|           |                                       |
-| **## quit**   |                                  |
+
+## keys — quit shell help
+
+| keys   | does                                 |
+|--------|--------------------------------------|
 | ; · :  | shell command (`: ` blocks)          |
 | ~ · F1 | help (full keymap)                   |
 | q · Q  | quit / quit without cwd-file         |
 
-`a` — creating a folder vs a file:
-Folder: name ends with / → some-folder-name/, then Enter. Supports nested paths too (a/b/c/ makes all three).
-File: no trailing slash → some-file.txt, then Enter.
-
 ----
 doc: docs/documentation/02-file-management/02-yazi.md
 
-## yazi — reload after a config edit
+## yazi — reload restart refresh after a config edit
 
 yazi has NO hot-reload · the process itself must restart
 
@@ -84,13 +108,6 @@ yazi has NO hot-reload · the process itself must restart
 
 Edits to `yazi.toml` or `keymap.toml` need this.
 The `prefix v` preview mode does NOT — it is read per render.
-
-`respawn-pane -k` is the wrong tool: the zshrc `y` wrapper means yazi runs
-inside zsh, so respawning gives a fresh shell, not a fresh yazi.
-
-Tmux keys never reach inside a popup, so `prefix y` is pane-only.
-The dot in `y .` skips the iMac's `$HOME/thatComp--iMac` default —
-one `.tmux.conf` runs on both machines.
 
 ----
 doc: docs/documentation/02-file-management/02-yazi.md
@@ -126,17 +143,7 @@ doc: docs/documentation/02-file-management/02-yazi.md
 | ← · →      | less scrolls sideways — tables fit    |
 | q          | back to yazi                          |
 
-Both renderers DROP color when output is not a terminal, and
-yazi always captures the pane — mdcat needs `--ansi`, glow needs
-`CLICOLOR_FORCE=1`. Without them the preview is flat grey.
-
 Mode persists in `~/.cache/md-preview.mode`, read per render.
-
-Width is not a setting. piper exports `w` (the pane's columns) into the
-script, which passes it on as mdcat `--columns` and glow `-w`. Without
-it both render at their own default and anything wider is CLIPPED —
-there is no horizontal scroll to get it back. Wide TABLES overflow
-anyway: neither renderer shrinks a table to fit. `notes-shell` explains `$w`.
 
 ----
 doc: docs/documentation/02-file-management/02-yazi.md

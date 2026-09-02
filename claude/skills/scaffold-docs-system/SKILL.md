@@ -70,32 +70,31 @@ docs/
 
 2. **Scaffold the split:** `docs/documentation/` (numbered sections) + sibling machinery folders.
 3. **INDEX every section** — docs home `docs/INDEX.md`, `documentation/INDEX.md`, and one per section folder. **Author the agent section into `docs/INDEX.md`** (Non-negotiables §2) — this is the file `/ag-init` reads at boot, so a docs home without it boots an agent that can route but not reference.
-4. **Wire `.obsidian/`** — ask which source shape (picker below), then symlink (per-file) or copy.
+4. **Wire `.obsidian/`** — per-file symlinks from `02-kol-vault-shape`. No question; see below.
 5. **Apply link form** per Non-negotiables §4; numbering per §3.
 6. Per-doc authoring/normalising → hand each file to `kol-docs-md`.
 
-## .obsidian source picker
+## .obsidian source — symlink `02-kol-vault-shape`
 
-The vault config source lives at **`~/.dotfiles/claude/packages/scaffold/02-scaffold-docs/obsidian-shapes/`** with reference shapes:
-- `01-vault-shape/.obsidian/` — the rich general vault (from kol-monorepo: plugins, snippets, themes, hotkeys, folder-notes, dataview…).
-- `02-kol-vault-shape/.obsidian/` — the actual dedicated kol-vault Obsidian vault (30 enabled plugins: `dataview`, `templater-obsidian`, `quickadd`, …) — the richest shape.
-- `03-kol-ds-shape/.obsidian/` — the minimal design-system docs shape (bare core plugins).
+**Wire it, don't ask.** Every repo gets per-file symlinks from `02-kol-vault-shape` — the real kol-vault config (32 plugins: `dataview`, `templater-obsidian`, `quickadd`, … plus `icons/`, `snippets/`, `themes/`). One live config, inherited everywhere, edited once at the source.
 
-On setup, **ask which to use** (AskUserQuestion, 6 options):
-
-1. **Symlink 01-vault-shape** — per-file (see below). Repo inherits the rich vault; edits at the source propagate everywhere.
-2. **Symlink 02-kol-vault-shape** — same, the full kol-vault set.
-3. **Symlink 03-kol-ds-shape** — same, minimal shape.
-4. **Copy 01-vault-shape** — `cp -R` the rich `.obsidian`, no symlink. Repo owns its config; drifts independently.
-5. **Copy 02-kol-vault-shape** — `cp -R` the kol-vault set, no symlink.
-6. **Copy 03-kol-ds-shape** — `cp -R` the minimal `.obsidian`, no symlink.
-
-**Symlink mode is per-file, not whole-directory.** `docs/.obsidian/` is a real local directory; symlink each file/folder inside it individually to the matching path in the chosen shape:
 ```sh
-mkdir docs/.obsidian
-SRC=~/.dotfiles/claude/packages/scaffold/02-scaffold-docs/obsidian-shapes/<shape>/.obsidian
-for item in "$SRC"/*; do ln -s "$item" "docs/.obsidian/$(basename "$item")"; done
+mkdir -p docs/.obsidian
+SRC=~/.dotfiles/claude/packages/scaffold/02-scaffold-docs/obsidian-shapes/02-kol-vault-shape/.obsidian
+for item in "$SRC"/*; do ln -sfn "$item" "docs/.obsidian/$(basename "$item")"; done
 ```
-Whole-directory symlink (`ln -s .../.obsidian docs/.obsidian`) is wrong — it makes `workspace.json` and other per-vault runtime state one shared file across every repo using that shape, defeating "per-vault local." Per-file symlinking lets shared plugin config coexist with independent per-vault state. Copy mode is unaffected — `cp -R` the whole directory is already an independent copy.
+
+This used to be a 6-option `AskUserQuestion` picker. It was never a real fork — the answer was invariant, and offering it only created a chance to guess wrong. **Repo size, repo purpose and "this is only a small tool repo" are not inputs to this choice.** A design-system repo, a CLI, a Pages app and a client project all get the same vault config.
+
+The vault config source lives at `~/.dotfiles/claude/packages/scaffold/02-scaffold-docs/obsidian-shapes/`. Two other shapes exist and are **overrides only — used when the user names one, never chosen by inference**:
+
+| Shape | What it is | When |
+|---|---|---|
+| `01-vault-shape/` | the rich general vault (from kol-monorepo) | user asks for it by name |
+| `03-kol-ds-shape/` | minimal, bare core plugins | user asks for it by name |
+
+Copy mode (`cp -R` instead of symlinks) is likewise override-only — it detaches the repo from the live config, which is the opposite of the point.
+
+**Symlink mode is per-file, not whole-directory** — that's what the loop above buys. `docs/.obsidian/` stays a real local directory with each file/folder inside it individually symlinked. Whole-directory symlink (`ln -s .../.obsidian docs/.obsidian`) is wrong — it makes `workspace.json` and other per-vault runtime state one shared file across every repo using that shape, defeating "per-vault local." Per-file symlinking lets shared plugin config coexist with independent per-vault state. Copy mode is unaffected — `cp -R` the whole directory is already an independent copy.
 
 Never seeded in any shape (per-vault local UI state / runtime caches — leave absent, Obsidian creates them fresh): `workspace.json`, `workspaces.json`, `workspace-mobile.json`, `plugin-data/`, `bookmarks.json`, `switcher.json`, `backlink.json`, `webviewer.json`, `note-composer.json`. Gitignore `docs/.obsidian/` wholesale in the target repo either way — none of it is meant to be tracked.

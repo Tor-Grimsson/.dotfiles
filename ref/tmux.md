@@ -2,7 +2,7 @@
 
 Filter: `ref-tmux <word …>` · `[e]` = example · pfx = `C-a` (second prefix `§` · `§ §` types a literal §)
 
-## popover llm
+## popover popup llm
 
 the prefix is `C-a` · esc backs out of an fzf picker · q leaves a pager ·
 a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
@@ -36,9 +36,18 @@ a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 |-------------|---------------------------------------------|
 | pfx C-d     | layout → window in current session          |
 | pfx C-o     | layout → its own session                    |
-| mux NAME    | dashboards: home · stats · torrent          |
+| tmuxinator  | dashboards: home · stats · torrent          |
 | pfx space   | cycle built-in pane layouts                 |
 | pfx Alt-1–5 | preset: columns · rows · big-top · grid |
+
+[e] — the saved layouts, `~/.config/tmuxinator/*.yml`:
+
+```sh
+tmuxinator list
+tmuxinator start home
+tmuxinator start stats
+tmuxinator start torrent
+```
 
 ## session
 
@@ -49,6 +58,15 @@ a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 | pfx O   | sessionx picker (fzf)           |
 | pfx d   | detach (keeps running)          |
 | pfx $   | rename session                  |
+
+[e] — from any shell, no prefix involved:
+
+```sh
+tmux new -s stats
+tmux ls
+tmux attach -t stats
+tmux kill-session -t stats
+```
 
 ## window
 
@@ -62,7 +80,7 @@ a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 | pfx ,     | rename                                |
 | pfx &     | kill window                           |
 
-## pane
+## pane split resize zoom stack
 
 | keys        | does                                 |
 |-------------|--------------------------------------|
@@ -72,21 +90,58 @@ a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 | pfx H J K L | resize                               |
 | pfx z       | zoom toggle                          |
 | pfx m / M   | tint / untint pane bg (marker)       |
-| pfx < / >   | join: pull window in / send pane out |
+| pfx +       | stack: tap pane # → move onto it     |
+| pfx <       | join: pick window, pull it in below  |
+| pfx >       | join: pick window, send pane to it   |
 | pfx !       | break pane out to its own window     |
 | pfx { / }   | swap with previous / next            |
 | pfx q       | flash pane numbers — press to jump   |
 | pfx x       | kill pane                            |
+|             |                                      |
+| **## layout** | rearrange ALL panes at once        |
+| pfx space   | cycle built-in pane layouts          |
+| pfx Alt-1–5 | preset: columns · rows · big-top · grid |
 
-## copy
+symbols are shifted keys — `>` is shift+`.` · `<` shift+`,` ·
+`|` shift+`\` · `!` shift+`1` · `{ }` shift+`[ ]` · `+` shift+`=`
 
-| keys  | does                             |
-|-------|----------------------------------|
-| pfx [ | copy/scroll mode (q exits)       |
-| v     | begin selection (in copy mode)   |
-| y     | copy to system clipboard         |
+## new create
 
-## reload
+every "make me another one" — pane · window · session
+
+| keys    | does                                |
+|---------|-------------------------------------|
+| pfx \|  | new pane — split left/right         |
+| pfx -   | new pane — split top/bottom         |
+| pfx c   | new window (lands at the right end) |
+| pfx C-n | new named session                   |
+| pfx !   | break the pane out to a new window  |
+
+## kill close exit
+
+| keys        | does                              |
+|-------------|-----------------------------------|
+| pfx x       | kill pane                         |
+| pfx &       | kill window                       |
+| pfx d       | detach — the session keeps running |
+| exit        | close the shell = close the pane  |
+| tmux kill-session -t NAME | from any shell      |
+
+## copy scroll search scrollback
+
+`mode-keys vi` — the scrollback is a vim buffer you cannot edit
+
+| keys    | does                             |
+|---------|----------------------------------|
+| pfx [   | copy/scroll mode (q exits)       |
+| v       | begin selection (in copy mode)   |
+| y       | copy to system clipboard         |
+| / · ?   | search forward / backward        |
+| n · N   | next / previous hit              |
+| C-u C-d | half page up / down              |
+| g · G   | top / bottom of the scrollback   |
+
+## reload restart refresh config preview
 
 | keys  | does                                  |
 |-------|---------------------------------------|
@@ -103,7 +158,7 @@ a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 | e     | edit the list                   |
 | 1–4   | jump to bookmarked session N    |
 
-## resurrect
+## resurrect save restore
 
 | keys    | does                                |
 |---------|-------------------------------------|

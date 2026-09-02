@@ -89,6 +89,21 @@ Each lobby's `INDEX.md` states its own proof standard so a reader never has to c
 
 **This does not license silent closing.** The 2026-07-30 breach was work closed with no bookkeeping. Purpose-served closing still writes the resolution, the evidence and the ledger row — it changes *who may close*, never *whether it is recorded*.
 
+## Linked development — 🟠 while the source is on disk
+
+A consumer can run a DS package straight from the kol-ds-ui source instead of the registry ([[scripts/22-kol-link|kol-link]]). That removes the publish → version → bump → install round trip from the middle of a ticket's life: the fix is seen working before a version exists, so the DS publishes once instead of three times.
+
+It does not change what a ticket is, and it changes the close bar in exactly one way.
+
+| | |
+|---|---|
+| **Who edits** | the **DS agent**, in kol-ds-ui. A consumer agent editing linked source writes design-system code without that repo's orientation gate, `validate:*` scripts, roster and changeset discipline — the link is read-only from the consumer side |
+| **Who verifies** | the consumer, in its own running app |
+| **State while linked** | 🟠 `addressed` — the change exists on disk and works, but nothing outside that machine can install it |
+| **State on publish** | 🟢 `closed` — the published version cited, and **checked once**, because a link skips the pack step: `files`, the exports map and peer ranges are only exercised by the real tarball |
+
+**Never 🟢 on a link alone.** Eight repos read these ledgers; a green row they cannot install is worse than an open one.
+
 ## The return receipt — `outbox/`
 
 Everything above describes the ticket travelling **one way**. It doesn't come back, and that is a hole with a real casualty:

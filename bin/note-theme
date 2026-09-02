@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# note-theme — alias of `note theme` (bin/note owns the engine).
+exec "$HOME/.dotfiles/bin/note" theme "$@"

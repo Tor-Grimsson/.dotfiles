@@ -145,10 +145,10 @@ List-form, hierarchical, **2 levels typical / 3 max**. Reuse existing leaves. Ad
 
 ## Folder structure
 
-At any level you have: `INDEX.md` (only when it adds signal) + `_assets/`/`_files/` (when needed) + **either subfolders OR loose content files — never both.** (Finder/Obsidian sort folders before files; mixing breaks numeric order visually.)
+At any level you have: `INDEX.md` (**always — always a router**) + `_assets/`/`_files/` (when needed) + **either subfolders OR loose content files — never both.** (Finder/Obsidian sort folders before files; mixing breaks numeric order visually.)
 
-- **Single-doc folders are fine** — `01-architecture/INDEX.md` *is* the architecture doc (`type: decisions`); the folder reserves the namespace.
-- **INDEX is a position, not a default.** Have one when: a folder routes to multiple subfolders, has a real "why this section exists" story, or is a single-doc folder (INDEX *is* the doc). Skip it when a leaf's files are self-evident or the parent INDEX already lists them. **Default = no INDEX.**
+- **An INDEX is never the content** — a one-doc folder is `INDEX.md` (router) + `01-<thing>.md` (the doc). If that feels like ceremony, skip the folder and put the doc in the parent as a numbered file.
+- **An INDEX explains the other files in its folder — that is its whole job.** Always `type: index`, always routes, never carries content. No "when it adds signal" test and no single-doc exception: the conditional is what let content into routers (ruled 2026-08-15). An INDEX past a screen is content wearing a router's name.
 
 ## Supporting files — `_assets/` vs `_files/`
 

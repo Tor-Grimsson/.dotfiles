@@ -1,0 +1,18 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: bookmarks
+      - generic [ref=e8]: tmux ⌃a C-b
+    - generic [ref=e9]: empty — add with prefix B / A
+  - generic [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]: notes
+      - generic [ref=e13]: ⌘⌥n edit
+    - generic [ref=e14]: empty — ⌘⌥n to write
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]: reference
+      - generic [ref=e18]: "0"
+    - generic [ref=e20]:
+      - generic [ref=e21] [cursor=pointer]: ref
+      - generic [ref=e22] [cursor=pointer]: note

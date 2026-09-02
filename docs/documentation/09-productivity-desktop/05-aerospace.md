@@ -174,3 +174,50 @@ The bar draws one chip per occupied workspace plus the focused one (mauve), rebu
 
 ## Future use
 Add more `on-window-detected` rules to route apps to dedicated workspaces, `after-startup-command` to lay out a session on login, or per-monitor workspace assignment for the iMac's external display. Pairs with Raycast — Raycast launches, AeroSpace arranges.
+
+## Evicted from `ref-desk` (2026-08-14 card audit)
+
+Three post-mortems that lived on the desk ref card as prose. A ref card is
+keybinds plus runnable syntax; the *why* belongs here.
+
+### Panels wear another app's bundle id
+
+Some windows wear another app's bundle id. A rule written for the app catches
+the panel too — only a title guard separates them.
+
+| the trap | fact |
+| --- | --- |
+| Quick Look | reports as `com.apple.finder` — an XPC service on Finder's behalf |
+| the tell | window title is literally `Quick Look` — NOT the previewed filename, so stable |
+| the symptom | spacebar-preview jumped monitors and took that monitor's workspace with it |
+| the cause | Finder's `move-node-to-workspace W` fired on the panel; a workspace lives on ONE monitor, so both moved |
+| the guard | `if.window-title-regex-substring` rule ABOVE the app rule — first match wins |
+| find any panel | `list-windows`, not `list-apps` — a panel is not an app, it has no entry there |
+
+The panel must be OPEN when you query it — it is transient, gone when you
+dismiss it.
+
+### Displays — do not give a snapping app these chords
+
+Do NOT give a snapping app `ctrl-alt-cmd-←/→`. A TILED window belongs to a
+workspace and a workspace to ONE monitor, so an app that moves the frame gets
+re-tiled home — it flashes onto the other display and snaps back, which reads
+as rejection. Only floating windows escape it. `move-node-to-monitor` moves the
+node in AeroSpace's own model, so it sticks. Diagnosed 2026-07-31 against Magnet.
+
+### Namespace — AeroSpace owns ctrl-alt
+
+AeroSpace owns `ctrl-alt`. Magnet squatted on 11 of those chords and lost every
+one — whoever registers first wins, so its snaps just silently did nothing. Do
+not repeat that; give Rectangle its own band.
+
+| chord | already taken by AeroSpace |
+| --- | --- |
+| `ctrl-alt-h j k l` | focus ← ↓ ↑ → |
+| `ctrl-alt-LETTER` | workspace switch, 26 of them |
+| `ctrl-alt-1–9` | workspace 1–9 |
+| `ctrl-alt-cmd-← →` | window → prev / next display |
+| `cmd-alt-g s d m u` | grid · stack · dock · menubar |
+
+Free bands worth using: `ctrl-shift` · `cmd-ctrl` · `ctrl-alt-shift-LETTER`.
+Daily lookup: `ref-desk rectangle namespace`.

@@ -45,14 +45,14 @@ A repo on the protocol has all machinery **hidden at repo root**, keeping `docs/
 | [[02-skills|kol-docs-overview]] | orientation front door — one read of the whole `.kol/` + `docs/` structure and who-owns-what, before reaching for a doer |
 | `agent-init` (renamed from `init-agent` 2026-07-05) | load the context (ARCHITECTURE → AGENT-CONTEXT → latest session log) and **stop** — wait for a task; detects the machine, checks session-bridge, nags on legacy layouts, (guard: repo consumes `@kolkrabbi/*`) reports stale KOL packages via `pnpm/npm outdated` asking before any bump, then reports "Context loaded" (reinforcement is now the automatic `agent-reinforce` hook, not a load step) |
 | `log-work` | **only when asked** — writes a session log + prepends the AGENT-CONTEXT "Last updated" chain, then reports "Session log created" (reinforcement is the automatic `agent-reinforce` hook now) |
-| `log-work-handoff` | **only when asked** — writes a forward-looking session-bridge handoff, then reports "Handoff created" (reinforcement is the automatic `agent-reinforce` hook now) |
-| `agent-reinforce` (now a **hook**, not a skill) | report-shape + standing-rules + no-git reinforcement, injected by the global `agent-reinforce` UserPromptSubmit hook (`claude/hooks/agent-reinforce.sh`) on a cadence — full on turn 1, compact every ~5 turns. Replaced the old 4-skill bundle (`agent-output-format` + `-rules` + `-memory` + the bundler) on 2026-07-08; it re-grounds mid-session, which the skills couldn't |
+| `log-work-handoff` | **only when asked** — writes a forward-looking session-bridge handoff, then reports "Handoff created" |
+| `agent-reinforce` — **RETIRED 2026-08-03, neither skill nor hook now** | was a UserPromptSubmit hook (`claude/hooks/agent-reinforce.sh`) injecting report-shape + standing-rules + no-git on a cadence; replaced the old 4-skill bundle on 2026-07-08, then moved to `_tmp/2026-08-03-agent-behaviour-to-humpty/claude-hooks/` with the rest of agent behaviour. humpty was uninstalled 2026-08-09 and nothing took its place. **Mid-session reinforcement does not exist** (corrected 2026-08-15) |
 | `scaffold-dev-stack` | scaffold a new **headless** app (Vite + React + Tailwind 4, no design system) |
 | `scaffold-dev-stack-kol` | scaffold a new app on the **published** `@kolkrabbi/kol-*` npm packages (4-point consumer contract wired) |
 
 No automated re-sync skill exists anymore (`init-agent-context-sync` — quarantined 2026-07-05, no evidence of real use). Pulling framework updates into an already-scaffolded repo is a manual/conversational step now. Converging a legacy layout is still automated — `kol-migrate-structure` (briefly quarantined, then restored same day 2026-07-05).
 
-Boot a session with `/agent-init` (or just "read `LLM_RULES.md`"). Reinforcement is no longer a load step — the global `agent-reinforce` UserPromptSubmit hook injects it on a cadence in every session.
+Boot a session with `/agent-init` (or just "read `LLM_RULES.md`"). Reinforcement is no longer a load step **and no longer a hook either** — the cadence injection was retired 2026-08-03 (see the row above), so `claude/CLAUDE.md` at turn 1 is the whole of it.
 
 ## Conventions that matter
 

@@ -156,6 +156,8 @@ yazi has **no config hot-reload** — the process must restart. `prefix y` (tmux
 
 The `prefix v` preview mode is **not** affected: it is read per render from a state file, so it takes effect in a running yazi.
 
+The **dot** in `y .` is load-bearing: it skips the iMac's `$HOME/thatComp--iMac` default so that one `.tmux.conf` runs on both machines. (Evicted from `ref/yazi.md` 2026-08-14, which now carries only the four keybind rows.)
+
 ## Opening markdown
 The `.md` rule at `yazi.toml:84` is `use = [ "edit", "markdown", "open", "reveal" ]`, so `O` (open-with) offers `$EDITOR`, the three `markdown` openers, the macOS default app, and Reveal.
 
@@ -166,6 +168,14 @@ The `.md` rule at `yazi.toml:84` is `use = [ "edit", "markdown", "open", "reveal
 | `Open` | the macOS default app. **Added 2026-08-05** — the `.md` rule was the only file-opening rule that omitted it |
 
 The pager opener is also the answer to wide tables: neither renderer shrinks a markdown table to the pane width, and yazi has no horizontal preview scroll — but `less` scrolls sideways with the arrow keys.
+
+## Preview rendering — color and width
+
+Evicted from `ref/yazi.md` § `md-preview` 2026-08-14; the card keeps the mode table and the state-file line.
+
+**Color.** Both renderers DROP color when output is not a terminal, and yazi always captures the pane — so mdcat needs `--ansi` and glow needs `CLICOLOR_FORCE=1`. Without them the preview renders flat grey.
+
+**Width is not a setting.** `piper` exports `w` (the pane's column count) into the script, which passes it on as mdcat `--columns` and glow `-w`. Without it both render at their own default and anything wider is **clipped** — there is no horizontal scroll in the preview pane to get it back. Wide **tables** overflow regardless: neither renderer shrinks a table to fit, which is what the `less -R` full-screen opener is for. `notes-shell` explains `$w`.
 
 ## Workflows
 - **Move files between two dirs** — `<Space>` to mark several (or `y`/`x` to copy/cut), navigate to the target with `h`/`l`, `p` to drop. Tabs (`t` new tab, `1`–`9` switch) let you keep source and target open at once.

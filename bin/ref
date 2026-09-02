@@ -18,7 +18,7 @@ dot="$HOME/.dotfiles"
 # picker can never drift out of sync with the engine again (it used to carry a
 # hardcoded array and silently lost skill/humpty/repo). Keep it alphabetical.
 card_list() {
-  printf '%s\n' desk explorer files git grep humpty llm lobby media nvim recovery \
+  printf '%s\n' desk explorer files git grep llm lobby media nvim recovery \
                 ref remote repo shell skill system terminal tmux vim yazi
 }
 
@@ -40,7 +40,6 @@ card_def() {
     terminal) printf '%s||glow\n' "$dot/ref/terminal.md" ;;
     shell)    printf '%s||glow\n' "$dot/ref/shell.md" ;;
     skill)    printf '%s||glow\n' "$dot/ref/skill.md" ;;
-    humpty)   printf '%s||glow\n' "$dot/ref/humpty.md" ;;
     repo)     printf '%s||glow\n' "$dot/ref/repo.md" ;;
     recovery) printf '%s||glow\n' "$dot/ref/recovery.md" ;;
     ref)      printf '%s||glow\n' "$dot/ref/ref.md" ;;
@@ -134,7 +133,6 @@ section title, case-insensitive, substring. Cards have no subsections.
 |          |                                                 |
 | skill    | tmpl · wl · mode · kolds · lobby                |
 |          |                                                 |
-| humpty   | dial · clamp · laws · gate · lobby              |
 |          |                                                 |
 | repo     | one section per repo · the wiring               |
 |          |                                                 |

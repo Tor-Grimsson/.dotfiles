@@ -1,6 +1,25 @@
 # remote — quick reference
 
 Filter: `ref-remote <word …>` · ssh · mosh · tailscale · vnc · smb — biskup & acyr
+local listeners · PIDs · kill → `note-network`
+
+## hosts — imac acyr ip tailnet
+
+| host          | address                            |
+|---------------|------------------------------------|
+| biskup        | 100.116.173.43 — the iMac, tailnet |
+| acyr — LAN    | 192.168.1.23 — `~/.ssh/config`     |
+| acyr — tailnet| 100.120.6.62 — off-LAN             |
+| ubuntu-vm     | 192.168.1.40 — user kolkrabbi      |
+| this device   | `tailscale ip -4`                  |
+
+[e] — as typed:
+
+```sh
+tailscale status
+tailscale ip -4
+ping -c 2 100.116.173.43
+```
 
 ## ssh
 
@@ -13,12 +32,27 @@ Filter: `ref-remote <word …>` · ssh · mosh · tailscale · vnc · smb — bi
 | `-o BatchMode=yes`            | never hang on a password prompt   |
 | `-o ConnectTimeout=8`         | fail fast when the host is asleep |
 
+[e] — as typed:
+
+```sh
+ssh biskup@100.116.173.43
+ssh -o BatchMode=yes -o ConnectTimeout=8 biskup@100.116.173.43 'uptime'
+ssh biskup@100.116.173.43 'ls -d /Volumes/*'
+```
+
 ## mosh
 
 | keys                           | does                              |
 |---------------------------------|------------------------------------|
 | `mosh biskup@100.116.173.43`   | biskup, roaming/latency-tolerant  |
 | `racyr`                        | alias: mosh acyr + auto-tmux      |
+
+[e] — as typed:
+
+```sh
+mosh biskup@100.116.173.43
+racyr
+```
 
 ## tailscale
 
@@ -27,21 +61,35 @@ Filter: `ref-remote <word …>` · ssh · mosh · tailscale · vnc · smb — bi
 | `tailscale status`  | list tailnet devices + IPs  |
 | `tailscale ip -4`   | this device's tailnet IP    |
 
-## vnc
+## vnc — screen share desktop
 
-| keys                           | does                                |
-|---------------------------------|--------------------------------------|
-| `vnc://biskup@100.116.173.43`  | Finder → Connect to Server, screen  |
+| keys                                | does                            |
+|-------------------------------------|----------------------------------|
+| `open vnc://biskup@100.116.173.43`  | screen-share the iMac           |
+| `⌘K` in Finder                      | Connect to Server — same target |
 
-## smb
+[e] — as typed:
 
-| keys                           | does                                |
-|---------------------------------|--------------------------------------|
-| `smb://biskup@100.116.173.43`  | Finder → Connect to Server, files   |
-| `smb://<name>.local`           | ✗ mDNS does not route over tailscale |
-| `⌘K` in Finder                 | Connect to Server — use the IP      |
+```sh
+open vnc://biskup@100.116.173.43
+```
 
-## volumes
+## smb — finder files share
+
+| keys                                | does                                 |
+|-------------------------------------|---------------------------------------|
+| `open smb://biskup@100.116.173.43`  | mount the iMac's files in Finder     |
+| `smb://<name>.local`                | ✗ mDNS does not route over tailscale |
+| `⌘K` in Finder                      | Connect to Server — use the IP       |
+
+[e] — as typed:
+
+```sh
+open smb://biskup@100.116.173.43
+open smb://biskup@100.116.173.43/BISKUP_8TB
+```
+
+## volumes — mount drives disk
 
 | keys                     | does                        |
 |---------------------------|------------------------------|
@@ -50,10 +98,11 @@ Filter: `ref-remote <word …>` · ssh · mosh · tailscale · vnc · smb — bi
 | `/Volumes/kol-ssd-4000`  | biskup — 4TB ssd            |
 | `/Volumes/kol-ssd-480`   | biskup — 480GB ssd          |
 
-[e] — list what is mounted on the iMac:
+[e] — list what is mounted on the iMac, then mount one:
 
 ```sh
 ssh biskup@100.116.173.43 'ls -d /Volumes/*'
+open smb://biskup@100.116.173.43/BISKUP_8TB
 ```
 
 ----

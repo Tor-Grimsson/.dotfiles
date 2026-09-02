@@ -42,7 +42,7 @@ Storage alone doesn't make global facts *apply* everywhere. They ride the two gl
 | Channel | Role |
 |---|---|
 | `claude/CLAUDE.md` | Standing rules, hand-curated — the always-loaded layer |
-| `claude/hooks/agent-reinforce.sh` | Cadence re-injection mid-session |
+| ~~`claude/hooks/agent-reinforce.sh`~~ | **Retired 2026-08-03** to `_tmp/2026-08-03-agent-behaviour-to-humpty/` — there is no cadence re-injection (corrected 2026-08-15) |
 | `kol-glass/memory/_global` | On-demand lookup from any session |
 | Repo `MEMORY.md` pointer line | Every repo tier's index opens with `> Global tier: ~/.dotfiles/claude/memory/MEMORY.md — read it too`, so any repo session learns the global tier exists at auto-load |
 

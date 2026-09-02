@@ -1,0 +1,241 @@
+#!/usr/bin/env bash
+# kol-link — develop a KOL package IN PLACE, from any consumer repo.
+#
+# The round trip this removes: edit kol-ds-ui/packages/<x> → changeset → version
+# → publish → bump here → install → find out it was wrong → do it again. Every
+# lap burns a version number that eight other repos then see. Linked, the DS
+# source IS what the app runs: edits land on the next HMR tick, and you publish
+# ONCE, at the end.
+#
+# It swaps node_modules/@kolkrabbi/<pkg> for a symlink to the DS source.
+# package.json is NEVER touched — no `link:`, no `overrides` — so a clone, the
+# other machine and CI all install the published package exactly as before.
+# `pnpm install` replaces the symlink; `kol-link --off` does that deliberately.
+#
+# GENERALIZED FROM kol-chess/scripts/link-chess-package.mjs (2026-08-31), which
+# proved the mechanism for one package and one repo. Its two hard-won lessons
+# are enforced here as the vite check below — read that comment before touching.
+#
+# THE LINK IS READ-ONLY FROM THE CONSUMER SIDE. A consumer agent editing linked
+# DS source writes design-system code without the DS repo's context — its
+# orientation gate, its `validate:*` scripts, its roster and changeset
+# discipline — and produces changes that fail kol-ds-ui's own validators. The DS
+# agent edits, the consumer verifies. The handoff between them is still a lobby
+# ticket: linked-and-verified is 🟠 `addressed`, and 🟢 needs a published
+# version checked once, because a link skips the pack step.
+set -euo pipefail
+
+DS="${KOL_DS_ROOT:-$HOME/dev/projects/kol-ds-ui}"
+
+usage() {
+  cat <<'EOF'
+kol-link — run a KOL package from the DS source instead of the registry.
+
+USAGE
+  kol-link <pkg>...     link one or more packages in THIS repo
+                        (component · kol-component · @kolkrabbi/kol-component
+                         all name the same package)
+  kol-link --status     what is linked here, and at which source version
+  kol-link --list       the packages kol-ds-ui publishes
+  kol-link --off        restore the published copies (pnpm install --force)
+  kol-link -h|--help    this help
+
+AFTER LINKING
+  Restart the dev server. If icons or styles go missing, the stale prebundle is
+  the cause: `rm -rf node_modules/.vite` and restart.
+
+WHAT IT WILL NOT DO
+  Edit your vite.config.js — that is this repo's file and the right dedupe list
+  depends on what it imports. It CHECKS the config and prints what is missing.
+  Nor does it edit package.json: the link is git-invisible on purpose.
+
+  And it is not an editing licence. The DS agent edits DS source; a linked
+  consumer verifies. Linked-and-working is 🟠 on the ticket, never 🟢.
+
+WHERE THE DS IS
+  $KOL_DS_ROOT, else ~/dev/projects/kol-ds-ui
+EOF
+}
+
+# The DS package dir is found by the NAME its package.json declares, never by
+# guessing the folder from the package name: media-client → kol-media-client,
+# brand-template → kol-brand-template. One rule, no special cases.
+source_dir() {
+  local want="$1" f
+  for f in "$DS"/packages/*/package.json; do
+    [ -f "$f" ] || continue
+    if grep -q "\"name\"[[:space:]]*:[[:space:]]*\"$want\"" "$f"; then
+      dirname "$f"; return 0
+    fi
+  done
+  return 1
+}
+
+# component | kol-component | @kolkrabbi/kol-component → @kolkrabbi/kol-component
+full_name() {
+  case "$1" in
+    @kolkrabbi/*) printf '%s' "$1" ;;
+    kol-*)        printf '@kolkrabbi/%s' "$1" ;;
+    *)            printf '@kolkrabbi/kol-%s' "$1" ;;
+  esac
+}
+
+repo_root() {
+  local d; d=$(pwd -P)
+  while [ "$d" != / ]; do
+    [ -f "$d/package.json" ] && { printf '%s' "$d"; return 0; }
+    d=$(dirname "$d")
+  done
+  return 1
+}
+
+pkg_version() {
+  sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$1/package.json" | head -1
+}
+
+# The two failures the chess build paid for, both invisible until the app runs:
+#
+#   1. TWO REACTS. Vite resolves a symlink to its REAL path, so a linked package
+#      imports react from the DS monorepo's own node_modules. Hooks break with an
+#      error that blames the component. `resolve.dedupe` pins them to this repo.
+#   2. A BROKEN PREBUNDLE. Every KOL package ships raw JSX with import.meta.glob,
+#      which esbuild cannot prebundle — and a package that merely IMPORTS one
+#      (kol-component, kol-framework) carries the broken copy. The whole family
+#      goes in optimizeDeps.exclude, not just the linked one.
+#
+# Report, never repair: this is the consumer repo's file and its right dedupe
+# list depends on what it imports.
+# The [...] list that follows a key, so a name in optimizeDeps cannot satisfy
+# the dedupe check. A false "all good" is the one direction this must not fail in.
+config_block() {
+  awk -v k="$2" 'index($0, k) { inb = 1 } inb { buf = buf $0; if (index($0, "]")) { print buf; exit } }' "$1"
+}
+
+# The @kolkrabbi packages a linked package imports — the ones that can double.
+shared_deps() {
+  sed -n 's|.*"\(@kolkrabbi/[a-z0-9-]*\)"[[:space:]]*:.*|\1|p' "$1/package.json" \
+    | grep -v "$(sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$1/package.json" | head -1)" \
+    | sort -u
+}
+
+vite_check() {
+  local root="$1" linked="$2" cfg missing=() p dep src dedupe exclude
+  cfg=$(command ls "$root"/vite.config.* 2>/dev/null | head -1) || true
+  [ -n "$cfg" ] || return 0
+  dedupe=$(config_block "$cfg" 'dedupe') || true
+  exclude=$(config_block "$cfg" 'exclude') || true
+  # What needs deduping is not the linked package — it is what the linked package
+  # DRAGS IN. A symlink resolves to its real path, so kol-chess's own react and
+  # its own @kolkrabbi/kol-component come out of the DS monorepo's workspace, and
+  # the app runs two of each. Demanding the linked name itself be deduped was a
+  # false alarm on a correct config (chess, 2026-08-31), and a tool that cries
+  # wolf gets ignored on the day it is right.
+  for p in react react-dom; do
+    printf '%s' "$dedupe" | grep -q "'$p'" || missing+=("resolve.dedupe: '$p'")
+  done
+  for p in $linked; do
+    printf '%s' "$exclude" | grep -q "'$p'" || missing+=("optimizeDeps.exclude: '$p'")
+    src=$(source_dir "$p") || continue
+    for dep in $(shared_deps "$src"); do
+      # only what THIS repo also pulls in — a dep it never imports cannot double
+      grep -q "\"$dep\"" "$root/package.json" || continue
+      printf '%s' "$dedupe" | grep -q "'$dep'" || missing+=("resolve.dedupe: '$dep'  (via $p)")
+    done
+  done
+  [ ${#missing[@]} -gt 0 ] || return 0
+  printf '\nvite.config needs these — %s\n' "$(basename "$cfg")"
+  printf '  %s\n' "${missing[@]}"
+  printf '  (two Reacts break hooks; a prebundled KOL package breaks icons)\n'
+}
+
+status() {
+  local root="$1" d name target
+  for d in "$root"/node_modules/@kolkrabbi/*; do
+    [ -e "$d" ] || continue
+    name="@kolkrabbi/$(basename "$d")"
+    if [ -L "$d" ]; then
+      target=$(cd "$(dirname "$d")" && cd "$(readlink "$d")" 2>/dev/null && pwd -P) || target=''
+      case "$target" in
+        "$DS"/packages/*) printf '  LINKED    %-32s → %s (source %s)\n' \
+                            "$name" "${target#"$DS"/}" "$(pkg_version "$target")" ;;
+        *)                printf '  installed %s\n' "$name" ;;
+      esac
+    else
+      printf '  installed %s\n' "$name"
+    fi
+  done
+}
+
+case "${1:-}" in -h|--help|'') usage; exit 0 ;; esac
+
+case "$1" in
+  --list)
+    for f in "$DS"/packages/*/package.json; do
+      [ -f "$f" ] || continue
+      sed -n 's/.*"name"[[:space:]]*:[[:space:]]*"\(@kolkrabbi[^"]*\)".*/  \1/p' "$f" | head -1
+    done | sort
+    exit 0 ;;
+esac
+
+root=$(repo_root) || { echo "kol-link: no package.json above $(pwd) — not a consumer repo" >&2; exit 1; }
+
+case "$1" in
+  --status)
+    echo "kol-link: $(basename "$root")"
+    status "$root"
+    exit 0 ;;
+  --off)
+    # RESTORE WHAT WAS THERE, from the record written at link time. pnpm cannot
+    # be asked to do this (verified 2026-08-31, and it cost chess a package):
+    # `pnpm install` reads the symlink as a satisfied dependency and says
+    # "Already up to date"; remove the link first and it STILL says that, because
+    # its state file and lockfile both still match. --force, and deleting
+    # .modules.yaml, change nothing. The store entry was never gone — only the
+    # top-level link — so the honest undo is to put back the exact target.
+    rec="$root/node_modules/.kol-link"
+    [ -f "$rec" ] || { echo "kol-link: no link record here — nothing this tool linked"; status "$root"; exit 0; }
+    n=0
+    while IFS=$'\t' read -r name was; do
+      [ -n "$name" ] || continue
+      d="$root/node_modules/$name"
+      if [ -L "$d" ]; then rm "$d"; fi
+      case "$was" in
+        DIR) echo "kol-link: $name was a real directory, not a link — run: pnpm install --force" ;;
+        *)   ln -s "$was" "$d"; n=$((n + 1)) ;;
+      esac
+    done < "$rec"
+    rm "$rec"
+    echo "kol-link: restored $n"
+    status "$root"
+    exit 0 ;;
+esac
+
+linked=''
+for arg in "$@"; do
+  name=$(full_name "$arg")
+  src=$(source_dir "$name") || { echo "kol-link: $name is not a package in $DS/packages" >&2; exit 1; }
+  grep -q "\"$name\"" "$root/package.json" || {
+    echo "kol-link: $(basename "$root") does not depend on $name — refusing to link what it never imports" >&2
+    exit 1; }
+
+  # The published copy lives in the pnpm store, so replacing this path costs
+  # nothing and `--off` puts it back. node_modules is machine state, not the repo.
+  target="$root/node_modules/$name"
+  rec="$root/node_modules/.kol-link"
+  mkdir -p "$(dirname "$target")"
+  # Record the ORIGINAL once. Linking twice must not overwrite the record with
+  # the DS path — that would make --off a no-op that looks like a restore.
+  if ! grep -q "^$name	" "$rec" 2>/dev/null; then
+    if [ -L "$target" ]; then printf '%s\t%s\n' "$name" "$(readlink "$target")" >> "$rec"
+    elif [ -d "$target" ]; then printf '%s\tDIR\n' "$name" >> "$rec"
+    fi
+  fi
+  if [ -e "$target" ] || [ -L "$target" ]; then rm -rf "$target"; fi
+  ln -s "$src" "$target"
+  printf 'kol-link: %s → %s (source %s)\n' "$name" "${src#"$DS"/}" "$(pkg_version "$src")"
+  linked="$linked $name"
+done
+
+vite_check "$root" "$linked"
+printf '\nRestart the dev server. Icons or styles missing → rm -rf node_modules/.vite\n'
+printf 'Ticket state while linked: 🟠 addressed. 🟢 needs the published version, checked once.\n'

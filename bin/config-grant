@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# config-grant — time-boxed window where the Claude agent may EDIT CONFIGURATION:
+# Claude settings/permissions, keybindings, hooks, agent definitions, CLAUDE.md,
+# and the grant scripts themselves. Enforced by claude/hooks/config-gate.sh.
+# Flag = expiry epoch in ~/.claude/.config-grant (runtime state, never tracked).
+#
+# Sibling of agent-grant (git/downloads) — same shape, separate window on purpose:
+# opening git read-access should never also hand over the permission file.
+#
+#   config-grant [minutes]   open (or extend) a window — default 15
+#   config-grant off         revoke now
+#   config-grant status      remaining time; exit 1 if closed
+#   config-grant toggle      keybind helper: closed → open 15m · open → revoke
+#
+# Why a window instead of a permanent allow rule: an agent that can rewrite its
+# own permissions has none. The window is the user's key, turned by hand, and it
+# expires on its own if they forget.
+
+set -euo pipefail
+FLAG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.config-grant"
+
+now() { date +%s; }
+
+active() {
+  [ -f "$FLAG" ] || return 1
+  exp=$(head -n1 "$FLAG" 2>/dev/null | tr -d '[:space:]')
+  case "$exp" in ''|*[!0-9]*) rm -f "$FLAG"; return 1 ;; esac
+  [ "$(now)" -lt "$exp" ] || { rm -f "$FLAG"; return 1; }
+}
+
+open_win() {
+  min="${1:-15}"
+  case "$min" in ''|*[!0-9]*) echo "config-grant: bad minutes '$min'" >&2; exit 2 ;; esac
+  exp=$(( $(now) + min * 60 ))
+  printf '%s\n' "$exp" > "$FLAG"
+  echo "config grant ON — agent may edit config for ${min}m"
+}
+
+close_win() { rm -f "$FLAG"; echo "config grant OFF"; }
+
+case "${1:-}" in
+  off)    close_win ;;
+  status) if active; then echo "config grant ON — $(( (exp - $(now) + 59) / 60 ))m left"; else echo "config grant OFF"; exit 1; fi ;;
+  toggle) if active; then close_win; else open_win 15; fi ;;
+  *)      open_win "${1:-15}" ;;
+esac

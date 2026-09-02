@@ -51,7 +51,25 @@ except Exception:
 
 cwd = data.get("cwd") or os.getcwd()
 ctx = os.environ.get("HUMPTY_CTX_DIR") or ".kol/llm-context"
-gf = os.path.join(cwd, *ctx.split("/"), ".active-goal.md")
+ctxdir = os.path.join(cwd, *ctx.split("/"))
+
+# --- PER-SESSION GOAL FILES, added 2026-08-15 --------------------------------------
+# One repo, one `.active-goal.md` meant two sessions in the same repo could not BOTH
+# hold a goal. The ownership check below makes a foreign goal INERT, which stops the
+# trap — but the second session still had nowhere of its own to write, so it either
+# clobbered a live session's state or kept its goal somewhere this hook never reads.
+# On 2026-08-15 that hit twice in one hour: kol-ds-ui's slot was held by a live
+# ContentCard review and kol-fxr's by a blocked rail-conformance goal, so a third
+# session had to park its goal in a scratchpad and run unenforced.
+#
+# Same shape the playbook already uses — key the file by session and they cannot
+# collide. `.active-goal-<session_id>.md` wins when it exists; the bare
+# `.active-goal.md` is the fallback, so every file written before today keeps working
+# exactly as it did, `session:` ownership line and all.
+sid = data.get("session_id") or ""
+gf = os.path.join(ctxdir, ".active-goal-%s.md" % sid) if sid else ""
+if not (gf and os.path.isfile(gf)):
+    gf = os.path.join(ctxdir, ".active-goal.md")
 if not os.path.isfile(gf):
     sys.exit(0)                      # no active goal → allow stop
 

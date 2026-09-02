@@ -14,12 +14,14 @@ related:
 
 # 11 · grant
 
-> **SUPERSEDED 2026-08-03 — the machinery named below moved to the humpty plugin.**
-> Every hook this doc describes left `claude/hooks/` in the agent-behaviour
-> consolidation; `settings.json` no longer carries a `hooks` key at all. The file
-> map here is kept as the DESIGN RECORD of how it was wired in dotfiles — it is no
-> longer where the code lives. Current wiring: `humpty/hooks/hooks.json`.
-> Quarantined originals: `_tmp/2026-08-03-agent-behaviour-to-humpty/`.
+> **SUPERSEDED 2026-08-03 · banner corrected 2026-08-24 — the machinery is back in
+> `claude/hooks/`, not in humpty.** The 2026-08-03 hand-off happened, but **humpty was
+> uninstalled on 2026-08-09** and the gates were rebuilt here. `claude/settings.json`
+> carries a `hooks` key with six scripts across seven registrations, and `git-gate.sh`
+> is one of them. This doc stays superseded because the **system grew**: there are now
+> three windows, not one. Current write-up:
+> [[../claude-harness/08-grants-and-gates|claude-harness/08 — grants & gates]].
+> What follows is the DESIGN RECORD of the original single git window.
 
 
 The NO-GIT wall gets a keyed gate: `prefix g` (or `agent-grant [min]`) opens a time-boxed window where the agent may run **read-only git + downloads**; it expires by itself, shows as a yellow badge while open, and never touches a tracked file.

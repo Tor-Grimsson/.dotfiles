@@ -37,35 +37,38 @@ aliases:
 
 At any folder level, you have:
 
-- `INDEX.md` (when it adds signal — see *INDEX's role* below; exempt from prefix rule when present)
+- `INDEX.md` — **always present, always a router** (see *INDEX's role* below; exempt from the prefix rule)
 - `_assets/` and/or `_files/` (when needed — infrastructure, exempt from prefix rule)
 - **Either** subfolders **or** loose content files. **Never both.**
 
 Reason: Finder and Obsidian both group folders before files. Mixing breaks the numeric sequence visually — `01-foo.md, 02-bar/, 03-baz.md` displays as `02-bar/, INDEX.md, 01-foo.md, 03-baz.md`.
 
-**Single-doc folders are fine.** `01-architecture/INDEX.md` IS the architecture doc, with `type: decisions` in frontmatter. The folder reserves the namespace for future growth.
+**An INDEX is never the content.** Even a folder holding exactly one doc keeps them separate: `01-architecture/INDEX.md` routes, `01-architecture/01-decisions.md` holds the decisions. The folder reserves the namespace for future growth; the INDEX reserves the *routing position*, which is the thing that stops working the moment content moves into it.
 
 ## INDEX's role
 
-INDEX.md is a **position**, not an archetype. It exists **when it adds signal** — not as a default at every folder level.
+**An `INDEX.md` explains the other files in its folder. That is its whole job.** It is always
+`type: index`, it always routes, and it **never** carries the folder's content — no exceptions, no
+"when it adds signal" test, no single-doc case.
 
-**Have an INDEX when:**
-- The folder has multiple subfolders that need framing (a pillar entry routing to sections)
-- The folder has a substantive "why this section exists" story worth telling
-- The folder contains one substantive doc that IS the folder's content (single-doc subfolder)
+| | |
+|---|---|
+| **Every folder gets one** | `INDEX.md` at every level: repo `docs/`, each shelf, each section folder |
+| **Type is fixed** | `type: index`. If you are reaching for `decisions`, `audit` or `reference`, you are writing content into a router |
+| **Content lives in siblings** | numbered files beside the INDEX (`01-decisions.md`), even when there is only one |
+| **Length is a symptom** | an INDEX past a screen is content wearing a router's name |
 
-**Skip an INDEX when:**
-- The folder is a leaf with a handful of related files and the parent's INDEX can list them directly
-- The folder content is self-evident from filenames (sequential playbook, simple reference catalog)
-- The INDEX would only duplicate what the parent INDEX already says
+**Why this is absolute.** The rule used to be conditional — *"exists when it adds signal"*, plus an
+explicit blessing for single-doc folders where the INDEX **was** the doc. Both were followed
+literally and produced INDEX files that are the content, which is unreadable at the folder level:
+the one file guaranteed to be opened first stops answering *what is in here?* and starts answering
+one narrow question instead. **A conditional rule is what let the content in**, so the condition is
+gone. If a folder holds one doc, it holds `INDEX.md` + `01-<thing>.md`. If that feels like
+ceremony, the folder was not needed — put the doc in the parent as a numbered file and skip the
+folder entirely.
 
-**Types based on role:**
-
-- Single-doc folder → INDEX *is* that doc, with the relevant `type:` in frontmatter (`decisions`, `audit`, etc.)
-- Multi-doc folder with substantive framing → INDEX is `type: index` and routes to children
-- No INDEX → parent INDEX describes the folder's contents directly
-
-**Default is no INDEX.** Add one when a child listing alone isn't enough. (At the whole-repo *library* level this tightens — every section folder gets one; see the `kol-docs-lib` package.)
+*(Ruled 2026-08-15. Prior text sanctioned the opposite in three places — this section, the
+"Single-doc folders are fine" line above, and the folder-contents list. All three replaced.)*
 
 ## H1
 

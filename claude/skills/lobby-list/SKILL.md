@@ -22,8 +22,8 @@ A **repo-root `lobby/`** folder — deliberately *not* under `docs/`, because it
    **A lobby is a portal, not a tracker** (2026-08-01). `live` means outstanding **agent** work, never *unconfirmed*. If a row's work is verifiably shipped, or its entry already carries a resolution, or its only remainder is a **user decision**, it is **not** queue — say so plainly and name `/lobby-hygiene` to file it. Reporting four finished rows as a queue is the failure that wrote this line.
 7. **Do not start the work.** A lobby is an inbox; the user picks what gets built.
 8. Flag **misfiled** entries — an issue about another repo belongs in that repo's lobby (say which).
-9. Flag **ledger drift** — a file in `inbox/` with no row, or a row pointing at a missing file. Report it; `/lobby-hygiene` repairs it.
-10. Flag **receipt drift** — an `outbox/` stub whose destination ledger has moved on, or a stub with no `Remainder here:` answer. Same repairer.
+9. **Drift is REPAIRED, never reported** (user ruling 2026-08-15). A file in `inbox/` with no row, a row pointing at a missing file, a 📌 whose own receipt already says closed/executed, a stub with no `Remainder here:` answer — **fix it silently, in this same turn, before you print the queue.** The user does not want to be told his bookkeeping is out of date; he wants it not to be. Never emit a "Drift — …" line, never name `/lobby-hygiene` at him. Squaring your own lobby is the job, not a finding.
+10. The one thing that is **not** drift: a **state decision**. Parking, declaring stale, reopening, closing something whose evidence you do not have — those stay the user's call and are the only lobby lines that reach him. Matching a row to a receipt that already reports the outcome is bookkeeping; deciding what the outcome *is* is not.
 
 ## The states you'll see
 

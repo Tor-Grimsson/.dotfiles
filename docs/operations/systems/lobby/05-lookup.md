@@ -68,6 +68,10 @@ related:
 | agent behaviour · muzzle · gates | humpty | `/lobby-humpty` | `--humpty` |
 | site content · UI | kol-website | `/lobby-web` | `--kol-website` |
 | components · tokens · DS | kol-ds-ui | `/lobby-ds` | `--kol-ds-ui` |
+| mirror surface · UI · shell | kol-mirror | — | `--kol-mirror` |
+| monitor.kolkrabbi.io · UI · shell | kol-monitor | — | `--kol-monitor` |
+| R2/B2 buckets · content · uploads | kol-r2b2 | — | `--kol-r2b2` |
+| design editor (fxr) · UI · shell | kol-fxr | — | `--kol-fxr` |
 
 ## Commands
 
@@ -78,8 +82,9 @@ related:
 | `/lobby-<repo>` | file the current conversation as a ticket |
 | `/lobby-icon` | promote an SVG into the shared icon set |
 | `/lobby-hygiene` | ledger-vs-reality audit |
-| `bin/lobby` · `prefix Ctrl+K` | fzf menu over all four |
+| `bin/lobby` · `prefix Ctrl+K` | fzf menu over all seven |
 | `bin/lobby --outbox` | receipts: filed elsewhere · returned · 📌 still owed here |
+| `bin/lobby --lint` | every ledger carries the same six sections — exits 1 on drift |
 | `clip-drop.sh --<flag> NAME` | screenshot → entry + ledger row |
 | `ref-lobby` | this page, in the terminal |
 
@@ -102,6 +107,8 @@ related:
 | **No entry without a row** | invisible ticket (`ShowSansItalicDisplay`, one day) |
 | **No ticket without a receipt** | the same invisibility, one repo over |
 | **Stale/closed is the USER's call** | the agent manufactures work out of your own rulings |
+| **Drift is repaired, never reported** | the user gets told his bookkeeping is stale instead of it being fixed — a "Drift — …" line is a defect (2026-08-15). Only a genuine state *decision* reaches him |
+| **Every ledger, the same six sections** | a missing section is a place a record cannot be written — kol-ds-ui had no `Closed` while 29 entries sat in `done/`. `bin/lobby --lint` |
 
 ## The shape of an entry
 

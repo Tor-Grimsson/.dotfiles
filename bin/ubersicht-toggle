@@ -12,18 +12,24 @@ USAGE
   ubersicht-toggle            quit if running, launch if not
   ubersicht-toggle -h|--help  this help
 
-Quit goes through osascript (clean AppleScript quit, takes simple-bar and
-all widgets with it); launch is a plain `open -a`. Bound to cmd-alt-u
-(aerospace.toml).
+Quit is SIGTERM via pkill (Übersicht ignores AppleScript quit); launch is
+`open -b` on the bundle id — the app's Ü is NFD on disk, so no command here
+may spell its name. Takes simple-bar and all widgets with it. Bound to
+cmd-alt-u (aerospace.toml).
 EOF
 }
 
 case "${1:-}" in -h|--help) usage; exit 0 ;; esac
 
-# match "bersicht", not "Übersicht" — the process name's Ü is decomposed
-# Unicode (NFD) on macOS and won't equal a composed literal in this file
+# NEVER name this app by its display name: the Ü is decomposed Unicode (NFD)
+# on macOS and never equals a composed literal in this file. `open -a
+# "Übersicht"` fails with "Unable to find application named". Match the
+# process on "bersicht"; launch by the ASCII bundle id.
+#
+# Quit is a signal, not AppleScript — Übersicht ignores `quit` and osascript
+# still exits 0, so the toggle silently did nothing (fixed 2026-08-14).
 if pgrep -q "bersicht"; then
-  osascript -e 'quit app "Übersicht"'
+  pkill "bersicht"
 else
-  open -a "Übersicht"
+  open -b tracesOf.Uebersicht
 fi

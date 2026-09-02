@@ -37,6 +37,7 @@ CLI helpers in `~/.dotfiles/bin` (symlinked to `~/bin`, on PATH). Renamed 2026-0
 | _(none)_ | [[15-calendar|Calendar]] | 1 | `cplan` — hides recurring noise over a date window ([[14-gcalcli|gcalcli]] companion) |
 | _(none)_ | [[20-files|Folder navigation]] | 1 | `files <word>` — glow-rendered folder tables by section word; `to <word>` jumps in (fzf when several) |
 | _(none)_ | [[21-help-lint|--help lint]] | 1 | `help-lint` — flag any `bin/` script missing the `--help` convention (static, skips binaries; the kol-appliant enforcement arm) |
+| `kol-` | [[22-kol-link|DS source links]] | 1 | `kol-link <pkg>` — run a KOL package from the kol-ds-ui source instead of the registry, killing the publish→bump round trip during development. `--off` restores the published copy exactly |
 | _(none)_ | [[scripts/ref-system/INDEX|Reference cards]] | 1 | `ref [card] <word>` / `ref-<card>` — the reference-card system: what a TOOL does, glow-rendered tables narrowed by section-title word. **`ref --cards` is the live list** — this row deliberately does not copy it. Own folder: [[scripts/ref-system/INDEX|ref-system]] |
 | _(none)_ | [[note-system\|note]] | 1 | `note-<card> <word>` — explainer cards: what a thing MEANS (systems), where ref carries keybinds and steps. Same dialect, separate engine — the directory is the registry |
 | _(none)_ | [[md-preview\|md-preview]] | 1 | `md-preview` — yazi's markdown previewer: three modes on `prefix v` (`full` keeps the frontmatter both renderers discard), rendered to the pane width piper reports |

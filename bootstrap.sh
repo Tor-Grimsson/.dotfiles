@@ -164,8 +164,9 @@ UB_WIDGETS="$HOME/Library/Application Support/Übersicht/widgets"
 if [ -d "$DOT/ubersicht" ]; then
   ln -sf "$DOT/ubersicht/simplebarrc" "$HOME/.simplebarrc"
   if [ -d "$UB_WIDGETS" ]; then
-    ln -sfn "$DOT/ubersicht/kol-bookmarks.widget" "$UB_WIDGETS/kol-bookmarks.widget"
-    ln -sfn "$DOT/ubersicht/kol-notes.widget" "$UB_WIDGETS/kol-notes.widget"
+    # ONE widget, three panels (bookmarks · notes · reference) since 2026-08-14 —
+    # they were three widgets that each had to guess the next one's height.
+    ln -sfn "$DOT/ubersicht/kol-desk.widget" "$UB_WIDGETS/kol-desk.widget"
   fi
 fi
 

@@ -41,6 +41,26 @@ try:
 except Exception:
     sys.exit(0)
 
+# A heredoc body is data, not a command — a doc whose table has a `| git |` cell or
+# whose prose line starts with "git" must not read as a git call (denied the write
+# of 08-grants-and-gates.md, 2026-08-26). Bodies piped INTO a shell stay in: there
+# they are commands. ponytail: opener-line shell check only; `python3 <<PY` bodies
+# are stripped, same class as `python3 -c` which already passes the gate.
+def strip_heredocs(c):
+    out, lines, i = [], c.split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        out.append(line)
+        i += 1
+        m = re.search(r"(?<!<)<<(?!<)-?\s*(['\"]?)(\w+)\1", line)
+        if m and not re.search(r"(^|\|)\s*(sudo\s+)?(bash|sh|zsh|dash|ksh)\b", line):
+            while i < len(lines) and lines[i].strip() != m.group(2):
+                i += 1
+            i += 1  # the terminator line
+    return "\n".join(out)
+
+cmd = strip_heredocs(cmd)
+
 if not re.search(r"\b(git|wget|curl)\b", cmd):
     sys.exit(0)
 

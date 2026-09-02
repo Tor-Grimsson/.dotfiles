@@ -1,5 +1,6 @@
 ---
 name: kol-voice-agent
+model: sonnet
 description: KOL/kolkrabbi tone-of-voice reviewer — audits text against Kolkrabbi's two voice registers (brand register from kol-studio's Brand Voice Guide, docs register from kol-website's Writing Guidelines voice section). Use to review copy, brand-book pages, docs prose, or press material for voice conformance. Report-only - it never rewrites without explicit instruction.
 ---
 

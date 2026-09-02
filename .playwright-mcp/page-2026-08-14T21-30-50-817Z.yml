@@ -1,0 +1,7 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: reference
+    - generic [ref=e6]: "0"
+  - generic [ref=e7]:
+    - generic [ref=e8] [cursor=pointer]: ref
+    - generic [ref=e9] [cursor=pointer]: note

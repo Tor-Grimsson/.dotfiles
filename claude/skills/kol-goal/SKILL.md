@@ -5,12 +5,14 @@ description: Set a persistent goal that the goal-loop Stop hook enforces — whi
 
 # kol-goal — the non-stop work loop
 
-Sets an **active goal** that the `goal-loop` Stop hook (`claude/hooks/goal-loop.sh`) enforces: while a goal is active, any attempt to stop is **blocked** and the goal is re-injected, so work continues until the goal is explicitly finished. This is the "ralph loop." State lives at `.kol/llm-context/.active-goal.md` (ephemeral, gitignored).
+Sets an **active goal** that the `goal-loop` Stop hook (`claude/hooks/goal-loop.sh`) enforces: while a goal is active, any attempt to stop is **blocked** and the goal is re-injected, so work continues until the goal is explicitly finished. This is the "ralph loop." State lives at **`.kol/llm-context/.active-goal-<session_id>.md`** (ephemeral, gitignored).
+
+**The filename carries the session id (2026-08-15).** One shared `.active-goal.md` meant two sessions in one repo could not both hold a goal. The `session:` ownership line below makes a foreign goal *inert*, which stops an agent being trapped by someone else's goal — but the second session still had nowhere of its own to write, so it either clobbered live state or parked its goal somewhere the hook never reads and ran unenforced. That hit twice in one hour on 2026-08-15. Keying the file by session is the same fix the playbook already uses, and they cannot collide. The bare `.active-goal.md` is still read as a **fallback**, so every goal written before that date keeps working untouched.
 
 ## Commands
 
 **`/kol-goal <description>`** — start.
-1. Write `.kol/llm-context/.active-goal.md`:
+1. Write `.kol/llm-context/.active-goal-<session_id>.md` — **the id in the filename is the same one that goes on the `session:` line**, so the file is yours and no other session in the repo can be standing on it:
    ```
    status: active
    iter: 0
@@ -21,6 +23,7 @@ Sets an **active goal** that the `goal-loop` Stop hook (`claude/hooks/goal-loop.
    - [ ] T2 <second item>
    - [ ] T3 <third item>
    ```
+   Never write into a `.active-goal-*.md` whose `session:` is not yours, and never take over the bare `.active-goal.md` while it holds another session's live goal — that is the state-clobber the per-session filename exists to end. If you cannot determine your session id, fall back to the bare filename; the hook still reads it.
    **Break a multi-item goal into `- [ ]` lines, and tick each one as it lands.** The
    boxes are not decoration — the hook counts them, and `status: done` with any box
    unticked is **REFUSED**: the goal flips back to `active` and the next unticked item

@@ -3,7 +3,7 @@
 Filter: `ref-skill <word …>` · slash commands are **user-invoked** · `tmpl-` = output contract
 `## keys` is the chat keybindings — not slash commands
 
-## tmpl
+## tmpl — output format shape
 
 how the reply is SHAPED — invoke one, it governs the next reply
 
@@ -26,7 +26,24 @@ how the reply is SHAPED — invoke one, it governs the next reply
 ----
 doc: docs/operations/systems/claude-harness/INDEX.md
 
-## wl
+## claude — bullet clear action npm
+
+the live `/claude-` aliases · same contracts as `## tmpl`, different names
+
+| keys                 | does                                        |
+|----------------------|---------------------------------------------|
+| /claude-bullet       | reformat the last reply into lists/tables   |
+| /claude-clear        | restate the last reply with far fewer words |
+| /claude-action-items | strip the last reply to a numbered runbook  |
+| /claude-npm          | check a JS project's deps for updates       |
+| /claude-kol-ds       | the kol-ds-ui orientation gate              |
+| /dump                | research puked unparsed — verdict first     |
+| /output              | the reply-shape control panel               |
+
+----
+doc: docs/operations/systems/claude-harness/INDEX.md
+
+## wl — word budget length
 
 word budget — **standing** until another is set · overflow folds into the footer
 
@@ -38,15 +55,18 @@ word budget — **standing** until another is set · overflow folds into the foo
 | /tmpl-wl-40    | ~100 words      |
 | /tmpl-wl-10    | ~25 — verdict + footer |
 
-## mode — goal · jana · rosa
+## mode — goal · jana · rosa · nala
 
-what the agent may DO this turn
+what the agent may DO this turn — the three sisters escalate
 
 | keys        | does                                     |
 |-------------|------------------------------------------|
 | /jana       | answer only — zero tool calls            |
 | /yana       | same as jana                             |
 | /rosa       | research WITH tools, change NOTHING      |
+| /nala       | + scratch writes — the answer is a diff  |
+| nala scope  | copies · dry-runs · lint the copy        |
+| nala never  | the live tree · reload · install         |
 | /kol-goal   | goal the Stop hook won't let you abandon |
 |             | `- [ ]` items — `done` refused till all ticked |
 | /kol-goal-force | + refuses the ask-shaped exit — YOU decide |
@@ -58,6 +78,16 @@ what the agent may DO this turn
 | /kolds      | "the design system" — repo, 15 packages |
 | /kolds-ref  | cite a token/component before new       |
 
+## glance — check bump ticket
+
+| keys    | does                                        |
+|---------|---------------------------------------------|
+| /check  | are the KOL packages behind — read-only     |
+| /bump   | apply them · KOL only · nothing else        |
+| /ticket | this repo's lobby, 3 lines · queued · owed  |
+
+each answers ONE question and reports nothing else
+
 ## lobby
 
 | keys        | does                                          |
@@ -68,7 +98,7 @@ what the agent may DO this turn
 
 the whole system — states, where things go, the law: `ref-lobby`
 
-## maintain
+## maintain — log journal handoff
 
 | keys          | does                                      |
 |---------------|-------------------------------------------|
@@ -77,7 +107,7 @@ the whole system — states, where things go, the law: `ref-lobby`
 | /playbook     | live work journal entry                   |
 | /log-work-handoff | forward-looking state, mid-arc        |
 
-## keys
+## keys — undo draft stash
 
 | keys   | does                                     |
 |--------|------------------------------------------|

@@ -1,5 +1,6 @@
 ---
 name: kol-type-agent
+model: sonnet
 description: KOL/kolkrabbi typography specialist — type scales, font stacks, and typography CSS from tokens to components. Use for typography work in the kolkrabbi monorepo.
 ---
 

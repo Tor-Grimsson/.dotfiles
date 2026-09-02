@@ -41,5 +41,4 @@ Check in order, first that exists: 1. `.kol/llm-context/` (current) · 2. `.clau
 ```
 
 4. Update `<ctx>/AGENT-CONTEXT.md`: prepend (or mark the head entry) with a leading `🏁`, **trim the "Last updated" chain to 5**, and ensure **no open item survives** — each is closed or parked. AGENT-CONTEXT is *current state*; a closed arc is state, an open TODO is not.
-5. Reinforcement is automatic (the `agent-reinforce` hook) — nothing to load.
-6. Report **minimally** — one line: `🏁 Milestone logged: session-log/<file>.md`. Nothing more. A milestone closes reporting; it does not open it.
+5. Report **minimally** — one line: `🏁 Milestone logged: session-log/<file>.md`. Nothing more. A milestone closes reporting; it does not open it.

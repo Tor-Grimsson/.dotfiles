@@ -90,3 +90,13 @@ standing notice every agent should see at boot without anyone filing it.
 ships **0.24.0** — eighteen minors unrecorded, so the npm-facing channel is dead
 too. That one is kol-ds-ui's own problem, not dotfiles', and is noted here only
 because it is why the bulletin carries the whole load.
+
+## ✅ RESOLUTION — 2026-08-15
+
+`## 📢 BULLETIN` added to `claude/packages/scaffold/03-scaffold-llm-context/LLM_RULES.md`,
+directly under the startup protocol so it is read before work starts. Empty, with the
+convention line above it (dated, newest first, prune >1 month; cite the version, name the old
+behaviour, say what a repo must do).
+
+The method now exists — that was the ask. Announcements are written into it as they occur;
+the symlink does the distribution.

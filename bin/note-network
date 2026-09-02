@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# note-network — alias of `note network` (bin/note owns the engine).
+exec "$HOME/.dotfiles/bin/note" network "$@"

@@ -54,6 +54,8 @@ don't hand-copy the list anywhere; these three print the live one
 
 [e] lint · `ref --lint`
 
+## ref — a new card · add · create
+
 a NEW card is five edits, not one — the wrapper alone does nothing
 
 | step | what                                  |
@@ -64,7 +66,7 @@ a NEW card is five edits, not one — the wrapper alone does nothing
 | 4    | add a row to `usage()` — the index    |
 | 5    | create `bin/ref-<card>`, chmod +x     |
 
-## ref — the dialect, in one breath
+## ref — lint · the dialect, in one breath
 
 the full law is the doc: fold — this is what `ref --lint` refuses
 

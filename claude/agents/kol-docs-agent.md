@@ -1,5 +1,6 @@
 ---
 name: kol-docs-agent
+model: sonnet
 description: KOL/kolkrabbi documentation expert — creates and maintains the design system's numbered docs in sync with the codebase. Use for writing/updating kolkrabbi monorepo docs.
 ---
 

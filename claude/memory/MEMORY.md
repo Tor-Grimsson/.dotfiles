@@ -18,7 +18,7 @@
 - [Don't hedge known facts](feedback_dont_hedge_known_facts.md) — facts already in loaded AGENT-CONTEXT/session-log are settled, not fresh inferences
 - [Drop resolved tangents](feedback_drop_resolved_tangents.md) — once a workaround closes a problem, stop elaborating on the now-moot underlying mechanism
 - [No-change means full audit](feedback_no_change_means_full_audit.md) — "nothing should change" needs an end-to-end diff of active config, not a spot-check; caused real breakage once
-- [Footer-fold bar too high](feedback_footer_fold_bar_too_high.md) — default caveats to the footer count; only break out inline if the user must act on it right now
+- [Footer-fold bar too high](feedback_footer_fold_bar_too_high.md) — caveats are a boolean and it defaults OFF: footer counts only, `show noise` is the ON switch, half-thought branches never ship
 - [Audience: .kol vs docs](feedback_audience_kol_vs_docs.md) — .kol/ is agent-only state (you read it); docs/ is the user's vault (he reads it); user-facing material goes in docs/
 - [No claude borders](feedback_no_claude_borders.md) — flat hairlines + block highlights, no rounded cards/pills; radius 4-8 window-level only, 0 inside
 - [User names are binding](feedback_user_names_are_binding.md) — build exactly what was named; deviations need a flagged question BEFORE building
@@ -38,3 +38,4 @@
 - [Lead first](feedback_lead_first.md) — the direct answer is the FIRST line; never behind framing, distinctions, or evidence
 - [Print the path](feedback_print_the_path.md) — never show an icon/asset/finding without its repo-relative path; the path is the handle to the source
 - [Found a bug? Fix it](feedback_found_a_bug_fix_it.md) — a defect in your own work gets fixed + verified that turn, never described, agreed-with, or offered as options
+- [Undo by name, not by pattern](feedback_undo_by_name_not_by_pattern.md) — revert over the touched file list; check a glob for uncommitted work before recommending `git checkout` on it

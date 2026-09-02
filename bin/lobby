@@ -16,6 +16,14 @@ USAGE
   lobby --outbox        the receipts: what each repo filed elsewhere, what
                         came back, and what it still owes because of it
   lobby --paths         print the registered lobby paths (registry order)
+  lobby --watch         THIS repo only, both directions: one line when a
+                        receipt it filed comes back answered, one when a ticket
+                        lands in its inbox. Other repos' queues are theirs and
+                        their own sessions watch them. Stays armed for the
+                        session. Arm it — /ag-init step 6b
+  lobby --lint          every ledger carries the same six sections — States ·
+                        Queue · Closed · Archived · Filed elsewhere · History.
+                        Exits 1 on drift. humpty's aliases are sanctioned
   lobby -h|--help       this help
 
 WHAT IT READS
@@ -78,11 +86,21 @@ outbox_files() {
 }
 
 # Pull a "**Field:** value" line out of a receipt, minus the markdown furniture.
+# ponytail: LAST match wins. A receipt is APPEND-ONLY — the header states the
+# field when the ticket was filed and the closing block restates it, so the first
+# line is history and the last is the truth. Both bold shapes count: `**Key:**
+# value` (header) and `**Key: value.**` (what a closer writes). Reading the first
+# match, and only the first shape, left `mode-self-arms-from-its-own-docs` marked
+# OWED for 27 days after its own stub recorded the remainder closed.
 receipt_field() {
   awk -v key="$2" '
-    index($0, "**" key ":**") == 1 {
-      sub(/^\*\*[^*]*\*\*[ \t]*/, ""); gsub(/`/, ""); print; exit
+    index($0, "**" key ":") == 1 {
+      sub(/^\*\*[ \t]*/, ""); sub(/^[^:]*:[ \t]*/, "")
+      gsub(/\*\*/, ""); gsub(/`/, "")
+      sub(/^[ \t]+/, ""); sub(/[ \t]+$/, "")
+      v = $0
     }
+    END { if (v != "") print v }
   ' "$1"
 }
 
@@ -147,10 +165,188 @@ outbox() {
   [ -n "$any" ] || echo "lobby: no receipts — nothing filed elsewhere from any repo"
 }
 
+# Every ledger carries the SAME sections — a lobby is a shared system, not a
+# per-repo dialect. humpty predates the standard and its aliases are sanctioned
+# (docs/operations/systems/lobby/01-registry.md § Sibling ledgers).
+REQUIRED_SECTIONS='States|Queue|Closed|Archived|Filed elsewhere|History'
+lint() {
+  local bad=0 lp l name miss sec
+  while read -r lp; do
+    [ -n "$lp" ] || continue
+    name=$(lobby_name "$lp")
+    l=$(ledger "$lp")
+    if [ -z "$l" ]; then
+      printf '%-12s  NO LEDGER — INDEX.md or LEDGER.md is what makes it a lobby\n' "$name"
+      bad=$((bad + 1)); continue
+    fi
+    miss=''
+    while IFS= read -r sec; do
+      # humpty's sanctioned aliases: The register = Closed, Archive = Archived.
+      case "$name:$sec" in
+        humpty:Closed)   grep -qi '^## The register' "$l" && continue ;;
+        humpty:Archived) grep -qi '^## Archive'      "$l" && continue ;;
+      esac
+      grep -qi "^## ${sec}" "$l" || miss="$miss $sec"
+    done < <(printf '%s\n' "$REQUIRED_SECTIONS" | tr '|' '\n')
+    if [ -n "$miss" ]; then
+      printf '%-12s  missing:%s\n' "$name" "$miss"
+      bad=$((bad + 1))
+    fi
+  done < <(lobby_paths)
+  if [ "$bad" -eq 0 ]; then
+    echo "lobby --lint: every registered ledger carries all six sections"
+  else
+    echo "lobby --lint: $bad ledger(s) off-standard — a missing section is a"
+    echo "              silent record, not a style choice. Spec: 04-conventions.md"
+    return 1
+  fi
+}
+
+# --watch: BOTH halves of the pipeline, across the WHOLE estate.
+#
+# It used to watch one lobby — the one the cwd sits in — and only its outbox.
+# That left two holes the user hit daily: sitting in repo A you heard nothing
+# about the other eight, and a ticket ARRIVING anywhere was invisible until that
+# repo's next boot (lobby-inbox.sh is a SessionStart hook, so it fires once).
+# One watcher now walks the registry and reports movement in either direction:
+#
+#   outbox/ gains a `## RETURNED` section  → your ticket came back answered
+#   inbox/  gains an entry file            → a ticket was filed to that repo
+#
+# So one live session anywhere covers every lobby, and no repo has to be told to
+# go check. Arm it as a Monitor — /ag-init step 6b.
+#
+# STAYS ARMED FOR THE SESSION — it does NOT exit on an empty outbox. It used to,
+# and that made it dead in exactly the case it exists for: file a ticket at 10:00
+# and the answer at 14:00 reaches a session holding no watcher. A quiet estate
+# pays one process asleep on a 60s timer. User ruling 2026-08-30 — see the retired
+# ticket lobby/archive/lobby-watch-exit-when-idle.md, which asked for the guard
+# back and was overruled on this exact trade.
+#
+# Pending = a receipt the destination has not answered yet: no `Last known` at
+# all, or one still at 🔵 🟡 🟠. A 🔴 is an answer (blocked on a ruling), not a
+# wait. The predicate decides what is worth PRINTING, never whether to watch.
+receipt_pending() {
+  local last
+  # A RETURN IS A SECTION, NOT A HEADER (fixed 2026-08-30). lobby-return.sh
+  # APPENDS `## ✅ RETURNED` / `## ↩ RETURNED` and never rewrites the
+  # `**Last known:**` line — so every genuine return still reads 🔵 `filed` at
+  # the top, and gating on that field alone skipped all of them. The watch fired
+  # exactly once in a session with four returns, and only on a receipt the user
+  # had hand-edited to 🔴. Check the section first; the header is a fallback.
+  grep -qE '^## .*RETURNED' "$1" && return 1
+  last=$(receipt_field "$1" 'Last known')
+  case "$last" in ''|🔵*|🟡*|🟠*) return 0 ;; *) return 1 ;; esac
+}
+
+# THE SIGNAL IS A NEW RETURN SECTION, NOT A FILE CHANGE (fixed 2026-08-30).
+# mtime+size fired on every edit the local agent made — squaring a remainder,
+# appending an ADOPTED section, correcting a state line — so a session doing its
+# own bookkeeping woke itself repeatedly and the real returns were lost in it.
+# Counting `## RETURNED` headings is the actual event: the destination adds one,
+# nothing local does. An inbox entry needs no count — its arrival IS the event.
+#
+# One line per watched file, keyed by ABSOLUTE path so two lobbies cannot collide:
+#   R:<path> <count of `## RETURNED` sections>   a receipt some repo filed out
+#   T:<path> 1                                   a live ticket in some inbox
+watch_stamps() {
+  local lp f
+  while read -r lp; do
+    [ -n "$lp" ] || continue
+    # ONE grep for the whole outbox, not one per receipt. Per-file spawns cost
+    # 1.5s a tick across the estate's ~190 receipts; a single grep costs ~40ms,
+    # and this runs every 60s forever. /dev/null forces grep's multi-file
+    # `<path>:<count>` shape even when a lobby holds exactly one receipt.
+    # `|| true`: grep exits 1 when a file has no match, which is the normal case.
+    outbox_files "$lp" | tr '\n' '\0' \
+      | xargs -0 grep -cE '^## .*RETURNED' /dev/null 2>/dev/null \
+      | grep -v '^/dev/null:' | sed 's/^/R:/; s/:\([0-9][0-9]*\)$/ \1/' || true
+    while read -r f; do
+      [ -n "$f" ] || continue
+      # 🗄️ a collection is not queue work — it never closes, so announcing one
+      # starts work with no end. lobby-inbox.sh skips them at boot; so does this.
+      # `if`, not `&&` — under `set -e` a failing && list would kill the sweep.
+      if head -c 400 "$f" 2>/dev/null | grep -q '🗄️'; then continue; fi
+      printf 'T:%s 1\n' "$f"
+    done < <(queue_files "$lp")
+  done < <(lobby_paths)
+}
+
+# The lobby a watched file belongs to: <lobby>/outbox/x.md and <lobby>/inbox/x.md
+# both answer <lobby>, and a pre-inbox lobby's loose <lobby>/x.md does too.
+watch_owner() {
+  local d
+  d=$(dirname "$1")
+  case "$d" in */inbox|*/outbox) dirname "$d" ;; *) printf '%s' "$d" ;; esac
+}
+
+watch_estate() {
+  local prev cur key f was now mine= lp root interval="${LOBBY_WATCH_INTERVAL:-60}"
+  # A RECEIPT is yours wherever you sit — you filed it, so it is reported from
+  # any repo. A TICKET landing in someone else's inbox is THEIR queue: their
+  # boot hook announces it when they get there, and narrating it here is noise
+  # in the one channel that is supposed to be worth reading. User ruling,
+  # 2026-08-31, after three kol-ds-ui arrivals were read out in a dotfiles
+  # session that could not act on any of them.
+  here=$(pwd -P)
+  while read -r lp; do
+    [ -n "$lp" ] || continue
+    root="${lp%/lobby}"
+    case "$here" in "$root"|"$root"/*) mine="$lp" ;; esac
+  done < <(lobby_paths)
+  prev=$(watch_stamps)
+  while :; do
+    sleep "$interval"
+    cur=$(watch_stamps)
+    if [ "$cur" != "$prev" ]; then
+      while read -r key; do
+        [ -n "$key" ] || continue
+        f="${key#*:}"
+        was=$(printf '%s\n' "$prev" | awk -v k="$key" '$1 == k { print $2 }')
+        now=$(printf '%s\n' "$cur"  | awk -v k="$key" '$1 == k { print $2 }')
+        [ -n "$now" ] || continue
+        case "$key" in
+          R:*)
+            # Only a GROWN return count is a return. A file whose count is
+            # unchanged was edited locally; a file that vanished is not news.
+            [ "${was:-0}" -lt "$now" ] || continue
+            # THIS repo's receipts only — same law as the tickets above. An
+            # answer owed BY kol-website is read by a kol-website session, at
+            # its own boot (ag-init step 6) and by its own watch. Reporting it
+            # here narrates a queue this session cannot act on: 30 receipts in
+            # one afternoon, none of them dotfiles'. User ruling 2026-09-01.
+            [ "$(watch_owner "$f")" = "$mine" ] || continue
+            # `Filed` is "<date> → <dest>"; the arrow points OUT. A receipt coming
+            # back reads better as ← <dest>, so keep the destination, drop the date.
+            printf 'LOBBY RECEIPT — %s: %s ← %s · %s · owed: %s\n' \
+              "$(lobby_name "$(watch_owner "$f")")" \
+              "$(basename "$f" .md)" \
+              "$(receipt_field "$f" 'Filed' | sed 's/.*→ *//')" \
+              "$(receipt_field "$f" 'Last known')" \
+              "$(receipt_field "$f" 'Remainder here')"
+            ;;
+          T:*)
+            # A ticket is news only the first time it is seen. Editing one, or
+            # closing it out of inbox/, is not an arrival. And only THIS repo's.
+            [ -z "$was" ] || continue
+            [ "$(watch_owner "$f")" = "$mine" ] || continue
+            printf 'LOBBY TICKET — %s → %s · queued\n' \
+              "$(basename "$f" .md)" "$(lobby_name "$(watch_owner "$f")")"
+            ;;
+        esac
+      done < <(comm -13 <(printf '%s\n' "$prev" | sort) \
+                        <(printf '%s\n' "$cur"  | sort) | awk '{print $1}' | sort -u)
+      prev=$cur
+    fi
+  done
+}
+
 case "${1:-}" in
   --paths)  lobby_paths; exit 0 ;;
   --counts) counts; exit 0 ;;
   --outbox) outbox; exit 0 ;;
+  --lint)   lint; exit $? ;;
+  --watch)  watch_estate; exit 0 ;;
 esac
 
 command -v fzf >/dev/null || { counts; exit 0; }

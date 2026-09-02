@@ -3,6 +3,21 @@
 Filter: `ref-vim <word …>` · seven surfaces, four dialects. Stops you
 trying nvim keys somewhere that only speaks four of them.
 
+## esc escape
+
+one key, seven meanings — this is the router
+
+| surface   | esc does                                   |
+|-----------|--------------------------------------------|
+| nvim      | INSERT -> NORMAL — the real thing          |
+| zsh       | INSERT -> NORMAL · ctrl-[ is the same      |
+| claude    | insert/visual -> NORMAL — does NOT stop it |
+| claude    | to interrupt: Ctrl+C — see `claude — stop` |
+| tmux copy | leaves copy-mode (q does it too)           |
+| yazi      | clear selection / exit visual              |
+| broot     | clears the filter                          |
+| any popup | backs out of an fzf picker — see ref-tmux  |
+
 ## nvim — true vim
 
 the only full implementation · everything else here is a subset
@@ -105,15 +120,20 @@ the plugin re-inits zle at the FIRST PROMPT and wipes earlier bindkeys ·
 
 | fact                | value                                    |
 |---------------------|------------------------------------------|
-| the off switch      | VI_MODE=false in .zshrc, then exec zsh   |
+| the off switch      | VI_MODE=false in .zshrc — see [e]        |
 | ZVM_LINE_INIT_MODE  | $ZVM_MODE_INSERT — prompts start typing  |
 | ZVM_NORMAL_MODE_CURSOR | $ZVM_CURSOR_BLOCK                     |
 | ZVM_INSERT_MODE_CURSOR | $ZVM_CURSOR_BEAM                      |
-| ZVM_TERM            | xterm-256color — cursor shapes in tmux   |
 | jk as esc           | ZVM_VI_INSERT_ESCAPE_BINDKEY — COMMENTED |
-| do NOT set          | zsh's KEYTIMEOUT — the plugin owns it    |
-| normal-mode binds   | go in zvm_after_lazy_keybindings, not    |
-|                     | zvm_after_init — those keymaps lazy-load |
+
+[e] — turn vi-mode off, from any shell:
+
+```sh
+nvim ~/.dotfiles/shell/.zshrc
+exec zsh
+```
+
+ZVM_TERM · KEYTIMEOUT · the lazy-keybindings rule live in the doc below.
 
 ----
 doc: docs/documentation/01-shell-terminal/28-zsh-vi-mode.md

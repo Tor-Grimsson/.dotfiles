@@ -79,3 +79,24 @@ fd -t d | fzf | pbcopy
 
 ----
 doc: docs/documentation/02-file-management/INDEX.md
+
+## regex — the pattern language
+
+| keys    | does                                |
+|---------|-------------------------------------|
+| .       | any one character                   |
+| .* .+   | any run (0+ · 1+)                   |
+| ^ $     | line start · line end               |
+| [abc]   | one of these — [0-9] digit          |
+| [^abc]  | anything BUT these                  |
+| \w \s \b | word char · whitespace · word edge |
+| a\|b    | a or b                              |
+| {2,4}   | repeat count                        |
+| \.      | a literal dot (escape the special)  |
+
+[e] — as typed:
+
+```sh
+grep -rn "^## " ref
+grep -rniE "glow|mdcat" docs/scripts
+```

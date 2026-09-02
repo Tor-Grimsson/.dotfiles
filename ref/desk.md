@@ -37,7 +37,7 @@ modifier note: aerospace = ctrl-alt (alt stays free for the terminal) · reload 
 | cmd-alt-s       | main + stack                      |
 | cmd-alt-shift-f | fullscreen                        |
 
-## aerospace — rules
+## aerospace — rules float
 
 | keys      | does                                                    |
 |-----------|---------------------------------------------------------|
@@ -59,28 +59,17 @@ modifier note: aerospace = ctrl-alt (alt stays free for the terminal) · reload 
 
 ## aerospace — panels
 
-Some windows wear another app's bundle id. A rule written for the app
-catches the panel too — only a title guard separates them.
+| keys           | does                                    |
+|----------------|-----------------------------------------|
+| find a panel   | list-windows — a panel is not an app    |
+| the panel      | must be OPEN — it is transient          |
 
-| the trap        | fact                                       |
-|-----------------|--------------------------------------------|
-| Quick Look      | reports as com.apple.finder — an XPC       |
-|                 | service on Finder's behalf                 |
-| the tell        | window title is literally `Quick Look`     |
-|                 | — NOT the previewed filename, so stable    |
-| the symptom     | spacebar-preview jumped monitors and took  |
-|                 | that monitor's workspace with it           |
-| the cause       | Finder's `move-node-to-workspace W` fired  |
-|                 | on the panel; a workspace lives on ONE     |
-|                 | monitor, so both moved                     |
-| the guard       | `if.window-title-regex-substring` rule     |
-|                 | ABOVE the app rule — first match wins      |
-| find any panel  | list-windows, not list-apps — a panel is   |
-|                 | not an app, it has no entry there          |
+[e] — as typed, with the preview on screen:
 
-[e] catch it · `aerospace list-windows --monitor all --app-bundle-id <id>`
-[e] title too · add `--format '%{app-bundle-id} | %{window-title}'`
-[e] the panel must be OPEN — transient, gone when you dismiss it
+```sh
+aerospace list-windows --monitor all --app-bundle-id com.apple.finder
+aerospace list-windows --monitor all --format '%{app-bundle-id} %{window-title}'
+```
 
 ## aerospace — mode
 
@@ -89,6 +78,22 @@ catches the panel too — only a title guard separates them.
 | ctrl-alt-shift-; | service mode (esc reloads config)          |
 | cmd-alt-shift-r  | resize mode (hjkl · b balance · esc out)   |
 | cmd-alt-shift-d  | aerospace OFF                              |
+
+## aerospace — reload restart
+
+| keys                 | does                                  |
+|----------------------|---------------------------------------|
+| ctrl-alt-shift-; esc | service mode, then esc reloads config |
+| r                    | in aero-add's form — the live step    |
+| cmd-alt-shift-d      | aerospace OFF — it ignores every key  |
+| ⇧⌥⌘E                 | back ON — raycast, not aerospace      |
+
+[e] — as typed, from anywhere:
+
+```sh
+aerospace reload-config
+aerospace enable on
+```
 
 ----
 doc: docs/documentation/09-productivity-desktop/05-aerospace.md
@@ -123,22 +128,24 @@ anything else back. Set in macos/defaults.sh, not a GUI.
 arrows/⏎/⌫ are Magnet's exact chords — those were never contested. The ten
 LETTERS moved to cmd-ctrl because aerospace owns ctrl-alt-u i j k d f g e t c.
 
-## rectangle — geometry
+## rectangle — geometry gaps
 
-Every setting is a `defaults` key, which is why it is tracked at all. The
-numbers MIRROR aerospace [gaps] so a floated window lines up with a tiled one.
+Every setting is a `defaults` key, which is why it is tracked at all. Rectangle
+STACKS gapSize onto every screen edge and aerospace does not, so each edge key
+is aerospace's value MINUS gapSize. The SUM is what lands.
 
-| key                          | value | is                        |
-|------------------------------|-------|---------------------------|
-| gapSize                      | 24    | gutter BETWEEN windows    |
-| screenEdgeGapTop             | 48    | = aerospace outer.top     |
-| screenEdgeGapRight           | 304   | = aerospace outer.right   |
-| screenEdgeGapLeft/Bottom     | 10    | = aerospace outer.left    |
-| screenEdgeGapsOnMainScreenOnly | true | 304/48 on the iMac only  |
+| key                          | value | is                             |
+|------------------------------|-------|--------------------------------|
+| gapSize                      | 10    | gutter between windows AND +every edge |
+| screenEdgeGapTop             | 38    | +10 = aerospace outer.top 48   |
+| screenEdgeGapRight           | 294   | +10 = aerospace outer.right 304 |
+| screenEdgeGapLeft/Bottom     | 0     | +10 = aerospace outer.left 10  |
+| screenEdgeGapsOnMainScreenOnly | true | those apply to the iMac only  |
 | applyGapsToMaximize          | 2     | else Maximize fills edge-to-edge |
 
 [e] the source of truth · `macos/defaults.sh` § Rectangle
 [e] no per-DISPLAY values — main-vs-rest is as fine as Rectangle gets
+[e] change gapSize and all four edge keys must move with it
 
 ## aerospace — displays
 
@@ -148,28 +155,15 @@ numbers MIRROR aerospace [gaps] so a floated window lines up with a tiled one.
 | ctrl-alt-cmd-←  | send WINDOW to prev display, focus follows |
 | ctrl-alt-shift-tab | moves the whole WORKSPACE instead       |
 
-Do NOT give a snapping app these chords. A TILED window belongs to a
-workspace and a workspace to ONE monitor, so an app that moves the frame
-gets re-tiled home — it flashes onto the other display and snaps back,
-which reads as rejection. Only floating windows escape it.
-`move-node-to-monitor` moves the node in aerospace's own model, so it
-sticks. Diagnosed 2026-07-31 against Magnet.
+----
+doc: docs/documentation/09-productivity-desktop/05-aerospace.md
 
 ## rectangle — namespace
 
-aerospace owns ctrl-alt. Magnet squatted on 11 of those chords and lost every
-one — whoever registers first wins, so its snaps just silently did nothing.
-Do not repeat that; give Rectangle its own band.
-
-| chord            | already taken by aerospace |
-|------------------|----------------------------|
-| ctrl-alt-h j k l | focus ← ↓ ↑ →              |
-| ctrl-alt-LETTER  | workspace switch, 26 of them |
-| ctrl-alt-1–9     | workspace 1–9              |
-| ctrl-alt-cmd-← → | window → prev / next display |
-| cmd-alt-g s d m u | grid · stack · dock · menubar |
-
 free bands worth using: ctrl-shift · cmd-ctrl · ctrl-alt-shift-LETTER
+
+----
+doc: docs/documentation/09-productivity-desktop/05-aerospace.md
 
 ## hidden bar — menu
 
@@ -180,7 +174,7 @@ free bands worth using: ctrl-shift · cmd-ctrl · ctrl-alt-shift-LETTER
 | pin one     | cmd-drag it RIGHT of the `|` separator     |
 | Übersicht   | lives here — its icon is the app's ONLY UI |
 
-## widgets — toggles
+## widgets — toggles dock menubar
 
 | keys      | does                                 |
 |-----------|--------------------------------------|
@@ -190,6 +184,7 @@ free bands worth using: ctrl-shift · cmd-ctrl · ctrl-alt-shift-LETTER
 | cmd-alt-r | refresh all widgets (double-pass)    |
 | cmd-alt-n | kol-notes sticky                     |
 | cmd-alt-b | kol-bookmarks sticky                 |
+| kol-desk  | 1 widget: bookmarks·notes·reference  |
 
 cmd-alt-d is macOS's own (symbolic hotkey 52). Never bind it in aerospace —
 both fire, autohide flips twice, the dock looks frozen. bin/dock-toggle
@@ -247,20 +242,6 @@ sliding under the widget column on the other monitor.
 | debug   | Übersicht icon → Debug Console            |
 | icon    | Hidden Bar collapses it — click the `›`   |
 | browser | 127.0.0.1:41416 — NOT localhost           |
-
-Debug Console is icon-ONLY: `Uebersicht.sdef` exposes just refresh, reload
-and quit, so it can never be keybound. `localhost:41416` answers 400 — the
-server binds 127.0.0.1 and rejects the localhost Host header. Übersicht is
-an agent app (LSUIElement) — it has no window and never "opens".
-
-## widgets — ubersicht seam
-
-| the seam  | fact                                          |
-|-----------|-----------------------------------------------|
-| gutter    | aerospace outer.right 304 = 280 widget +12 +12 |
-| top       | aerospace outer.top 48 = the widget top edge   |
-| bar hooks | exec-on-workspace-change + on-focus-changed    |
-| they hit  | widget id simple-bar-index-jsx (the WHOLE bar) |
 
 ----
 doc: docs/documentation/09-productivity-desktop/07-ubersicht.md

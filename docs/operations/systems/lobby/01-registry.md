@@ -2,7 +2,7 @@
 title: The four lobbies — paths, flags, and what belongs where
 type: reference
 status: active
-updated: 2026-08-01
+updated: 2026-08-27
 description: The registered lobbies (dotfiles, humpty, kol-website, kol-ds-ui), how a flag name is derived from a path, what belongs in each queue, and how a fifth repo joins.
 tags:
   - project/dotfiles
@@ -17,7 +17,7 @@ related:
 
 `~/.dotfiles/files/folders.md` § `lobby` is the **single catalog**. `clip-drop.sh` parses it at runtime; the skills read it; `bin/lobby` reads it. Nothing hardcodes the list — a hardcoded copy is exactly how `ref-pick` silently lost three cards.
 
-## The four
+## The eight
 
 | lobby | path | flag | skill | holds |
 |---|---|---|---|---|
@@ -25,8 +25,16 @@ related:
 | **humpty** | `~/dev/projects/kol-dumpty/humpty/lobby` | `--humpty` | `/lobby-humpty` | agent behaviour — muzzle, output discipline, gates, laws ignored |
 | **kol-website** | `~/dev/projects/kol-website/lobby` | `--kol-website` | `/lobby-web` | site content · UI issues |
 | **kol-ds-ui** | `~/dev/projects/kol-ds-ui/lobby` | `--kol-ds-ui` | `/lobby-ds` | component specs · tokens · design-system behaviour |
+| **kol-mirror** | `~/dev/projects/kol-mirror/lobby` | `--kol-mirror` | — | mirror surface — UI, app shell, DS consumption |
+| **kol-monitor** | `~/dev/projects/kol-monitor/lobby` | `--kol-monitor` | — | `monitor.kolkrabbi.io` — UI, app shell, DS consumption |
+| **kol-r2b2** | `~/dev/projects/kol-r2b2/lobby` | `--kol-r2b2` | — | R2/B2 buckets — content, upload pipeline, manifests, Pages deploys |
+| **kol-fxr** | `~/dev/projects/kol-fxr/lobby` | `--kol-fxr` | — | the design editor (`@kolkrabbi/design-editor`) — UI, app shell, DS consumption |
 
-Every one of the four is both a **destination** (its `inbox/`) and a **filer** (its `outbox/`) — the roles are per-ticket, not per-repo. dotfiles received `agent-init-docs-index` from kol-ds-ui and filed `goal-loop-is-repo-scoped`'s re-home in the same week.
+The last three joined **2026-08-15**. None has a `/lobby-<name>` skill yet — per step 4 below, `clip-drop.sh --<flag>` covers a repo that files occasionally, and a skill is earned by receiving tickets often.
+
+**kol-fxr** joined **2026-08-27** — the kol-monitor case repeated: twenty-two receipts into kol-ds-ui, kol-mirror and kol-monitor had sat in its `outbox/` since 2026-08-09 with no ledger and no `inbox/`, invisible to `bin/lobby` and skipped by `lobby-close` until the ledger and the registry row were written.
+
+Every one is both a **destination** (its `inbox/`) and a **filer** (its `outbox/`) — the roles are per-ticket, not per-repo. dotfiles received `agent-init-docs-index` from kol-ds-ui and filed `goal-loop-is-repo-scoped`'s re-home in the same week. **kol-monitor joined as a pure filer**: four receipts into kol-ds-ui sat in its `outbox/` from 2026-08-12 onward with no ledger and no `inbox/` above them, so `bin/lobby` could not see the lobby at all — a reminder that the registry row and the ledger are what make a folder a lobby, not the folder.
 
 The **flag** is derived, not declared: the last path segment before `/lobby`, minus a leading dot (`lobby_flag()` in `clip-drop.sh`). `~/.dotfiles/lobby` → `dotfiles`. Add a registry row and the flag falls out.
 
@@ -35,7 +43,7 @@ The **skill name** is the flag, shortened only where the flag is unwieldy: `kol-
 ## How a fifth repo joins
 
 1. `mkdir -p <repo>/lobby/{inbox,done,archive,outbox,_assets}`
-2. Copy a ledger — `~/.dotfiles/lobby/INDEX.md` is the reference implementation; change the title, the flag, and the **bar for closed**. Keep the empty **Filed elsewhere** section: a repo with no `outbox/` section silently loses every receipt sent back to it.
+2. Copy a ledger — `~/.dotfiles/lobby/INDEX.md` is the reference implementation; change the title, the flag, and the **bar for closed**. Keep **all six sections** (`States` · `Queue` · `Closed` · `Archived` · `Filed elsewhere` · `History`) even when empty — a missing section is a place a record cannot be written, so the record is lost rather than visibly absent. Then run **`bin/lobby --lint`**, which checks the six across every registered ledger and exits 1 on drift. Spec: [[04-conventions|04-conventions]] § The ledger's sections.
 3. Add the row to `files/folders.md` § `lobby`. The `clip-drop.sh` flag now works with no code change.
 4. Add a `/lobby-<name>` skill only if the repo will receive tickets *from elsewhere often*. `clip-drop.sh --<flag>` covers the occasional case without one.
 5. Add the row to the table above and to [[05-lookup|05-lookup]].

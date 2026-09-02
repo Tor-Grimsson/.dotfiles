@@ -46,6 +46,12 @@ The `Definition of done` block is what lets an agent later prove the bar was met
 
 ### The staged date — the field is `staged:`, at both ends
 
+> **`staged:` is when the entry was WRITTEN, never when a row was added for it** (user ruling,
+> 2026-08-15). Rowing a ticket late is bookkeeping catching up; it does not restart the clock. If
+> an entry has no `Staged:` line, take the file's birth date (`stat -f %SB`) — do **not** date it
+> today. `index-md-is-router-only` was rowed on 2026-08-15 and stamped 2026-08-15; it was written
+> **2026-08-03**, so the ageing rule would have read a 12-day-old ticket as brand new.
+
 The one field the protocol reads *mechanically*, so its name is not a matter of local taste. It is what [[02-lifecycle|02-lifecycle]] § Staleness measures and what `/lobby-hygiene` dates a back-filled receipt from.
 
 | where the entry is | the field | written as |
@@ -61,6 +67,23 @@ The one field the protocol reads *mechanically*, so its name is not a matter of 
 ## Evidence
 
 Screenshots and files go in `<lobby>/_assets/`, referenced from the entry. A screenshot in a lobby entry is **evidence, not decoration** — a reader is expected to open it. `clip-drop.sh` names them `<NAME>_<timestamp>.png` and appends the embed, so re-running it on the same NAME stacks evidence rather than overwriting.
+
+## The ledger's sections — six, identical in every repo
+
+A lobby is **one shared system**, not a per-repo dialect. Every registered ledger carries the same
+six `## ` sections, in this order, present even when empty:
+
+`States` · `Queue` · `Closed` · `Archived` · `Filed elsewhere` · `History`
+
+An absent section is not a style choice — it is a **place a record cannot be written**, and the
+record is silently lost instead of visibly missing. Two live cases, both found 2026-08-15:
+kol-website had no `Closed`/`Archived`/`History` at all, and kol-ds-ui had no `Closed` while
+**29 entries sat in `done/`** with no row anywhere.
+
+**Enforced, not asked for:** `bin/lobby --lint` checks all six across every registered ledger and
+exits 1 on drift. Run it after touching any ledger. The only sanctioned deviation is **humpty**,
+which predates the standard — its `The register` = `Closed` and `Archive` = `Archived`, and the
+lint knows both aliases ([[01-registry|01-registry]] § Sibling ledgers).
 
 ## A ledger row
 

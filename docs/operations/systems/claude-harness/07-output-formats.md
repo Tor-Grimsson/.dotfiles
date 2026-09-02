@@ -24,7 +24,7 @@ related:
 
 `05-working-rules` *states* the Report-shape rules and `06-claude` describes the voice; this doc *shows* them — the reply skeleton plus a gallery of named layouts so the shape is legible at a glance. Refer to a layout by name ("use the build-report layout"). Source of the rules is `claude/CLAUDE.md` → **Report shape**.
 
-The `agent-reinforce` **UserPromptSubmit hook** (2026-07-08, replacing the old `agent-output-format` skill bundle) condenses these same rules into a re-grounding checkpoint, injected on a cadence in every session — full on turn 1, compact every ~5 turns. This doc is the full reference; the hook is the mid-session nudge — and unlike the skills it re-grounds *between* `/agent-init` and `/log-work`, not only at them.
+The `agent-reinforce` **UserPromptSubmit hook** (2026-07-08, replacing the old `agent-output-format` skill bundle) condensed these same rules into a re-grounding checkpoint injected on a cadence. **It is retired** — moved to `_tmp/2026-08-03-agent-behaviour-to-humpty/claude-hooks/` when agent behaviour went to humpty, which was itself uninstalled 2026-08-09. **Nothing re-grounds the report shape mid-session today**; this doc and `claude/CLAUDE.md` are the only carriers, both read at turn 1 and never again. (Corrected 2026-08-15 — four skills asserted the hook was live.)
 
 ## The skeleton — v2 (current, 2026-08-01)
 

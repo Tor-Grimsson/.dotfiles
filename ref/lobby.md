@@ -19,14 +19,35 @@ Protocol, states, entry shape: docs/operations/systems/lobby/
 | /lobby-ds       | → kol-ds-ui components · tokens          |
 | /lobby-icon     | → an SVG into the shared icon set        |
 
+## lobby — file a ticket
+
+write a ticket INTO another repo — the owning repo reads it there
+
+| keys            | does                                     |
+|-----------------|------------------------------------------|
+| /lobby          | the router — asks file · read · audit    |
+| /lobby-dotfiles | → scripts · configs · ref cards · desk   |
+| /lobby-humpty   | → agent behaviour · muzzle · gates       |
+| /lobby-web      | → kol-website content · UI               |
+| /lobby-ds       | → kol-ds-ui components · tokens          |
+| /lobby-icon     | → an SVG into the shared icon set        |
+| clip-drop.sh    | file a SCREENSHOT — see the scripts bit  |
+
 ## lobby — scripts
 
 | keys                         | does                               |
 |------------------------------|------------------------------------|
-| pfx C-k                      | lobby — fzf over all four queues   |
+| pfx C-k                      | lobby — fzf over all seven queues  |
 | lobby --counts               | queue · done · archived · out·owed |
 | lobby --outbox               | receipts — filed out, what's owed  |
 | lobby --paths                | the registered lobby paths         |
+| lobby --lint                 | all 6 ledger sections · 1 on drift  |
+| lobby --watch                | THIS repo both ways — a receipt    |
+|                              | back · a ticket landing            |
+|                              | /ag-init arms it as a Monitor      |
+| (automatic)                  | lobby-peer hook — fires on a write  |
+|                              | into any inbox/: row · receipt ·    |
+|                              | SendMessage the live peer session   |
 | ref-lobby                    | this card                          |
 |                              |                                    |
 | ## clip-drop                 | screenshot straight into a lobby   |
@@ -35,6 +56,30 @@ Protocol, states, entry shape: docs/operations/systems/lobby/
 | pfx C-p                      | the capture menu (clip-drop)       |
 
 flags: `--dotfiles` · `--humpty` · `--kol-website` · `--kol-ds-ui`
+flag-only (no skill): `--kol-mirror` · `--kol-monitor` · `--kol-r2b2`
+
+[e] screenshot in the clipboard, filing it from anywhere:
+
+```sh
+clip-drop.sh --lobby
+clip-drop.sh --dotfiles ref-card-gap
+clip-drop.sh --dotfiles ref-card-gap --desc "no video section"
+clip-drop.sh --humpty overload
+lobby --counts
+```
+
+## lobby — queue · inbox · outbox
+
+| keys           | does                                    |
+|----------------|-----------------------------------------|
+| pfx C-k        | fzf over all seven queues               |
+| /lobby-list    | print THIS repo's queue, start nothing  |
+| lobby --counts | queue · done · archived · out·owed      |
+| lobby --outbox | receipts — filed out, what's owed       |
+| inbox/         | sent TO this repo — the queue           |
+| outbox/        | filed BY this repo — the receipts       |
+| 📌 remainder    | closed there, still owed HERE           |
+| /ag-init       | prints 📌 first, at boot                 |
 
 ## lobby — the receipt
 
@@ -46,6 +91,7 @@ filing writes `<this repo>/lobby/outbox/<slug>.md`; the CLOSER writes back to it
 | outbox/         | filed BY this repo — the receipts        |
 | 📌 remainder     | closed there, still owed HERE            |
 | /ag-init        | prints 📌 first, at boot                  |
+| lobby --watch   | armed at boot — every lobby, both ways   |
 
 the destination ledger is the truth; a receipt is a dated copy of it.
 

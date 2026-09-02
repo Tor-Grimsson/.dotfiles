@@ -104,6 +104,21 @@ The letters no longer spell a clean per-word mnemonic — **m**ark**d**own still
 
 **This is the same trick `$EDITOR` handoffs use.** Tools that open your editor for a message — git's `COMMIT_EDITMSG`, and Claude Code's compose-in-editor — write a **real temp file with a real extension** and open the editor on that. There's no hidden autosave system; the extension just lets normal filetype detection do the work. If you want a scratch note to behave like markdown *and* survive a crash, give it a name (`~/_inbox/x.md`) so swapfile and undofile have something to key on — see § Crash safety.
 
+### Markdown tooling — what is and isn't installed
+
+Evicted verbatim from `ref/nvim.md` § *Markdown — md prose* in the 2026-08-14 ref
+audit — a ref card carries keybinds, not the reasoning behind them. The first
+paragraph restates § *The trigger is the filetype* above; kept here so nothing
+was lost in the move.
+
+> the trigger is the FILETYPE, not the filename and not saving. A `:enew`
+> notepad has ft="" so it gets nothing — `<leader>`md sets it and the whole
+> ftplugin fires at once, unsaved. Same trick $EDITOR handoffs use: they mint
+> a temp file WITH a .md extension so detection does it for them.
+
+> treesitter parses it (markdown + markdown_inline). No md LSP (no marksman
+> in mason) and no render/preview plugin — conceal is the whole prose view.
+
 ## Crash safety — swapfile + undofile
 
 **Changed 2026-07-31 after a real loss.** `swapfile` was `false` and `undofile` was
@@ -124,6 +139,36 @@ instead of empty panes.
 
 **Recovery drill:** `nvim -r` (list orphan swaps) → `nvim -r <file>` (recover one) →
 compare with `:earlier`/`:later`, then `:w` and delete the `.swp`.
+
+### Reading what `nvim -r` prints
+
+Evicted verbatim from `ref/recovery.md` § *nvim — unsaved text after a crash* in
+the 2026-08-14 ref audit — the card keeps the three commands, the explanation of
+the output lives here. `nvim -r` prints one block per swap:
+
+```
+2.    %Users%kolkrabbi%.dotfiles.swo
+          owned by: kolkrabbi   dated: Tue Aug 04 17:09:05 2026
+         file name: [No Name]
+          modified: YES
+        process ID: 39480
+```
+
+Three lines decide whether it is worth anything:
+
+```
+modified:    YES = unsaved text is in it. NO = nothing to get.
+file name:   a real path = that file. [No Name] = a scratch
+             buffer that was never saved anywhere.
+process ID:  "(still running)" = another nvim has it open NOW,
+             do NOT recover. No such note = it crashed, take it.
+```
+
+Type the number. nvim opens the text in a buffer that is **still unsaved** —
+`:w ~/somewhere.md` or you lose it again on quit.
+
+nvim 0.10+ skips the ATTENTION prompt while the owning process is alive,
+so seeing that prompt at all means a real crash.
 
 ## Plugin roster
 

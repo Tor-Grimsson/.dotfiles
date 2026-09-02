@@ -2,9 +2,9 @@
 title: Übersicht + simple-bar — the widget engine & the menu bar
 type: guide
 status: active
-updated: 2026-07-14
+updated: 2026-08-14
 audience: internal
-description: Übersicht as the desktop-widget framework (JSX widgets in a WebView layer), simple-bar as the menu bar riding it, and how to author our own widgets — anatomy, best practices, and three worked examples (simple-bar consumed, kol-bookmarks + kol-notes authored).
+description: Übersicht as the desktop-widget framework (JSX widgets in a WebView layer), simple-bar as the menu bar riding it, and how to author our own widgets — anatomy, best practices, and two worked examples (simple-bar consumed, the merged kol-desk widget authored).
 aliases:
   - ubersicht
   - simple-bar
@@ -30,7 +30,7 @@ brew install --cask ubersicht          # brewfile-gui line exists — user runs
 # simple-bar = a git clone INTO the widgets folder:
 git clone https://github.com/Jean-Tinland/simple-bar \
   "$HOME/Library/Application Support/Übersicht/widgets/simple-bar"
-bash ~/.dotfiles/bootstrap.sh          # symlinks ~/.simplebarrc + kol-{bookmarks,notes}.widget
+bash ~/.dotfiles/bootstrap.sh          # symlinks ~/.simplebarrc + kol-desk.widget
 # then: menubar icon → Übersicht → Refresh all widgets
 ```
 
@@ -53,6 +53,8 @@ A widget = one folder with `index.jsx` in `~/Library/Application Support/Übersi
 
 Interactivity: `import { run } from "uebersicht"` → `onClick={() => run('open "…"')}` executes shell from the widget. There's also `init/updateState/command(dispatch)` for advanced state, but v1 widgets don't need them.
 
+**Repaint ONE widget, never all of them.** A bare `refresh` re-runs every widget's `command` — simple-bar included — for a single click in one card. The sdef gives both `refresh` and `reload` a **direct-parameter of type `widget`**, so scope it: `osascript -e 'tell application id "tracesOf.Uebersicht" to refresh widget id "kol-desk-widget-index-jsx"'`. Ids are `<folder>-<file>` with dots and dashes flattened; list the live ones with `osascript -e 'tell application id "tracesOf.Uebersicht" to get id of every widget'`. Use `refresh` to re-run the command, `reload` to re-read an edited `index.jsx`.
+
 ## Best practices (learned + upstream)
 
 - **Files are the API here too** — point `command` at data that already exists (`bookmarks.txt`, a vault `.md`), never build a daemon for a widget.
@@ -69,26 +71,27 @@ Interactivity: `import { run } from "uebersicht"` → `onClick={() => run('open 
 
 We author **zero** bar code; we configure blocks. `ubersicht/simplebarrc` picks: spaces (aerospace) + process left, cpu/mic/sound/wifi/time capsule right (battery off — desktop iMac), `noBarBg` for the naked look, `noColorInData` for the monochrome capsule, JetBrains Mono 14px, and the **kol-dark palette** filled into `themes` (bg `#121215` · fg cream `#F5EBD8` · accent `#FFCF33` · ANSI ramp from the theme artifact). That file IS the example — every key mirrors a section of simple-bar's settings panel.
 
-## Worked example 2 — authoring: kol-bookmarks.widget (v1)
+## Worked example 2 — authoring: kol-desk.widget (the merge)
 
-`ubersicht/kol-bookmarks.widget/index.jsx` — the sticky-widget idea's first cut, and deliberately tiny:
+`ubersicht/kol-desk.widget/index.jsx` — **one widget, three panels: bookmarks · notes · reference.**
 
-- **Data:** the SAME `tmux/bookmarks.txt` the `prefix C-b` popup reads — desk widget and tmux picker can't drift. Add entries with `prefix B` / `prefix A`.
-- **Behavior:** URLs → `open` (browser); paths → **copy to clipboard** in the listed `~` form, shell-pasteable (was `open -R` reveal in v1 — user call 2026-07-15). Grouped under `paths` / `links` hairline headers; themed via kol-theme with a kol-dark fallback. Click-tested 2026-07-14 (v1 actions) + 2026-07-15 (clipboard, via the local server).
-- **The contract in action:** `command` = `cat`, `refreshFrequency` = 30s, `className` = position top-right under the bar, `render` = split/filter/map. ~70 lines, half comments — written to be the template you copy for widget #2.
-- **v2 parked:** raindrop links section, path→nvim (needs a ghostty/tmux hand-off), vault-backed store.
+They were three separate widgets (`kol-bookmarks` 2026-07-14, `kol-notes` 2026-07-15, `kol-ref` 2026-08-14) and were never really three things: identical `command` shape (cat a text file + the theme JSON), identical theme parse with the same kol-dark fallback, the same `root/top/head/row` style vocabulary, the same 280px column, the same `top: 48px` origin. Merged 2026-08-14; the three folders are in `_tmp/2026-08-14-widgets-merged/`.
 
-## Worked example 3 — authoring: kol-notes.widget (v1)
+**Why the merge, concretely.** Absolutely-positioned siblings cannot see each other, so each widget had to **guess the rendered height of the one above it** by re-implementing that widget's CSS metrics. One constant was wrong — notes rows are line-height 17 + 1px padding = **19px**, the estimator said 21 — so ten rows placed the panel below **20px too low**, and the gaps in the column visibly disagreed. A measure-the-neighbour patch (`getBoundingClientRect().bottom` on the sibling's DOM id — each widget root does carry its id) worked but only where the sibling had rendered; on a client where it hadn't, the wrong estimate came back. **In one widget the problem stops existing**: the panels are in normal flow inside `display: flex; flex-direction: column; gap: 12px`. Verified through the local server — the two panel gaps measure exactly 12px and 12px.
 
-`ubersicht/kol-notes.widget/index.jsx` — widget #2, copied from the template above; the sticky-widget idea's notes half, read-only:
-
-- **Data:** the SAME `kol-vault/desk-notes.md` the **cmd-alt-n** sticky edits (`bin/notes-toggle`) — desk display and editor can't drift. Writing happens in nvim; this just shows it, refreshed every 10s.
-- **Render:** minimal markdown — `#` lines → yellow hairline heads, `- [ ]`/`- [x]` → `□`/`■` (done = muted), blank lines → spacers, everything else verbatim. Untouched `# desk notes` seed renders as the empty state.
-- **Position:** same right gutter, **linked below kol-bookmarks**: anchored at the same `top: 48px`, and render computes kol-bookmarks' height from the shared `bookmarks.txt` and margin-tops itself under it — constant 12px gap however long the list grows (the wrapper gets `pointer-events: none` so the overlay doesn't eat bookmark clicks; the card re-enables them). Height math mirrors kol-bookmarks' type metrics — change one, update the other. `max-height: 420px` overflow-hidden so a long note doesn't run down the desktop.
+- **One shell pass** for all three panels, markers between (`__T__` · `__BM__` · `__NOTE__` · `__S__` · `__RC__` · `__NC__`). The reference selection is read **first** so the shell can dispatch on it (`set -- $s; [ -n "$2" ] && cat …`) — `command` is a static string and cannot know what was clicked.
+- **`refreshFrequency` = 10s**, the fastest panel's need (notes); three `cat`s is cheap.
+- **The column fills the screen** — `top: 48px` + `bottom: 12px` in `className`, and the reference panel takes the slack (`flex: 1 1 auto; overflow-y: auto; min-height: 0`).
+- **Panel 1 — bookmarks.** The SAME `tmux/bookmarks.txt` the `prefix C-b` popup reads, so desk and picker cannot drift (`prefix B` / `prefix A` add). URLs → `open`; paths → **copy to clipboard** in the `~` form, shell-pasteable (reveal-in-Finder was v1, user call 2026-07-15). Paths display short (last segment); hover swaps the full path in (2026-07-29). `## name` lines start a named group; anything above the first marker keeps the auto paths/links split.
+- **Panel 2 — notes.** The SAME `kol-vault/desk-notes.md` the **cmd-alt-n** sticky edits (`bin/notes-toggle`). Minimal markdown: `#` → hairline heads, `- [ ]`/`- [x]` → `□`/`■` (done muted), blank → spacer. **Click a box to flip it** — `run()` fires a line-addressed `sed` on the file, then repaints. **The trap:** a rendered row index is NOT a file line number — `command` echoes a newline before the file and render strips blank lines off the top, so the strip is measured (`lead`) and added back. Only real `- [ ]` markup is clickable; a bare `[]` is plain text.
+- **Panel 3 — reference.** The `ref`/`note` cards, three clicks deep: family → card → section, `‹ back` at each level. Reads `~/.dotfiles/{ref,note}/*.md` **directly**, never through the `ref` CLI — that renders ANSI through glow and a WebView shows escape codes as garbage. Section titles are the click targets because a card's `## ` titles are exactly what `ref-<card> <word>` filters on. Rows render two-line (key, then meaning indented) because a 46-character two-column table cannot survive a 280px column. **Two parse traps:** a cell may hold an escaped pipe (`\|`, the tmux split key) that naively splits the row in half — park it on a placeholder before splitting on `|`; and an in-table group marker (`| **## layout** | … |`) must render as a header, not a keybind.
+- **State lives in a FILE** — `~/.cache/kol-ref-widget`, one line: `<family> <card> <section>`. The load-bearing lesson for any stateful widget: **Übersicht re-runs `command` and re-renders from scratch every tick, so on-disk state is the only kind that survives.**
+- **Pin it to the main screen** after installing (`ubersicht-screen main`) — a new widget defaults to every screen, and the aerospace gutter is reserved on `monitor.main` only.
 
 ## Troubleshooting
 
 - **Nothing renders** → `cmd-alt-r` (`bin/ubersicht-refresh`) — no icon needed; then Debug Console for the actual error.
+- **cmd-alt-u does nothing at all** (fixed 2026-08-14, `bin/ubersicht-toggle`) → it was broken in **both** directions and reported success either way. **Never quit this app with AppleScript:** Übersicht ignores `quit app "Übersicht"` while osascript still exits **0**, so the script "succeeded" and the PID never changed — use `pkill "bersicht"`. **And never spell its name:** the `Ü` is decomposed (NFD) on disk, so `open -a "Übersicht"` typed in a file fails with *"Unable to find application named"* — launch by the ASCII bundle id, `open -b tracesOf.Uebersicht`. The same NFD rule is why every process match here is `pgrep "bersicht"`. If the whole `ref-desk widgets` table looks dead instead of just this key, the cause is elsewhere: **AeroSpace is disabled** (`cmd-alt-shift-d`, one held shift from `cmd-alt-d`) and while disabled it ignores every key — only `aerospace enable on` returns.
 - **simple-bar shows "loading"** → its widgets folder name must be exactly `simple-bar`; check `windowManager: "aerospace"` in `~/.simplebarrc`.
 - **simple-bar shows "yabai is not running"** (hit 2026-07-27) → the localStorage store is gone entirely (`~/Library/WebKit/tracesOf.Uebersicht/WebsiteData/LocalStorage` absent), so the bar boots on stock defaults — and stock `windowManager` is yabai. Not a config problem: `~/.simplebarrc` is fine, the import just hasn't landed. Fix: `cmd-alt-r` (`bin/ubersicht-refresh`, double-pass) — the store re-seeds from the file on the first pass and renders on the second.
 - **simple-bar shows a JSON error in `index.jsx`** (hit 2026-07-15 when Übersicht became a login item) → launchd launches apps with a brew-less PATH, so the stock `aerospacePath: "$(which aerospace)"` resolves **empty** → `lib/scripts/init-aerospace.sh` emits `"displays": ,` → parse error. It only ever worked before because Übersicht inherited a brew-aware env from its manual launch. Fix in `~/.simplebarrc`: `"aerospacePath": "$(PATH=/opt/homebrew/bin:/usr/local/bin:$PATH which aerospace)"` — both arch prefixes, same idiom as the user widget. An env-prefix value (`PATH=… aerospace`) does NOT work: the init script receives the value as `$1` and execs it as a bare command. If a settings edit doesn't stick after relaunch, the localStorage store wrote the old copy back — quit, delete `~/Library/WebKit/tracesOf.Uebersicht/WebsiteData/LocalStorage`, relaunch (file re-seeds the store).
@@ -99,3 +102,26 @@ We author **zero** bar code; we configure blocks. `ubersicht/simplebarrc` picks:
 - **Process widget lags / shows the previous app** → the bar doesn't poll (`refreshFrequency = false`); it only redraws when an aerospace hook refreshes widget id **`simple-bar-index-jsx`** (this version is ONE widget — the old `…spaces-widget…` id silently refreshed nothing). Both `exec-on-workspace-change` and `on-focus-changed` in `aerospace.toml` now target it (fixed 2026-07-15).
 - **Process widget missing entirely after a relaunch** (diagnosed 2026-07-15) → first-load race: `index.jsx` builds its init command **once at module load** from localStorage (`Settings.get()` is sync; the `~/.simplebarrc` import `Settings.init()` is async, un-awaited). A cold or wiped store boots that cycle on the baked-in default `/opt/homebrew/bin/aerospace` (wrong prefix on Intel) → the same `"displays": ,` parse error as above, and the widget stays gone until an aerospace-hook refresh re-mounts it with the store warm. Self-heals on the first workspace switch; steady-state is fine once localStorage holds the real settings — no config change needed. Bisect trick: open `http://127.0.0.1:41416` in a browser (**not** `localhost` — that answers 400) — first load reproduces the error, reload renders the widget.
 - **Workspace letter in the bar** → a user widget (`userWidgetsList."1"`) echoes `(#)` from `aerospace list-workspaces --focused`, 2s refresh + the focus-hook refreshes. Both brew prefixes on PATH inline (Übersicht's shell env is minimal). **Two burn-marks:** `refreshFrequency: false` feeds `setInterval(…, 0)` → a command flood that chokes the whole bar (use a real number); and under `widgetsBackgroundColorAsForeground` the widget's `backgroundColor` IS its text color — empty = bar-background = invisible ink; use a palette var like `--accent`.
+
+## Evicted from `ref-desk` (2026-08-14 card audit)
+
+Two blocks that lived on the desk ref card as prose/fact tables. The card keeps
+the four refresh keybind rows; the reasoning lives here.
+
+### Refresh — why the Debug Console can never be keybound
+
+Debug Console is icon-ONLY: `Uebersicht.sdef` exposes just refresh, reload and
+quit, so it can never be keybound. `localhost:41416` answers 400 — the server
+binds `127.0.0.1` and rejects the `localhost` Host header. Übersicht is an agent
+app (`LSUIElement`) — it has no window and never "opens".
+
+### The gutter seam — AeroSpace and the widget column must agree
+
+| the seam | fact |
+| --- | --- |
+| gutter | AeroSpace `outer.right` 304 = 280 widget + 12 + 12 |
+| top | AeroSpace `outer.top` 48 = the widget top edge |
+| bar hooks | `exec-on-workspace-change` + `on-focus-changed` |
+| they hit | widget id `simple-bar-index-jsx` (the WHOLE bar) |
+
+Daily lookup: `ref-desk widgets`.
