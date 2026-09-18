@@ -58,7 +58,7 @@ When you forget a key or a command, ask tmux directly. You never need to memoris
 | `prefix c` | new window (opens in the current folder) |
 | `prefix 1`…`9` | jump to window by number |
 | `prefix n` / `prefix p` | next / previous window |
-| `prefix ,` | rename the current window |
+| `prefix ,` | rename the current window — a popup with the **current name pre-filled and editable** (2026-09-03; it used to print the old name as a label and hand you an empty field). `vared` in an interactive zsh — `read` cannot seed a line buffer, and bash's `read -e -i` needs bash 4+, which macOS does not ship |
 | `prefix w` | pick a window from a list |
 | `prefix &` | close the current window (confirms) |
 

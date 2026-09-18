@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ref-quick — alias of `ref quick` (bin/ref owns the engine).
+exec "$HOME/.dotfiles/bin/ref" quick "$@"

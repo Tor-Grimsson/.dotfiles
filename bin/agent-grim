@@ -1,0 +1,298 @@
+#!/usr/bin/env bash
+# agent-grim — the roster of live Claude sessions on this desk, and which of
+# them is blocked on you. Feeds the `agent grim` panel in the kol-desk widget.
+#
+#   agent-grim open      < hook JSON   a session started        (SessionStart)
+#   agent-grim close     < hook JSON   a session ended          (SessionEnd)
+#   agent-grim attention < hook JSON   it needs you             (Notification)
+#   agent-grim clear     < hook JSON   it stopped needing you   (PostToolUse · Stop)
+#   agent-grim dismiss <pane>          drop a stuck flag by hand (the tick box)
+#   agent-grim list                    TSV: state repo window detail age pane
+#   agent-grim go <pane>               jump to that session's tmux pane
+#
+# ONE FILE PER SESSION, keyed by session_id — two repos can be open and waiting
+# at once, which is the normal case here, and each answers independently.
+#
+# THE ROSTER IS DISCOVERED, NOT REMEMBERED. `list` asks tmux which panes exist
+# and `ps` which ttys are running `claude`, and the intersection IS the list of
+# open agents. The hook records only supply STATE (which one is blocked on you),
+# keyed by pane.
+#
+# That inversion is the whole design. Deriving the roster from SessionStart
+# records instead meant every agent already running when the hook was installed
+# was invisible — five of six on this desk, the first time it was tried
+# (2026-09-03) — and any missed SessionEnd left a ghost forever. Discovery
+# cannot miss a session, cannot keep a dead one, and needs no backfill.
+#
+# It costs ONE `tmux list-panes -a` and ONE `ps -ao` per call, not one probe per
+# pane: at ~30 panes and a 10s widget poll, per-pane spawns would be 180 processes
+# a minute.
+#
+# TWO WAYS TO BE WAITING, and they are STATES, not a filter. `Notification` raises
+#   "Claude needs your permission to use <Tool>"  -> attention  (blocked, red)
+#   "Claude is waiting for your input"            -> waiting    (asked, accent)
+# The first cut dropped the second because it also fires on a session simply left
+# alone — which threw away the case this was built for: an agent that stops to ask
+# a question. Both mean "waiting on you"; they differ in urgency, not in kind.
+#
+# `python3 -c`, never `python3 - <<HEREDOC`, in any branch that reads the hook
+# payload: a heredoc IS stdin, so json.load(sys.stdin) would parse the script
+# text and the payload would never be seen — silently.
+set -euo pipefail
+
+# A GUI caller — Uebersicht polling `list`, or its run() firing `go` on a click —
+# is handed PATH=/usr/bin:/bin, where tmux and aerospace do not exist. `go` then
+# did nothing at all and still exited 0, because every jump command is guarded
+# with `|| true` (2026-09-03: clicking a row was silently inert).
+#
+# Fixed HERE, not at each call site: the widget and `prefix C-j` both come
+# through this script, and a PATH set in one caller is a rule the next caller has
+# to remember. Both brew prefixes, neither assumed — the convention aerospace.toml
+# already uses for its own GUI callers. (ARCHITECTURE §1: never hardcode ONE.)
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH
+
+DIR="${KOL_AGENT_GRIM_DIR:-$HOME/.cache/kol-agent-grim}"
+STALE=86400                     # 24h — only reached by a record with no pane
+
+py_open='
+import json, os, sys, time
+d = sys.argv[1]
+pane = sys.argv[2]
+try:
+    h = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+sid = h.get("session_id") or "unknown"
+cwd = h.get("cwd") or ""
+# The repo ROOT, not the working directory — a session sitting in a subfolder
+# would otherwise report "lobby" or "apps" as the thing on the desk.
+# `walk`, never `d`: `d` is the cache dir, and shadowing it once wrote every
+# record into the repo being reported on.
+walk = os.path.abspath(cwd) if cwd else ""
+while walk and walk != "/":
+    if os.path.isdir(os.path.join(walk, ".git")):
+        break
+    walk = os.path.dirname(walk)
+root = walk if walk and walk != "/" else cwd
+repo = os.path.basename(root.rstrip("/")) or "?"
+repo = repo[1:] if repo.startswith(".") else repo
+p = os.path.join(d, sid + ".json")
+# A re-open (resume, /clear) must not wipe an attention state that is still true.
+old = {}
+if os.path.exists(p):
+    try:
+        old = json.load(open(p))
+    except Exception:
+        old = {}
+json.dump({"repo": repo, "cwd": cwd, "pane": pane or old.get("pane", ""),
+           "state": old.get("state", "idle"), "detail": old.get("detail", ""),
+           "since": old.get("since", int(time.time())),
+           "at": int(time.time())}, open(p, "w"))
+'
+
+py_state='
+import json, os, sys, time
+d, mode, pane = sys.argv[1], sys.argv[2], sys.argv[3]
+try:
+    h = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+sid = h.get("session_id") or "unknown"
+p = os.path.join(d, sid + ".json")
+r = {}
+if os.path.exists(p):
+    try:
+        r = json.load(open(p))
+    except Exception:
+        r = {}
+# CREATE ON DEMAND. A record is not a precondition for going red: every agent
+# that was already running when this was installed has no SessionStart record,
+# and requiring one meant none of them could ever raise a flag. The roster comes
+# from discovery; this file only carries state, so it is written when there is
+# state to carry. (2026-09-03 — five of six live agents were in exactly that
+# position.)
+if not r:
+    if mode != "attention":
+        sys.exit(0)
+    r = {"repo": "", "cwd": h.get("cwd") or "", "pane": pane or "",
+         "state": "idle", "detail": "", "since": int(time.time())}
+if pane and not r.get("pane"):
+    r["pane"] = pane
+if mode == "attention":
+    msg = (h.get("message") or "").strip()
+    pre = "Claude needs your permission to use "
+    if msg.startswith(pre):
+        r["state"], r["detail"] = "attention", (msg[len(pre):].strip() or "permission")
+    elif msg.startswith("Claude needs your permission"):
+        r["state"], r["detail"] = "attention", "permission"
+    elif msg.startswith("Claude is waiting for your input"):
+        # THE CASE THIS TOOL WAS ASKED FOR, and the first cut threw it away. A
+        # session that stops to ASK you something raises exactly this, and it was
+        # dropped as noise because it also fires on a session merely left alone.
+        # Both mean "waiting on you" — they differ in urgency, not in kind, so
+        # they get two states rather than one filter. (2026-09-03: a kol-ds-ui
+        # agent asked a question and nothing reached the desk.)
+        r["state"], r["detail"] = "waiting", "asked you"
+    else:
+        sys.exit(0)
+    r["since"] = int(time.time())
+else:
+    if r.get("state") == "idle":
+        sys.exit(0)
+    r["state"] = "idle"
+    r["detail"] = ""
+    r["since"] = int(time.time())
+r["at"] = int(time.time())
+json.dump(r, open(p, "w"))
+'
+
+py_list='
+import json, os, subprocess, sys, time
+
+d, stale = sys.argv[1], int(sys.argv[2])
+now = int(time.time())
+
+def sh(*cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=5).stdout
+    except Exception:
+        return ""
+
+# ttys running a `claude` process — one ps for the whole machine.
+ttys = set()
+for line in sh("ps", "-ao", "tty=,comm=").splitlines():
+    parts = line.split()
+    if len(parts) >= 2 and "claude" in parts[-1]:
+        ttys.add(parts[0])
+
+# panes, and which of them is an agent
+panes = []
+for line in sh("tmux", "list-panes", "-a", "-F",
+               "#{pane_id}|#{pane_tty}|#{pane_current_path}|#{session_name}:#{window_index}|#{window_name}").splitlines():
+    f = line.split("|")
+    if len(f) < 5:
+        continue
+    pid_, tty, path, win, wname = f[0], f[1], f[2], f[3], f[4]
+    if tty.replace("/dev/", "") in ttys:
+        panes.append((pid_, path, win, wname))
+
+# state comes from the hook records, keyed by pane; a record for a pane that is
+# no longer an agent is dead and goes.
+state = {}
+if os.path.isdir(d):
+    live_panes = {p[0] for p in panes}
+    for f in os.listdir(d):
+        if not f.endswith(".json"):
+            continue
+        fp = os.path.join(d, f)
+        try:
+            r = json.load(open(fp))
+        except Exception:
+            os.remove(fp); continue
+        pane = r.get("pane") or ""
+        if pane and panes and pane not in live_panes:
+            os.remove(fp); continue
+        if pane:
+            state[pane] = r
+
+def repo_of(path):
+    walk = os.path.abspath(path) if path else ""
+    while walk and walk != "/":
+        if os.path.isdir(os.path.join(walk, ".git")):
+            break
+        walk = os.path.dirname(walk)
+    root = walk if walk and walk != "/" else path
+    name = os.path.basename(root.rstrip("/")) or "?"
+    return name[1:] if name.startswith(".") else name
+
+rows = []
+for pane, path, win, wname in panes:
+    r = state.get(pane, {})
+    st = r.get("state", "idle")
+    detail = r.get("detail", "")
+    since = int(r.get("since", 0)) or 0
+    age = (now - since) if since else 0
+    m = age // 60
+    rank = {"attention": 0, "waiting": 1}.get(st, 2)
+    rows.append((rank, repo_of(path),
+                 st, detail, (("%dm" % m) if m else ("%ds" % age)) if since else "-",
+                 pane, win))
+# state  repo  window  detail  age  pane — repo is what he recognises, window is
+# where it is, and both are needed: two agents can share one window.
+for _, repo, st, detail, age, pane, win in sorted(rows):
+    print("%s\t%s\t%s\t%s\t%s\t%s" % (st, repo, win, detail, age, pane))
+'
+
+py_sid='
+import json, sys
+try:
+    print(json.load(sys.stdin).get("session_id") or "")
+except Exception:
+    print("")
+'
+
+case "${1:-list}" in
+  open)
+    mkdir -p "$DIR"
+    # TMUX_PANE is inherited from the Claude process the hook runs under, so this
+    # is the pane the session actually lives in. Empty outside tmux.
+    python3 -c "$py_open" "$DIR" "${TMUX_PANE:-}"
+    ;;
+  attention|clear)
+    mkdir -p "$DIR"
+    python3 -c "$py_state" "$DIR" "$1" "${TMUX_PANE:-}"
+    ;;
+  close)
+    sid=$(python3 -c "$py_sid" 2>/dev/null || true)
+    [ -n "$sid" ] && rm -f "$DIR/$sid.json"
+    exit 0
+    ;;
+  list|"")
+    # NO `[ -d "$DIR" ]` guard. The roster is discovered from tmux + ps; the state
+    # directory is optional and is absent on a fresh machine or after a cache
+    # clear. Guarding on it printed "no sessions open" with five agents running.
+    python3 -c "$py_list" "$DIR" "$STALE"
+    ;;
+  dismiss)
+    # THE ESCAPE HATCH. A flag can outlive the thing that raised it — the clear
+    # rides hook events, and an event that does not fire leaves a row asking for
+    # attention that was already given. Never let a status display be the only
+    # thing that can change its own status: the desk gets a tick box, and it
+    # writes through this. (2026-09-03, three rows stuck at 21-44m.)
+    [ -n "${2:-}" ] || exit 0
+    for f in "$DIR"/*.json; do
+      [ -e "$f" ] || continue
+      python3 -c '
+import json, sys
+p, pane = sys.argv[1], sys.argv[2]
+try:
+    r = json.load(open(p))
+except Exception:
+    sys.exit(0)
+if r.get("pane") != pane:
+    sys.exit(0)
+r["state"], r["detail"] = "idle", ""
+import time
+r["since"] = r["at"] = int(time.time())
+json.dump(r, open(p, "w"))
+' "$f" "$2"
+    done
+    exit 0 ;;
+  go)
+    # Jump to a session: move the attached tmux client to its pane, then bring
+    # the terminal forward. Workspace T is where aerospace.toml puts iTerm2 and
+    # Ghostty, so that is the one focus command that works for either.
+    [ -n "${2:-}" ] || exit 0
+    tmux switch-client -t "$2" 2>/dev/null || tmux select-window -t "$2" 2>/dev/null || true
+    tmux select-pane -t "$2" 2>/dev/null || true
+    command -v aerospace >/dev/null && aerospace workspace T 2>/dev/null || true
+    exit 0
+    ;;
+  -h|--help)
+    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+  *)
+    printf 'agent-grim: unknown command "%s"\n' "$1" >&2; exit 1
+    ;;
+esac

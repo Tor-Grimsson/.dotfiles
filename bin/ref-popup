@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ref-popup — alias of `ref popup` (bin/ref owns the engine).
+exec "$HOME/.dotfiles/bin/ref" popup "$@"

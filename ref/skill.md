@@ -32,8 +32,9 @@ the live `/claude-` aliases · same contracts as `## tmpl`, different names
 
 | keys                 | does                                        |
 |----------------------|---------------------------------------------|
-| /claude-bullet       | reformat the last reply into lists/tables   |
-| /claude-clear        | restate the last reply with far fewer words |
+| /bullet              | reformat the last reply into lists/tables   |
+| /simply              | restate the last reply with far fewer words |
+| /what                | cut what nobody asked for — answer only     |
 | /claude-action-items | strip the last reply to a numbered runbook  |
 | /claude-npm          | check a JS project's deps for updates       |
 | /claude-kol-ds       | the kol-ds-ui orientation gate              |
@@ -78,11 +79,11 @@ what the agent may DO this turn — the three sisters escalate
 | /kolds      | "the design system" — repo, 15 packages |
 | /kolds-ref  | cite a token/component before new       |
 
-## glance — check bump ticket
+## glance — scan bump ticket
 
 | keys    | does                                        |
 |---------|---------------------------------------------|
-| /check  | are the KOL packages behind — read-only     |
+| /scan   | are the KOL packages behind — read-only     |
 | /bump   | apply them · KOL only · nothing else        |
 | /ticket | this repo's lobby, 3 lines · queued · owed  |
 

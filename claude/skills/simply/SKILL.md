@@ -1,9 +1,9 @@
 ---
-name: claude-clear
-description: User signal that the last reply was a bloated, unclear text-dump. Restate the same point clearly with far fewer words. Triggered by /claude-clear (user-invoked only).
+name: simply
+description: User signal that the last reply was a bloated, unclear text-dump. Restate the same point clearly with far fewer words. Triggered by /simply (user-invoked only).
 ---
 
-# claude-clear
+# simply
 
 The last reply missed. Too many words, buried point, padded ending. **Restate — don't add.** Same substance, sharper delivery.
 

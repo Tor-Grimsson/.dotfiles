@@ -9,7 +9,7 @@ in the project folder, top to bottom — NAME is the only thing you replace
 | keys    | does                                            |
 |---------|-------------------------------------------------|
 | init    | git init -b main                                |
-| stage   | git add -A                                      |
+| stage   | git add .                                       |
 | commit  | git commit -m "init"                            |
 | publish | gh repo create NAME --private --source . |
 | open    | --public instead of --private                   |
@@ -18,7 +18,7 @@ in the project folder, top to bottom — NAME is the only thing you replace
 
 ```sh
 git init -b main
-git add -A
+git add .
 git commit -m "init"
 gh repo create NAME --private --source . --push
 ```
@@ -33,7 +33,7 @@ the daily loop, in the repo root — the one you run twenty times a day
 | keys     | does                             |
 |----------|----------------------------------|
 | status   | git status -sb                   |
-| stage    | git add -A                       |
+| stage    | git add .                        |
 | one file | git add PATH                     |
 | commit   | git commit -m "MESSAGE"          |
 | ship     | git push                         |
@@ -45,7 +45,7 @@ the daily loop, in the repo root — the one you run twenty times a day
 
 ```sh
 git status -sb
-git add -A
+git add .
 git commit -m "fix the topnav gap"
 git push
 ```
@@ -219,7 +219,7 @@ the same letter means different things per command — look up the PAIR, not the
 | **## git**           | |
 | init -b NAME         | the first branch is NAME, not master         |
 | status -sb           | short form, branch line on top               |
-| add -A               | stage everything, deletions included         |
+| add . · add -A       | stage everything, deletions included         |
 | commit -m "…"        | message inline — no editor                   |
 | commit --amend       | fold into the LAST commit instead of a new   |
 | pull --rebase        | replay yours on top — no merge commit        |
@@ -298,9 +298,14 @@ doc: docs/documentation/17-git/02-gh.md
 
 the GitHub CLI · every block below is typed from the repo root
 
-[e] — publish this folder as a new private repo, then look at it:
+[e] — publish this folder as a new private repo, then look at it.
+`--source .` needs a commit to exist, so the three git lines come first
+(`-m` is commit's flag, never add's) — same four lines as `ref-git create`:
 
 ```sh
+git init -b main
+git add .
+git commit -m "init"
 gh repo create NAME --private --source . --push
 gh browse
 ```

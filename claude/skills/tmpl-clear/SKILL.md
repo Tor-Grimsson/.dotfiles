@@ -30,4 +30,4 @@ Stop there. If they want more, they'll ask.
 
 ---
 
-Family: the `tmpl-` output-contract prefix. `/claude-clear` remains as a legacy alias for muscle memory; both invoke the same contract.
+Family: the `tmpl-` output-contract prefix. `/simply` remains as a sibling alias for muscle memory; both invoke the same contract.

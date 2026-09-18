@@ -32,11 +32,14 @@ s=$(cat "${STATE}" 2>/dev/null);
 cat "$HOME/.config/kol-theme/current/colors.json" 2>/dev/null; echo "__T__";
 cat "$HOME/.dotfiles/tmux/bookmarks.txt" 2>/dev/null; echo "__BM__";
 cat "${NOTES}" 2>/dev/null; echo "__NOTE__";
+"$HOME/.dotfiles/bin/agent-grim" list 2>/dev/null; echo "__AW__";
 echo "$s"; echo "__S__";
 (cd "$HOME/.dotfiles/ref" && ls *.md) 2>/dev/null; echo "__RC__";
 (cd "$HOME/.dotfiles/note" && ls *.md) 2>/dev/null; echo "__NC__";
 (cd "$HOME/.dotfiles" && grep -H '^## ' ref/*.md note/*.md) 2>/dev/null; echo "__TOC__";
-set -- $s; [ -n "$2" ] && cat "$HOME/.dotfiles/$1/$2.md" 2>/dev/null
+set -- $s
+if [ "$1" = quick ]; then "$HOME/.dotfiles/bin/ref" quick --raw 2>/dev/null
+elif [ -n "$2" ]; then cat "$HOME/.dotfiles/$1/$2.md" 2>/dev/null; fi
 `;
 
 export const refreshFrequency = 10000; // 10s — the notes panel wants it; three cats is cheap
@@ -57,6 +60,7 @@ const KOL_DARK = {
   fg: "#F5EBD8",
   muted: "#A39A78",
   accent: "#FFCF33",
+  alert: "#FF6B4A",
   hairline: "rgba(245,235,216,.10)",
   hover: "rgba(255,207,51,.14)",
   empty: "rgba(245,235,216,.3)",
@@ -108,6 +112,9 @@ const styles = (t) => ({
   // the block — flat doctrine, no fill.
   code:  { marginLeft: `${PAD}px`, padding: "0 0 0 18px", textIndent: "-12px", color: t.fg,
            borderLeft: `1px solid ${t.hairline}`, whiteSpace: "pre-wrap", overflowWrap: "break-word" },
+  // The block wrapper is the copy target — the hairline still comes from the
+  // lines, so it adds a hover ground and nothing else.
+  codeBlock: { borderRadius: "2px" },
   // The head is the SAME construct the other two panels use for `paths` /
   // `desk notes` — accent, hairline under it, and it names where you are. The
   // card half is the way back, so there is no separate chevron vocabulary.
@@ -123,6 +130,23 @@ const styles = (t) => ({
   tocS2: { cursor: "pointer", color: t.muted, padding: `1px ${PAD}px 1px ${PAD + 24}px`,
            whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
   empty: { color: t.empty, fontSize: "10.5px", paddingTop: "4px" },
+  // The roster. An idle session is information (muted, like a bookmark row); one
+  // blocked on you is a REQUEST, and gets the one alert colour on the desk. Both
+  // are clickable — the click is the whole point, so neither is styled as inert.
+  agent: { padding: `2px ${PAD}px`, cursor: "pointer", display: "flex",
+           justifyContent: "space-between", gap: "8px" },
+  agentA:{ color: t.alert },      // blocked on a permission prompt
+  agentQ:{ color: t.accent },     // stopped to ask you something
+  agentI:{ color: t.muted },      // running, or quiet
+  agentX:{ cursor: "pointer" },   // the tick box — clears a flag by hand
+  agentW:{ whiteSpace: "nowrap", color: t.empty },
+  // The key that jumps to this row, revealed on hover in place of the window —
+  // same swap the bookmark rows use for short-path → full-path.
+  agentK:{ color: t.accent },
+  // Taller on purpose (user's call): the panel holds a roster that grows and
+  // shrinks, and a box that resizes under you is harder to read at a glance
+  // than one that keeps its place.
+  agentB:{ minHeight: "84px" },
 });
 
 // Repaint THIS widget only — a bare `refresh` re-runs every widget's command,
@@ -142,6 +166,13 @@ const short = (l) => {
 };
 // paths COPY as listed (~ form, pasteable); URLs open
 const openIt = (l) => run(isUrl(l) ? `open "${l}"` : `printf '%s' '${l}' | pbcopy`);
+
+// A fenced block copies whole, via base64 — NOT quoted interpolation. Code
+// carries $, backticks, quotes and newlines, every one of which a shell would
+// eat inside "…" (the bookmark copy above gets away with '…' because a path
+// never contains a quote). base64 is [A-Za-z0-9+/=], so nothing to escape.
+const copyBlock = (text) =>
+  run(`printf %s ${JSON.stringify(btoa(unescape(encodeURIComponent(text))))} | base64 -d | pbcopy`);
 
 // ---- notes panel -----------------------------------------------------------
 // Click a box → flip it in the FILE, then repaint. The sed is anchored to the
@@ -219,6 +250,11 @@ const CSS = (t) => `
 .kolrow:hover { background: ${t.hover}; }
 .kolrow:hover .kolv, .kolrow.pin .kolv { display: block; }
 .kolrow.pin { background: ${t.hover}; }
+.kolrow .kolnum { display: none; }
+.kolrow:hover .kolnum { display: inline; }
+.kolrow:hover .kolwin { display: none; }
+.kolcode { cursor: pointer; }
+.kolcode:hover { background: ${t.hover}; }
 `;
 
 const Panel = ({ S, name, right, title, grow, children }) => (
@@ -245,9 +281,27 @@ const rows = (lines, S, secIdx, pins, go, fam, card, slot3) => {
   const whole = slot3 === "-";
   let fence = false; // inside ```…``` — lines are code, verbatim, backticks kept
   let hide = false;  // the current block's caption is folded
+  let buf = [];      // the open block's raw lines — click copies all of them
+  let kids = [];     // …and their rendered rows, so the look is unchanged
   lines.forEach((l, i) => {
-    if (/^```/.test(l)) { fence = !fence; if (!fence) hide = false; return; } // the fence line itself
-    if (fence) { if (!hide) out.push(<div key={i} style={S.code}>{l || "\u00a0"}</div>); return; }
+    if (/^```/.test(l)) {
+      fence = !fence;
+      if (!fence) {                                   // closing fence — emit the block
+        if (kids.length) {
+          const text = buf.join("\n");
+          out.push(
+            <div key={`c${i}`} className="kolcode" style={S.codeBlock}
+                 title="click to copy" onClick={() => copyBlock(text)}>{kids}</div>
+          );
+        }
+        buf = []; kids = []; hide = false;
+      }
+      return;
+    }
+    if (fence) {
+      if (!hide) { buf.push(l); kids.push(<div key={i} style={S.code}>{l || "\u00a0"}</div>); }
+      return;
+    }
     if (!l.trim()) return;
     const e = l.match(/^\[e\]\s*(?:—\s*)?(.*)$/);                     // example caption
     if (e) {
@@ -289,7 +343,8 @@ const rows = (lines, S, secIdx, pins, go, fam, card, slot3) => {
 export const render = ({ output, error }) => {
   const [themeRaw, r1] = (output || "").split("__T__");
   const [bmRaw, r2] = (r1 || "").split("__BM__");
-  const [notesRaw, r3] = (r2 || "").split("__NOTE__");
+  const [notesRaw, r2b] = (r2 || "").split("__NOTE__");
+  const [waitRaw, r3] = (r2b || "").split("__AW__");
   const [stateRaw, r4] = (r3 || "").split("__S__");
   const [refRaw, r5] = (r4 || "").split("__RC__");
   const [noteRaw, r6] = (r5 || "").split("__NC__");
@@ -355,10 +410,11 @@ export const render = ({ output, error }) => {
   // the whole card; pins are `secIdx:rowIdx`. Words cannot address a section:
   // eight of desk's sections share the word "aerospace".
   const tok = (stateRaw || "").trim().split(/\s+/).filter(Boolean);
-  const fam = ["toc", "ref", "note"].includes(tok[0]) ? tok[0] : "ref";
-  // `<fam> <openIds>` is a tree; a third token means a card.
-  const inCard = tok.length >= 3;
-  const card = inCard ? tok[1] : null;
+  const fam = ["toc", "ref", "note", "quick"].includes(tok[0]) ? tok[0] : "ref";
+  // `<fam> <openIds>` is a tree; a third token means a card. `quick` has no card
+  // list to walk — the view IS the card — so it is in-card from the first click.
+  const inCard = fam === "quick" || tok.length >= 3;
+  const card = fam === "quick" ? "quick" : (inCard ? tok[1] : null);
   const slot3 = inCard ? tok[2] : "-";
   const pinRaw = inCard ? tok[3] : null;
   const openRaw = inCard ? null : tok[1];
@@ -375,8 +431,9 @@ export const render = ({ output, error }) => {
   // replaced) and no third header row.
   const Tabs = (
     <span style={S.tabs}>
-      {["toc", "ref", "note"].map((f) => (
-        <span key={f} style={fam === f ? S.tabOn : S.tab} onClick={() => go(f)}>{f}</span>
+      {["toc", "ref", "note", "quick"].map((f) => (
+        <span key={f} style={fam === f ? S.tabOn : S.tab}
+              onClick={() => go(f === "quick" ? "quick quick -" : f)}>{f}</span>
       ))}
     </span>
   );
@@ -390,7 +447,8 @@ export const render = ({ output, error }) => {
     </span>
   ) : (
     <span>
-      <span style={secSel ? S.crumb : {}} onClick={() => secSel && go(`${fam} ${card} -`)}>{fam}-{card}</span>
+      <span style={secSel ? S.crumb : {}} onClick={() => secSel && go(`${fam} ${card} -`)}>
+        {fam === "quick" ? "quick" : `${fam}-${card}`}</span>
       {secSel && <span style={S.dim}> › {secSel.title}</span>}
     </span>
   );
@@ -480,9 +538,54 @@ export const render = ({ output, error }) => {
     );
   }
 
+  // ---- panel 0 — agent grim
+  // Every live Claude session on this desk, not just the blocked ones. ALWAYS
+  // rendered (user's call, 2026-09-03): a panel that only exists when it has
+  // something to say cannot be trusted when it is absent — you cannot tell
+  // "nothing is waiting" from "the widget broke".
+  // A row is `state repo window detail age pane`; clicking one jumps tmux there.
+  // The roster is DISCOVERED by agent-grim from tmux + ps, so every running
+  // agent appears whether or not a hook ever fired for it.
+  const agents = (waitRaw || "").trim().split("\n").filter(Boolean)
+    .map((l) => l.split("\t"));
+  const goTo = (pane) => pane && run(`~/.dotfiles/bin/agent-grim go '${pane}'`);
+  // The flag's clear rides hook events, and an event that does not fire leaves a
+  // row asking for attention that was already given. A status display must never
+  // be the only thing that cannot change its own status — same click-the-box
+  // idiom the notes panel uses, and it writes through `agent-grim dismiss`.
+  const dismiss = (pane, e) => {
+    e.stopPropagation();                       // the row jumps; the box does not
+    if (pane) run(`~/.dotfiles/bin/agent-grim dismiss '${pane}'` + selfRefresh);
+  };
+
   return (
     <div style={S.col}>
       <style>{CSS(theme)}</style>
+      <Panel S={S} name="agent" right="tmux ⌃a C-j" title="grim">
+        <div style={S.agentB}>
+          {agents.length === 0
+            ? <div style={S.empty}>no sessions open</div>
+            : agents.map(([state, repo, win, detail, age, pane], i) => (
+                <div key={i} className="kolrow" style={{ ...S.agent,
+                       ...(state === "attention" ? S.agentA
+                         : state === "waiting"   ? S.agentQ : S.agentI) }}
+                     title={`${win} · ${pane} — click, or ⌃a C-j then ${i + 1}`}
+                     onClick={() => goTo(pane)}>
+                  <span>
+                    {state !== "idle" && (
+                      <span style={S.agentX} title="clear this flag"
+                            onClick={(e) => dismiss(pane, e)}>□ </span>
+                    )}
+                    {repo}{detail ? ` · ${detail}` : ""}
+                  </span>
+                  <span style={S.agentW}>
+                    <span className="kolwin">{state === "idle" ? win : age}</span>
+                    {i < 9 && <span className="kolnum" style={S.agentK}>⌃a C-j {i + 1}</span>}
+                  </span>
+                </div>
+              ))}
+        </div>
+      </Panel>
       <Panel S={S} name="bookmarks" right="tmux ⌃a C-b" title={paths.length > 0 ? "paths" : null}>
         {paths.map(Row)}
         {urls.length > 0 && <div style={S.head}>links</div>}

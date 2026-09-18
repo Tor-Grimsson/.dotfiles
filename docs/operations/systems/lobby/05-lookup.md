@@ -72,6 +72,10 @@ related:
 | monitor.kolkrabbi.io · UI · shell | kol-monitor | — | `--kol-monitor` |
 | R2/B2 buckets · content · uploads | kol-r2b2 | — | `--kol-r2b2` |
 | design editor (fxr) · UI · shell | kol-fxr | — | `--kol-fxr` |
+| chess app · UI · engine · DS | kol-chess | — | `--kol-chess` |
+| olina client site · UI · content | kol-client-olina | — | `--kol-client-olina` |
+| hrafn client site · UI · content | kol-client-hrafn | — | `--kol-client-hrafn` |
+| notes app · UI · note components | kol-noter | — | `--kol-noter` |
 
 ## Commands
 

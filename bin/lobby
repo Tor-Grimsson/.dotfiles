@@ -16,11 +16,13 @@ USAGE
   lobby --outbox        the receipts: what each repo filed elsewhere, what
                         came back, and what it still owes because of it
   lobby --paths         print the registered lobby paths (registry order)
-  lobby --watch         THIS repo only, both directions: one line when a
-                        receipt it filed comes back answered, one when a ticket
-                        lands in its inbox. Other repos' queues are theirs and
-                        their own sessions watch them. Stays armed for the
-                        session. Arm it — /ag-init step 6b
+  lobby --watch         THIS repo only, both directions. IN: one line when a
+                        ticket lands in its inbox. OUT: one line every time a
+                        ticket it FILED moves at the destination (inbox → done
+                        → archive), and one more when the receipt comes back
+                        answered — the move is news before anybody writes back.
+                        Other repos' queues are theirs and their own sessions
+                        watch them. Stays armed for the session — /ag-init 6b
   lobby --lint          every ledger carries the same six sections — States ·
                         Queue · Closed · Archived · Filed elsewhere · History.
                         Exits 1 on drift. humpty's aliases are sanctioned
@@ -127,7 +129,7 @@ owed_count() {
 }
 
 counts() {
-  printf '%-14s %5s %5s %8s %5s %5s  %s\n' lobby queue done archived out owed ledger
+  printf '%-18s %5s %5s %8s %5s %5s  %s\n' lobby queue done archived out owed ledger
   while read -r lp; do
     [ -n "$lp" ] || continue
     local n d a o w l
@@ -137,7 +139,7 @@ counts() {
     o=$(outbox_files "$lp" | grep -c . || true)
     w=$(owed_count "$lp")
     l=$(ledger "$lp"); l="${l##*/}"; [ -n "$l" ] || l='— none —'
-    printf '%-14s %5s %5s %8s %5s %5s  %s\n' \
+    printf '%-18s %5s %5s %8s %5s %5s  %s\n' \
       "$(lobby_name "$lp")" "$n" "$d" "$a" "$o" "$w" "$l"
   done < <(lobby_paths)
 }
@@ -251,6 +253,7 @@ receipt_pending() {
 #   T:<path> 1                                   a live ticket in some inbox
 watch_stamps() {
   local lp f
+  out_stamps "${1:-}"
   while read -r lp; do
     [ -n "$lp" ] || continue
     # ONE grep for the whole outbox, not one per receipt. Per-file spawns cost
@@ -270,6 +273,36 @@ watch_stamps() {
       printf 'T:%s 1\n' "$f"
     done < <(queue_files "$lp")
   done < <(lobby_paths)
+}
+
+# WHERE A TICKET WE SENT CURRENTLY SITS (2026-09-03, on the user's ask).
+# `R:` only fires when the destination writes a return INTO our stub — so a
+# ticket we filed could be read, worked and closed over there and this side
+# stayed silent until somebody remembered to write back. The ticket itself is
+# the thing that moves: the receipt names it (`**Entry:**`), and the destination
+# walks it inbox/ → done/ or archive/. Watching the entry is what "follow the
+# tickets this repo sends" means; the return is only its last step.
+#
+# Scoped to `mine` BY CONSTRUCTION — one outbox is scanned, never the estate's
+# ~290 receipts, and it costs one grep plus builtin `[ -f ]` tests per tick.
+#   O:<our receipt path> inbox|done|archive|gone
+out_stamps() {
+  local mine="$1" rp ep d lp base where
+  [ -n "$mine" ] || return 0
+  while IFS="$(printf '\t')" read -r rp ep; do
+    [ -n "$ep" ] || continue
+    case "$ep" in "~"*) ep="$HOME${ep#\~}" ;; esac
+    d=${ep%/*}; base=${ep##*/}
+    case "$d" in */inbox|*/done|*/archive) lp=${d%/*} ;; *) lp=$d ;; esac
+    if   [ -f "$lp/inbox/$base" ];   then where=inbox
+    elif [ -f "$lp/done/$base" ];    then where=done
+    elif [ -f "$lp/archive/$base" ]; then where=archive
+    else where=gone; fi
+    printf 'O:%s %s\n' "$rp" "$where"
+  done < <(outbox_files "$mine" | tr '\n' '\0' \
+    | xargs -0 grep -H -m1 '^\*\*Entry:\*\*' /dev/null 2>/dev/null \
+    | grep -v '^/dev/null:' \
+    | sed 's|^\(/[^:]*\):\*\*Entry:\*\* *|\1\'"$(printf '\t')"'|; s|`||g' || true)
 }
 
 # The lobby a watched file belongs to: <lobby>/outbox/x.md and <lobby>/inbox/x.md
@@ -294,10 +327,10 @@ watch_estate() {
     root="${lp%/lobby}"
     case "$here" in "$root"|"$root"/*) mine="$lp" ;; esac
   done < <(lobby_paths)
-  prev=$(watch_stamps)
+  prev=$(watch_stamps "$mine")
   while :; do
     sleep "$interval"
-    cur=$(watch_stamps)
+    cur=$(watch_stamps "$mine")
     if [ "$cur" != "$prev" ]; then
       while read -r key; do
         [ -n "$key" ] || continue
@@ -324,6 +357,16 @@ watch_estate() {
               "$(receipt_field "$f" 'Filed' | sed 's/.*→ *//')" \
               "$(receipt_field "$f" 'Last known')" \
               "$(receipt_field "$f" 'Remainder here')"
+            ;;
+          O:*)
+            # First sight is not movement — a receipt filed this tick has no
+            # previous position to have left.
+            [ -n "$was" ] || continue
+            [ "$was" != "$now" ] || continue
+            printf 'LOBBY OUT — %s → %s · %s → %s\n' \
+              "$(basename "$f" .md)" \
+              "$(receipt_field "$f" 'Filed' | sed 's/.*→ *//')" \
+              "$was" "$now"
             ;;
           T:*)
             # A ticket is news only the first time it is seen. Editing one, or

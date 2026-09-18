@@ -121,7 +121,7 @@ What was read · what changed · what was remembered. No recap of the options.
 |---|---|
 | invent a new layout, module or toggle | they live in `08-formats/` and the dial. New ones are a build, not a conversation |
 | present a menu of more than four | that is the options-menu failure the doctrine already bans |
-| re-emit the previous reply | that is `/claude-bullet`, `/claude-clear` and `/dump` — this changes the *standing* shape, not one reply |
+| re-emit the previous reply | that is `/bullet`, `/simply` and `/dump` — this changes the *standing* shape, not one reply |
 | write to the repo-local memory dir | a shape preference is global. Repo-local memory is for repo facts |
 | set the dial without being asked | ARCHITECTURE §3 — the dial is the user's; suggest, never auto-step |
 
@@ -129,7 +129,7 @@ What was read · what changed · what was remembered. No recap of the options.
 
 | Want to | Use |
 |---|---|
-| fix the reply that just landed | `/claude-bullet` · `/claude-clear` · `/dump` · `/tmpl-stfu` |
+| fix the reply that just landed | `/bullet` · `/simply` · `/dump` · `/what` · `/tmpl-stfu` |
 | set a standing word budget | `/tmpl-wl-10` … `/tmpl-wl-100` |
 | change the standing shape and remember it | **this skill** |
 | read the format spec itself | `docs/documentation/08-formats/` in the humpty repo |

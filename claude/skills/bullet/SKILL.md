@@ -1,9 +1,9 @@
 ---
-name: claude-bullet
-description: User signal to reformat the last reply (or supplied text) into clean, scannable structure — bullets, numbered lists, checkboxes, tables. Structure over prose; keep the substance. Triggered by /claude-bullet (user-invoked only).
+name: bullet
+description: User signal to reformat the last reply (or supplied text) into clean, scannable structure — bullets, numbered lists, checkboxes, tables. Structure over prose; keep the substance. Triggered by /bullet (user-invoked only).
 ---
 
-# claude-bullet
+# bullet
 
 The last reply was a wall — right content, wrong shape. **Reparse it into structure.** Same substance, laid out to scan. (For *shorter*, that's `/claude-clear`; this one is about *form*, not length.)
 

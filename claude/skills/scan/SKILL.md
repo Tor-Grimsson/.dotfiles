@@ -1,9 +1,9 @@
 ---
-name: check
-description: Report whether THIS repo's @kolkrabbi/* packages are behind, as bare `name current → latest` lines and nothing else. Read-only — it never installs. Non-KOL packages are never mentioned, and no ticket, lobby or repo state is reported. Use on /check, or when the user asks whether there are KOL/DS updates. Applying them is /bump.
+name: scan
+description: Report whether THIS repo's @kolkrabbi/* packages are behind, as bare `name current → latest` lines and nothing else. Read-only — it never installs. Non-KOL packages are never mentioned, and no ticket, lobby or repo state is reported. Use on /scan, or when the user asks whether there are KOL/DS updates. Applying them is /bump.
 ---
 
-# check — are the KOL packages behind
+# scan — are the KOL packages behind
 
 One question, one answer. Tickets are `/ticket`, a full dependency audit is `/claude-npm`, applying is `/bump`.
 

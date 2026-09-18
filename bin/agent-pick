@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# agent-pick — the agent-grim roster as an fzf picker: pick a session, land in it.
+# Popup twin of the desk widget's `agent grim` panel (tmux: prefix Ctrl+J).
+#
+# The widget is for glancing from across the room; this is for when your hands
+# are already on the keyboard. Both read `agent-grim list`, so they cannot drift.
+set -euo pipefail
+
+G="$HOME/.dotfiles/bin/agent-grim"
+
+case "${1:-}" in
+  -h|--help)
+    cat <<'EOF'
+agent-pick — pick a live Claude session and jump to its tmux pane.
+
+  ● = blocked on a permission prompt   ◐ = asked you something   ○ = quiet
+  1-9    jump straight to that agent
+  Enter  jump to the highlighted one      Esc  close
+
+USAGE
+  agent-pick            the picker (tmux: prefix Ctrl+J popup)
+  agent-pick -h|--help  this help
+EOF
+    exit 0 ;;
+esac
+
+rows=$("$G" list)
+[ -n "$rows" ] || { printf 'no Claude sessions open\n'; exit 0; }
+
+# state repo detail age pane  ->  "● repo · detail    age" + the pane, hidden in
+# the last field. `--with-nth` shows the pretty half; `{5}` still carries the id.
+# state repo window detail age pane. Rows are NUMBERED so 1-9 is a direct jump —
+# one chord and a digit, no arrowing. fzf's `become` replaces the picker process
+# with the jump, so the popup closes on its own.
+G_ESC=${G//\'/}
+listing=$(printf '%s\n' "$rows" | awk -F'\t' '{
+    mark = ($1 == "attention") ? "●" : ($1 == "waiting") ? "◐" : "○"
+    label = $2 ($4 == "" ? "" : " · " $4)
+    printf "%d\t%s\t%s\t%s\t%s\t%s\n", NR, mark, label, $3, $5, $6
+  }' | column -t -s$'\t')
+
+digits=()
+n=$(printf '%s\n' "$listing" | wc -l | tr -d ' ')
+for i in $(seq 1 9); do
+  [ "$i" -le "$n" ] || break
+  pane=$(printf '%s\n' "$listing" | awk -v i="$i" 'NR==i {print $NF}')
+  digits+=(--bind "$i:become($G_ESC go $pane)")
+done
+
+pick=$(printf '%s\n' "$listing" \
+  | fzf --prompt='agent > ' --layout=reverse "${digits[@]}" \
+        --header 'Enter jumps · 1-9 jumps straight · ● blocked · ◐ asked you') || exit 0
+
+pane=$(printf '%s' "$pick" | awk '{print $NF}')
+[ -n "$pane" ] && exec "$G" go "$pane"

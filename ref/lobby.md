@@ -42,8 +42,9 @@ write a ticket INTO another repo — the owning repo reads it there
 | lobby --outbox               | receipts — filed out, what's owed  |
 | lobby --paths                | the registered lobby paths         |
 | lobby --lint                 | all 6 ledger sections · 1 on drift  |
-| lobby --watch                | THIS repo both ways — a receipt    |
-|                              | back · a ticket landing            |
+| lobby --watch                | THIS repo — in · out · returns     |
+|                              | in: a ticket lands in our inbox    |
+|                              | out: one WE filed moved there      |
 |                              | /ag-init arms it as a Monitor      |
 | (automatic)                  | lobby-peer hook — fires on a write  |
 |                              | into any inbox/: row · receipt ·    |
@@ -91,7 +92,7 @@ filing writes `<this repo>/lobby/outbox/<slug>.md`; the CLOSER writes back to it
 | outbox/         | filed BY this repo — the receipts        |
 | 📌 remainder     | closed there, still owed HERE            |
 | /ag-init        | prints 📌 first, at boot                  |
-| lobby --watch   | armed at boot — every lobby, both ways   |
+| lobby --watch   | armed at boot — THIS repo, in + out      |
 
 the destination ledger is the truth; a receipt is a dated copy of it.
 

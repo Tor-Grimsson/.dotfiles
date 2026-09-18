@@ -54,13 +54,14 @@ humpty's own rule: a brief's value **is** the user's exact wording. Paraphrasing
 
 | script | does |
 |---|---|
-| **`bin/lobby`** | fzf menu across all four lobbies — list · open · file · move. `prefix Ctrl+K`. Reads the registry, never a hardcoded list. `--outbox` prints the receipts: what each repo filed elsewhere and what came back with a remainder. |
+| **`bin/lobby`** | fzf menu across every registered lobby — list · open · file · move. `prefix Ctrl+K`. Reads the registry, never a hardcoded list. `--outbox` prints the receipts: what each repo filed elsewhere and what came back with a remainder. `--counts` is the one-screen table; `--lint` checks the six ledger sections everywhere and exits 1 on drift. |
+| **`bin/lobby --watch`** | the live channel, armed by `/ag-init` step 6b as a session `Monitor`. **THIS repo, both directions.** *In:* `LOBBY TICKET — <slug> → <repo> · queued` when one lands in our inbox. *Out:* `LOBBY OUT — <slug> → <dest> · inbox → done` **every time a ticket we filed moves at its destination**, and `LOBBY RECEIPT — …` when the answer is finally written back. Stays armed for the session. |
 | **`bin/clip-drop.sh`** | clipboard image → `<lobby>/inbox/NAME.md` + `<lobby>/_assets/`, **and appends the ledger row**. Flags derive from the registry: `--dotfiles`, `--humpty`, `--kol-website`, `--kol-ds-ui`; `--lobby` lists them. |
 | **`bin/ref-lobby`** | the one-screen card — `ref-lobby states`, `ref-lobby where`, `ref-lobby file` |
 
 ## The registry is the only source of the list
 
-`files/folders.md` § `lobby`. `clip-drop.sh` parses it at runtime, `bin/lobby` reads it, the skills read it. Nothing carries a copy — a hardcoded duplicate is how `ref-pick` silently lost three cards, and the same class of bug had `/lobby`'s "known lobbies" table three rows behind reality.
+`files/folders.md` § `lobby`. `clip-drop.sh` parses it at runtime, `bin/lobby` reads it, the skills read it. Eleven rows as of 2026-09-03 — `kol-client-olina` and `kol-client-hrafn` joined that day, both directions from the first hour so neither repeats the kol-monitor pattern of piling up receipts under no ledger. Nothing carries a copy — a hardcoded duplicate is how `ref-pick` silently lost three cards, and the same class of bug had `/lobby`'s "known lobbies" table three rows behind reality.
 
 ## What a writer must do, every time
 

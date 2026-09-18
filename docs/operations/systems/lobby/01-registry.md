@@ -2,7 +2,7 @@
 title: The four lobbies — paths, flags, and what belongs where
 type: reference
 status: active
-updated: 2026-08-27
+updated: 2026-09-04
 description: The registered lobbies (dotfiles, humpty, kol-website, kol-ds-ui), how a flag name is derived from a path, what belongs in each queue, and how a fifth repo joins.
 tags:
   - project/dotfiles
@@ -17,7 +17,7 @@ related:
 
 `~/.dotfiles/files/folders.md` § `lobby` is the **single catalog**. `clip-drop.sh` parses it at runtime; the skills read it; `bin/lobby` reads it. Nothing hardcodes the list — a hardcoded copy is exactly how `ref-pick` silently lost three cards.
 
-## The eight
+## The twelve
 
 | lobby | path | flag | skill | holds |
 |---|---|---|---|---|
@@ -29,8 +29,14 @@ related:
 | **kol-monitor** | `~/dev/projects/kol-monitor/lobby` | `--kol-monitor` | — | `monitor.kolkrabbi.io` — UI, app shell, DS consumption |
 | **kol-r2b2** | `~/dev/projects/kol-r2b2/lobby` | `--kol-r2b2` | — | R2/B2 buckets — content, upload pipeline, manifests, Pages deploys |
 | **kol-fxr** | `~/dev/projects/kol-fxr/lobby` | `--kol-fxr` | — | the design editor (`@kolkrabbi/design-editor`) — UI, app shell, DS consumption |
+| **kol-chess** | `~/dev/projects/kol-chess/lobby` | `--kol-chess` | — | the chess app — UI, engine, DS consumption |
+| **kol-client-olina** | `~/dev/projects/kol-client/kol-client-olina/lobby` | `--kol-client-olina` | — | Olina Projects single-page site — UI, content, KOL package consumption |
+| **kol-client-hrafn** | `~/dev/projects/kol-client/kol-client-hrafn/lobby` | `--kol-client-hrafn` | — | the Hrafn Garðarsson portfolio — UI, content, KOL package consumption |
+| **kol-noter** | `~/dev/projects/kol-docs/kol-noter/lobby` | `--kol-noter` | — | the local-first notes app — UI, note/content components, DS consumption |
 
-The last three joined **2026-08-15**. None has a `/lobby-<name>` skill yet — per step 4 below, `clip-drop.sh --<flag>` covers a repo that files occasionally, and a skill is earned by receiving tickets often.
+**kol-noter** joined **2026-09-04**, both directions from the first day, in the same session that converged the repo onto `.kol/` and filed its first ticket — `note-component-extraction-lead` → kol-ds-ui, asking DS to set the terms before 51 component specs get written.
+
+**kol-client-olina** and **kol-client-hrafn** joined **2026-09-03**, both directions at once — `inbox/` and `outbox/` from the first day, so neither repeats the kol-monitor/kol-fxr pattern of accumulating receipts under no ledger. `kol-chess` was registered 2026-08-30 and had been missing from this table and from [[05-lookup|05-lookup]] since. The last three of the original set joined **2026-08-15**. None has a `/lobby-<name>` skill yet — per step 4 below, `clip-drop.sh --<flag>` covers a repo that files occasionally, and a skill is earned by receiving tickets often.
 
 **kol-fxr** joined **2026-08-27** — the kol-monitor case repeated: twenty-two receipts into kol-ds-ui, kol-mirror and kol-monitor had sat in its `outbox/` since 2026-08-09 with no ledger and no `inbox/`, invisible to `bin/lobby` and skipped by `lobby-close` until the ledger and the registry row were written.
 

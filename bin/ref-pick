@@ -31,7 +31,9 @@ case "${1:-}" in -h|--help) usage; exit 0 ;; esac
 ref="$HOME/.dotfiles/bin/ref"
 # Read the card list FROM the engine — a hardcoded array here silently lost
 # skill/humpty/repo when those cards were added (found 2026-07-31).
-CARDS=()
+# `quick` heads the list: it is a VIEW over the cards (ref/quick.list), so the
+# engine keeps it out of --cards — every walker there wants a data file.
+CARDS=(quick)
 while IFS= read -r c; do CARDS+=("$c"); done < <("$ref" --cards)
 
 while :; do

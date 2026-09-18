@@ -31,10 +31,25 @@ ref-nvim insert         # hyphenated alias per card; words filter sections
 ref-nvim plugins git    # all words must match the section title
 ref keys tmux popover   # same as `keys tmux popover`
 ref-pick                # interactive: pick a card, pick a section, read it
+ref-quick               # the daily few, rendered out of their own cards
+ref-quick git           # narrow that list — `ref-quick gh` is the one block
 ```
 
 In tmux, **Prefix + Ctrl+F** opens `ref-pick` in a popup — fuzzy-pick at both levels, Enter drills in, Esc walks out. A query matching no card name falls through to `ref --grep <word …>` (content search — every section, any card, whose text carries all the words), so "pop" lands on tmux's popup sections instead of a dead 0/21.
 `ref-<card> --help` prints the card's data path + live section list (pulled from the data file, never stale).
+
+### `quick` is a VIEW, not a card (2026-09-03)
+
+`ref/quick.list` holds one **pointer** per line — `<card> <word …>`, exactly what you would type after `ref-<card>` — and `ref-quick` renders each block **out of its own card**. Nothing is copied, so a favourite cannot drift from the thing it points at; a section renamed on the card is a lint failure here, not a silent hole.
+
+It is deliberately kept **out of `card_list()`**, because every walker there (`card_def`, `--grep`, the lint's file sweep) wants a data file and `quick` has none. `bin/ref-pick` adds it to the top of its own list, and `ref --lint` gains a pass that resolves every pointer and exits 1 on a dead one.
+
+| you type | you get |
+|---|---|
+| `ref-quick` | every pointer, as a block |
+| `ref-quick <word>` | only pointers whose line carries it — narrows the LIST, not the titles |
+| `ref-quick --raw` | the same, unrendered — what the desk widget's `quick` tab parses |
+| `ref-quick --help` | the pointer list itself |
 
 ## The pipeline
 

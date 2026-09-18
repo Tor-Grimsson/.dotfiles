@@ -40,4 +40,4 @@ Stop there.
 
 ---
 
-Family: the `tmpl-` output-contract prefix. `/claude-bullet` remains as a legacy alias for muscle memory; both invoke the same contract.
+Family: the `tmpl-` output-contract prefix. `/bullet` remains as a sibling alias for muscle memory; both invoke the same contract.

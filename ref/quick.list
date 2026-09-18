@@ -1,0 +1,15 @@
+# quick — the sections you reach for daily.
+#
+# POINTERS ONLY. One line: `<card> <word …>` — exactly what you would type
+# after `ref-<card>`, so the words filter that card's `## ` titles. No content
+# lives in this file; `ref-quick` renders each block out of its own card, which
+# is why a favourite can never drift from the thing it points at.
+#
+# Add a line to promote a section · delete a line to demote it · `ref --lint`
+# fails on a pointer that no longer resolves.
+
+git create
+git gh
+popup tmux — pickers
+popup aerospace
+jargon roles

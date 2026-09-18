@@ -184,7 +184,7 @@ doc: docs/documentation/09-productivity-desktop/05-aerospace.md
 | cmd-alt-r | refresh all widgets (double-pass)    |
 | cmd-alt-n | kol-notes sticky                     |
 | cmd-alt-b | kol-bookmarks sticky                 |
-| kol-desk  | 1 widget: bookmarks·notes·reference  |
+| kol-desk  | 1 widget: agents·bookmarks·notes·ref |
 
 cmd-alt-d is macOS's own (symbolic hotkey 52). Never bind it in aerospace —
 both fire, autohide flips twice, the dock looks frozen. bin/dock-toggle

@@ -380,6 +380,13 @@ run = "move-node-to-workspace P"
 if.app-id = 'md.obsidian'
 run = "move-node-to-workspace O"
 
+# Notes floats and gets NO workspace — it's a scratch pad you summon over
+# whatever you're doing, not a window that belongs somewhere. A
+# move-node-to-workspace here would yank the desk to O every time it opens.
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = "layout floating"
+
 
 # M for Mail and Music
 

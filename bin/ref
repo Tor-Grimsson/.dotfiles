@@ -18,8 +18,8 @@ dot="$HOME/.dotfiles"
 # picker can never drift out of sync with the engine again (it used to carry a
 # hardcoded array and silently lost skill/humpty/repo). Keep it alphabetical.
 card_list() {
-  printf '%s\n' desk explorer files git grep llm lobby media nvim recovery \
-                ref remote repo shell skill system terminal tmux vim yazi
+  printf '%s\n' desk explorer files git grep jargon llm lobby media nvim popup \
+                recovery ref remote repo shell skill system terminal tmux vim yazi
 }
 
 card_def() {
@@ -44,6 +44,8 @@ card_def() {
     recovery) printf '%s||glow\n' "$dot/ref/recovery.md" ;;
     ref)      printf '%s||glow\n' "$dot/ref/ref.md" ;;
     remote)   printf '%s||glow\n' "$dot/ref/remote.md" ;;
+    popup)    printf '%s||glow\n' "$dot/ref/popup.md" ;;
+    jargon)   printf '%s||glow\n' "$dot/ref/jargon.md" ;;
     *) return 1 ;;
   esac
 }
@@ -103,6 +105,10 @@ section title, case-insensitive, substring. Cards have no subsections.
 |----------|-------------------------------------------------|
 | tmux     | popover · bookmark · layout · session · pane · copy |
 |          |                                                 |
+| popup    | every floating box — tmux · aerospace stickies  |
+|          |                                                 |
+| jargon   | what our own marks and state words mean         |
+|          |                                                 |
 | nvim     | modes · mac muscle memory · drill · plugins · markdown |
 |          |                                                 |
 | git      | create · branch · delete · lazygit · gh         |
@@ -142,6 +148,9 @@ section title, case-insensitive, substring. Cards have no subsections.
 |          |                                                 |
 | ref      | this system — usage · files · editing a card    |
 
+`ref-quick` is a VIEW, not a card: `ref/quick.list` points at the sections you
+reach for daily and they render out of their own cards — nothing is copied.
+
 `ref-pick` (tmux: prefix Ctrl+F) browses all of it in a popup.
 EOF
 }
@@ -157,12 +166,25 @@ EOF
 # python3, NOT awk: macOS awk's length() counts BYTES, so a cell full of `·` and
 # `→` measured 49 when it was 42 characters. Every card is full of those.
 card_lint() {
-  local files=""
+  local files="" qbad=0
   for c in $(card_list); do files="$files $(card_def "$c" | cut -d'|' -f1)"; done
   # note/ cards too — same arbiter of layout and structure, different content.
   # A second dialect would be a second way to express the same thing, and those
   # always drift. bin/note is a separate ENGINE, not a separate format.
   for f in "$dot"/note/*.md; do [ -e "$f" ] && files="$files $f"; done
+  # quick/ pointers: a renamed section leaves a favourite pointing at nothing,
+  # and the view just goes quiet about it. Checked here, with the rest.
+  local line c words
+  while IFS= read -r line; do
+    c=${line%% *}; words=${line#* }
+    [ "$words" = "$c" ] && words=""
+    if ! card_def "$c" >/dev/null 2>&1; then
+      printf 'WARN quick     %s  no card "%s"\n' "$QUICK" "$c"; qbad=1
+    elif [ -z "$(quick_one "$c" "$words")" ]; then
+      printf 'WARN quick     %s  dead pointer — no section matches "%s"\n' "$QUICK" "$line"; qbad=1
+    fi
+  done < <(quick_lines)
+
   python3 - "$dot" $files <<'PY'
 import os, re, sys
 
@@ -213,10 +235,12 @@ for path in sys.argv[2:]:
     if not sections:
         print(f'WARN {card:<9} {path}  no ## section — nothing is filterable'); bad = 1
 
-if not bad:
-    print(f'ref --lint: {len(sys.argv) - 2} cards clean')
 sys.exit(bad)
 PY
+  local rc=$?
+  [ "$qbad" = 0 ] || rc=1
+  [ "$rc" = 0 ] && printf 'ref --lint: %s cards clean, quick pointers resolve\n' "$(printf '%s\n' $files | wc -l | tr -d ' ')"
+  return $rc
 }
 
 # ── content grep ────────────────────────────────────────────────────────────
@@ -244,11 +268,76 @@ ref_grep() {
   done
 }
 
+# ── quick — the daily few, RENDERED FROM their own cards ─────────────────────
+# `ref/quick.list` is a POINTER list: `<card> <word …>`, the same words you would
+# type after `ref-<card>`. Nothing is copied here, so a favourite cannot drift
+# from the section it points at — there is one copy of the content and this
+# names it. A query narrows the LIST, not the titles, so `ref-quick git` is the
+# git entries and `ref-quick gh` is the one block.
+QUICK="$dot/ref/quick.list"
+
+quick_lines() {                        # pointer lines, comments and blanks gone
+  [ -f "$QUICK" ] || return 0
+  sed 's/#.*//' "$QUICK" | awk 'NF { sub(/^[ \t]+/, ""); sub(/[ \t]+$/, ""); print }'
+}
+
+# Sections for ONE pointer, header stamped with the card so you know what to edit.
+quick_one() {                          # $1 = card · $2 = filter words (may be empty)
+  local file
+  file=$(card_def "$1" | cut -d'|' -f1) || return 1
+  [ -f "$file" ] || return 1
+  awk -v tags="$2" -v card="$1" '
+    BEGIN { nt = split(tolower(tags), want, " ") }
+    /^## / {
+      hdr = tolower($0); shw = 1
+      for (i = 1; i <= nt; i++) if (index(hdr, want[i]) == 0) shw = 0
+      if (shw) { print $0 " · ref-" card; next }
+    }
+    shw
+  ' "$file"
+}
+
+quick_md() {                           # the whole view as plain markdown
+  local q line c words hay w ok out found=0
+  q=$(printf '%s' "$*" | tr 'A-Z' 'a-z')
+  printf '# quick — the sections you reach for daily\n\n'
+  printf 'Rendered from the cards themselves. `ref/quick.list` is the list;\n'
+  printf 'edit the card to change what a block says.\n'
+  while IFS= read -r line; do
+    c=${line%% *}; words=${line#* }
+    [ "$words" = "$c" ] && words=""
+    if [ -n "$q" ]; then
+      hay=$(printf '%s' "$line" | tr 'A-Z' 'a-z'); ok=1
+      for w in $q; do case "$hay" in *"$w"*) ;; *) ok=0 ;; esac; done
+      [ "$ok" = 1 ] || continue
+    fi
+    out=$(quick_one "$c" "$words") || continue
+    [ -n "$out" ] || continue
+    found=1
+    printf '\n%s\n' "$out"
+  done < <(quick_lines)
+  [ "$found" = 1 ] || printf '\n*nothing matched — the list is `ref/quick.list`*\n'
+}
+
 case "${1:-}" in
   ""|-h|--help) usage; exit 0 ;;
   --cards)      card_list; exit 0 ;;   # machine-readable; bin/ref-pick reads this
   --lint)       card_lint; exit $? ;;  # dialect check across every card
   --grep)       shift; ref_grep "$*"; exit 0 ;;  # content search; ref-pick's fallback
+  quick)        shift
+                case "${1:-}" in
+                  --raw)     shift; quick_md "$*"; exit 0 ;;
+                  -h|--help) { printf '# ref-quick\n\n'
+                               printf 'A VIEW, not a card — `ref/quick.list` points at sections and they\n'
+                               printf 'render from their own cards. Nothing here is a copy.\n\n'
+                               printf '| you type | you get |\n|---|---|\n'
+                               printf '| `ref-quick` | every pointer below |\n'
+                               printf '| `ref-quick <word>` | only pointers whose line has it |\n'
+                               printf '| `ref-quick --raw` | the same, unrendered (the desk widget) |\n\n'
+                               printf '## Pointers\n\n'
+                               quick_lines | sed 's/^/- /'; } | show; exit 0 ;;
+                esac
+                quick_md "$*" | show; exit 0 ;;   # --raw: the desk widget parses it
 esac
 
 card="$1"; shift

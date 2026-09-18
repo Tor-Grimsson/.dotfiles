@@ -87,6 +87,9 @@ spec: docs/operations/systems/lobby/ · card: `ref-lobby`
 | ~/dev/projects/kol-r2b2/lobby             | R2/B2 buckets: content + upload pipeline    |
 | ~/dev/projects/kol-fxr/lobby              | design editor (fxr): UI + DS consumption    |
 | ~/dev/projects/kol-chess/lobby            | chess app: UI + engine + DS consumption     |
+| ~/dev/projects/kol-client/kol-client-olina/lobby | olina: client site UI + content       |
+| ~/dev/projects/kol-client/kol-client-hrafn/lobby | hrafn: client site UI + content       |
+| ~/dev/projects/kol-docs/kol-noter/lobby   | kol-noter: notes app UI + DS consumption    |
 | ~/.dotfiles/lobby                         | dotfiles: tooling + config issues           |
 
 ## config — dotfiles bin ref docs scripts

@@ -130,7 +130,7 @@ Put `set -wg main-pane-height 30` in `~/.tmux.conf` (then `prefix r`) to make th
 
 ```text
 prefix c      new window (opens in the current folder)
-prefix ,      rename the current window
+prefix ,      rename the current window (current name pre-filled, editable)
 prefix 1..9   jump to window by number
 prefix n / p  next / previous window
 prefix w      pick a window from an interactive list
