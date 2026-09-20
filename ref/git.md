@@ -157,6 +157,28 @@ git revert 4eb7cf8
 ----
 doc: docs/documentation/17-git/01-git.md
 
+## hard-mirror remote
+
+nuke everything local — tracked AND untracked — so the folder becomes byte-identical to the remote. permanent, no reflog net on step 3
+
+| keys       | does                          |
+|------------|-------------------------------|
+| fetch      | git fetch origin              |
+| reset      | git reset --hard origin/main  |
+| clean      | git clean -fd                 |
+| dry run    | git clean -nd — preview first |
+
+[e] — as typed, from the repo root:
+
+```sh
+git fetch origin
+git reset --hard origin/main
+git clean -fd
+```
+
+----
+doc: docs/documentation/17-git/01-git.md
+
 ## clone
 
 | keys     | does                                        |
@@ -236,6 +258,9 @@ the same letter means different things per command — look up the PAIR, not the
 | restore --staged     | unstage — the edit stays in the file         |
 | reset --soft HEAD~1  | drop the commit, keep the work staged        |
 | reset --hard HEAD~1  | drop the commit AND the work                 |
+| reset --hard origin/X | drop local commits AND work, match remote X |
+| clean -fd            | delete untracked files + dirs — no reflog net |
+| clean -nd            | dry run — list what clean -fd would delete   |
 | stash -u             | include untracked files                      |
 | stash push -m "…"    | label the stash                              |
 | stash show -p        | the stash as a full diff                     |

@@ -2,7 +2,7 @@
 title: git
 type: reference
 status: active
-updated: 2026-07-08
+updated: 2026-09-18
 description: Everyday git by task — look around, branch, stage, sync, undo, stash, tag and version — the general reference, with gh, lazygit and worktrees as companion docs.
 aliases:
   - git
@@ -106,6 +106,24 @@ working tree  →   staging (index)  →   commit (local history)  →   remote
 | Recover a "lost" commit | `git reflog` → `git reset --hard <sha>` | (rescue) |
 
 Rule of thumb: **`revert` is the safe public undo** (adds a commit, rewrites nothing), `reset --soft`/mixed are safe local rewinds, `reset --hard` is the destructive one. `reflog` is your net — it records where HEAD has been, so a bad reset is usually recoverable if you act before gc.
+
+### Discard everything — hard-mirror the remote
+
+The full-nuke sequence: drop *all* local changes, tracked and untracked, so the working folder becomes byte-identical to the remote branch. Three commands, in order — each does one thing `reset --hard` alone doesn't:
+
+```sh
+git fetch origin
+git reset --hard origin/main
+git clean -fd
+```
+
+| Step | Command | Does |
+|---|---|---|
+| 1 | `git fetch origin` | Updates the local git database from the remote — touches no working files yet |
+| 2 | `git reset --hard origin/main` | Forces the current branch and working tree to match `origin/main` exactly — destroys uncommitted edits **to tracked files** and any local commits not on the remote |
+| 3 | `git clean -fd` | Removes untracked files/folders `reset` leaves behind (`-f` force, `-d` include directories) |
+
+**⚠️ Permanent.** No `reflog` net for step 3 — untracked files deleted by `clean` are gone, not just uncommitted. Dry-run first with `git clean -nd` to see what it would remove. Swap `origin/main` for the actual remote/branch if it differs.
 
 ## Stash — park changes without committing
 
