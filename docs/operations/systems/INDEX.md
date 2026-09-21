@@ -29,6 +29,7 @@ No `NN-` prefixes on these folders — the shelf is deliberately sized to grow, 
 | [[operations/systems/repo-map/INDEX\|repo-map]] | what every repo IS and how they connect — the map, the ASCII wiring diagram, drift against reality | `~/dev/projects/*` (29 repos) |
 | [[operations/systems/lobby/INDEX\|lobby]] | the cross-repo ticket system — a `lobby/` inbox per repo, one ledger law, the `lobby-*` skills and `bin/lobby` | `lobby/` in dotfiles · humpty · kol-website · kol-ds-ui |
 | [[operations/systems/headless-agents/INDEX\|headless-agents]] | **DRAFT** — running Claude without you: triggers (launchd `QueueDirectories`/`WatchPaths`, `entr`), the `claude -p` contract, use cases, and the safety floor | nothing wired yet; design only |
+| [[operations/systems/apps-tier/INDEX\|apps-tier]] | a tool works before it is consumed — an `apps/*` tier in kol-ds-ui where each product runs over fake mutable data, so function is proved without a publish round trip | `kol-ds-ui` — media first, one app at a time |
 
 ## The rule that keeps this honest
 
