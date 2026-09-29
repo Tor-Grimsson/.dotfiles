@@ -4,6 +4,7 @@ return {
   dependencies = {
     "hrsh7th/cmp-buffer", -- source for text in buffer
     "hrsh7th/cmp-path", -- source for file system paths
+    "f3fora/cmp-spell", -- dictionary words (needs 'spell' on, set in markdown ftplugin)
     {
       "L3MON4D3/LuaSnip",
       -- follow latest release.
@@ -46,6 +47,7 @@ return {
         { name = "luasnip" }, -- snippets
         { name = "buffer" }, -- text within current buffer
         { name = "path" }, -- file system paths
+        { name = "spell" }, -- English dictionary words
       }),
 
       -- configure lspkind for vs-code like pictograms in completion menu

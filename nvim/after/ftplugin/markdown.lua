@@ -2,6 +2,8 @@
 vim.opt_local.conceallevel = 2 -- Clearer view by hiding markup tokens
 vim.opt_local.wrap = true      -- Enable line wrapping for prose
 vim.opt_local.textwidth = 80   -- Set line wrap limits
+vim.opt_local.spell = true     -- Underline typos; also feeds cmp-spell dictionary completion
+vim.opt_local.spelllang = "en"
 
 -- Toggle the conceal view per buffer (raw markup ↔ concealed prose). On/off
 -- loop: each press flips conceallevel 2 ↔ 0.
