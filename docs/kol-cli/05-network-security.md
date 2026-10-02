@@ -96,7 +96,7 @@ Host media
 | Local port-forward (reach a remote service as if local) | `ssh -L 8096:localhost:8096 media` → open `localhost:8096` |
 | Jump through a bastion to an inner box | `ssh -J bastion inner-host` |
 | SOCKS proxy through the box | `ssh -D 1080 media` → point a browser at SOCKS `localhost:1080` |
-| Keep a long job alive across drops / "list my SSH sessions" | SSH in → `tmux new -s work` → detach (`Ctrl-a d`); reconnect + `tmux ls` / `tmux a -t work` |
+| Keep a long job alive across drops / "list my SSH sessions" | SSH in → `tmux new -s work` → detach (`Ctrl-b d`); reconnect + `tmux ls` / `tmux a -t work` |
 | Same, auto-attached, no typing | `ssh acyr` (config does it) — or `racyr` (mosh version, survives the connection dying entirely) |
 
 > **Remote logging, the honest version:** for a one-off, `ssh host 'journalctl -fu <service>'` streams it live and you `Ctrl-C` out. For something you babysit, SSH in and run the tail **inside tmux on the remote** so a dropped connection doesn't kill it — the session keeps running and you reattach. No agent or log-shipping stack needed for a homelab.
@@ -248,7 +248,7 @@ The pattern in one sentence: a process inherits the env of the shell that launch
 | Copy a file up | `scp file host:~/` (big/repeated: `rsync -avz`) |
 | Tail a remote log | `ssh host 'journalctl -fu <service>'` |
 | Reach a remote port locally | `ssh -L 8096:localhost:8096 host` |
-| Keep a job alive / list SSH "sessions" | `tmux new -s work` on the remote → `Ctrl-a d` → `tmux ls` / `tmux a -t work` |
+| Keep a job alive / list SSH "sessions" | `tmux new -s work` on the remote → `Ctrl-b d` → `tmux ls` / `tmux a -t work` |
 | Auto-attach + survive drops | `ssh acyr` · `racyr` (mosh) |
 | List tailnet devices | `tailscale status` |
 | Measure a link | `iperf3 -s` (one box) · `iperf3 -c <ip>` (other) |

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# note-nvim — alias of `note nvim` (bin/note owns the engine).
+exec "$HOME/.dotfiles/bin/note" nvim "$@"

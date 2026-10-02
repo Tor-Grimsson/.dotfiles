@@ -49,21 +49,21 @@ tmux new -s work          # start a named session "work"
 tmux ls                   # list running sessions
 tmux attach -t work       # reattach to "work"
 
-# Inside tmux, the prefix is Ctrl-a (second prefix: §, added 2026-07-15). With this repo's ~/.tmux.conf:
-#   Ctrl-a |   split left/right         Ctrl-a -   split top/bottom
-#   Ctrl-a h/j/k/l   move between panes (arrows work too)
-#   Ctrl-a z   zoom a pane fullscreen (toggle)
-#   Ctrl-a c   new window (right end)   Ctrl-a 1..9   jump to window N
-#   Ctrl-a n / p   next / previous window
-#   Ctrl-a C-n   new SESSION (prompts for a name, switches you in)
-#   Ctrl-a d   detach (session keeps running)
-#   Ctrl-a [   copy/scroll mode (q to exit)   Ctrl-a r   reload config
-#   Ctrl-a C-t   scratch shell popup      Ctrl-a C-y   yazi popup (float)
-#   Ctrl-a C-g   lazygit popup (git TUI)  Ctrl-a C-s   sesh session picker popup
-#   Ctrl-a C-p   clip capture menu (fzf)  Ctrl-a C-d   layout → window (fzf)
-#   Ctrl-a C-f   ref-card picker (fzf)    Ctrl-a C-l   ask llm (fzf)
-#   Ctrl-a C-o   layout → new session     Ctrl-a C-b   bookmark picker (fzf)
-#   Ctrl-a B     bookmark this dir        Ctrl-a A     add bookmark (prompt)
+# Inside tmux, the prefix is Ctrl-b (second prefix: §, added 2026-07-15). With this repo's ~/.tmux.conf:
+#   Ctrl-b |   split left/right         Ctrl-b -   split top/bottom
+#   Ctrl-b h/j/k/l   move between panes (arrows work too)
+#   Ctrl-b z   zoom a pane fullscreen (toggle)
+#   Ctrl-b c   new window (right end)   Ctrl-b 1..9   jump to window N
+#   Ctrl-b n / p   next / previous window
+#   Ctrl-b C-n   new SESSION (prompts for a name, switches you in)
+#   Ctrl-b d   detach (session keeps running)
+#   Ctrl-b [   copy/scroll mode (q to exit)   Ctrl-b r   reload config
+#   Ctrl-b C-t   scratch shell popup      Ctrl-b C-y   yazi popup (float)
+#   Ctrl-b C-g   lazygit popup (git TUI)  Ctrl-b C-s   sesh session picker popup
+#   Ctrl-b C-p   clip capture menu (fzf)  Ctrl-b C-d   layout → window (fzf)
+#   Ctrl-b C-f   ref-card picker (fzf)    Ctrl-b C-l   ask llm (fzf)
+#   Ctrl-b C-o   layout → new session     Ctrl-b C-b   bookmark picker (fzf)
+#   Ctrl-b B     bookmark this dir        Ctrl-b A     add bookmark (prompt)
 # (tmux's stock " and % splits still work — see Configuration below.)
 ```
 
@@ -81,7 +81,7 @@ tmux attach -t work       # reattach to "work"
 - **New session** — `prefix C-n` asks for a name at the bottom prompt (`command-prompt`, not a popup) then creates it detached and switches you in (`switch-client`, never a raw attach from a bound key — same crash class as the sesh popup fix above).
 - **Quiet top status bar** — faint window list flush top-left (`#I:#W#F`), with a blank second row for breathing space above the p10k prompt.
 - **base-index 1**, 50k scrollback, true-colour passthrough, `prefix r` to reload.
-- **TPM** (`tmux-plugins/tpm`, cloned + installed by `bootstrap.sh`) runs [[20-tmux-sessionx|tmux-sessionx]] (`prefix O`) — an fzf-based session picker being run head-to-head against the standalone [[17-sesh|sesh]] — and [[22-tmux-harpoon|tmux-harpoon]] (session bookmarking) — given its own key table, `prefix a` then `1`–`4`/`a`/`e`, after both `Alt` (collides with AeroSpace's global workspace keys) and `Ctrl+Shift` (this terminal doesn't report Shift on Ctrl-letter combos) were tried and ruled out. [[18-tmuxinator|tmuxinator]] and [[19-tmuxp|tmuxp]] (YAML project layouts) round out the set — no tmux binding needed, both are plain shell commands, kept side by side rather than picked as a winner (tmuxinator for upfront-designed layouts, tmuxp for freezing one already built by hand). (`tmux-tea` was evaluated alongside these and dropped 2026-07-04.) [[24-workmux|workmux]] (git worktree + tmux window pairing, not a TPM plugin, plain CLI) rounds out the set for parallel-branch/agent workflows. (`tmux-agent-sidebar` was tried and removed 2026-07-05 — auto-popped a pane into every new window, unwanted.) `tmux-resurrect` + `tmux-continuum` (added 2026-07-15) save/restore full session layouts **across reboots** — continuum autosaves every 15 min and `@continuum-restore` replays the last save when the server next starts; manual save `prefix S` (resurrect's default `C-s` is the sesh picker's), restore `prefix C-r`. Layouts + cwds come back, running process state doesn't. **`@resurrect-capture-pane-contents 'on'` added 2026-07-31** after a crash restored the layout but every pane came back **empty** — anything that existed only on screen was gone. Costs disk per save; it is the difference between "my windows are back" and "my text is back". Pairs with the nvim-side fix (`swapfile`/`undofile` re-enabled — see [[04-dev-languages/10-neovim-config|nvim config]] § Crash safety).
+- **TPM** (`tmux-plugins/tpm`, cloned + installed by `bootstrap.sh`) runs [[20-tmux-sessionx|tmux-sessionx]] (`prefix O`) — an fzf-based session picker being run head-to-head against the standalone [[17-sesh|sesh]] — and [[22-tmux-harpoon|tmux-harpoon]] (session bookmarking) — given its own key table, `prefix a` then `1`–`4`/`a`/`e`, after both `Alt` (collides with AeroSpace's global workspace keys) and `Ctrl+Shift` (this terminal doesn't report Shift on Ctrl-letter combos) were tried and ruled out. [[18-tmuxinator|tmuxinator]] and [[19-tmuxp|tmuxp]] (YAML project layouts) round out the set — no tmux binding needed, both are plain shell commands, kept side by side rather than picked as a winner (tmuxinator for upfront-designed layouts, tmuxp for freezing one already built by hand). (`tmux-tea` was evaluated alongside these and dropped 2026-07-04.) [[24-workmux|workmux]] (git worktree + tmux window pairing, not a TPM plugin, plain CLI) rounds out the set for parallel-branch/agent workflows. (`tmux-agent-sidebar` was tried and removed 2026-07-05 — auto-popped a pane into every new window, unwanted.) `tmux-resurrect` + `tmux-continuum` (added 2026-07-15) save/restore full session layouts **across reboots** — continuum autosaves every 15 min and `@continuum-restore` replays the last save when the server next starts; manual save `prefix S` (resurrect's default `C-s` is the sesh picker's), restore `prefix C-r`. Layouts + cwds come back, running process state doesn't. **`@resurrect-capture-pane-contents 'on'` added 2026-07-31** after a crash restored the layout but every pane came back **empty** — anything that existed only on screen was gone. Costs disk per save; it is the difference between "my windows are back" and "my text is back". Pairs with the nvim-side fix (`swapfile`/`undofile` re-enabled — see [[04-dev-languages/10-neovim-config|nvim config]] § Crash safety). `joshmedeski/tmux-nerd-font-window-name` (added 2026-09-29) puts a Nerd Font glyph in front of auto-named windows (nvim, atuin, …) by hooking `automatic-rename-format`; hand-renamed windows keep their name. Optional icon map at `~/.config/tmux/tmux-nerd-font-window-name.yml` (not created). **Prefix changed `Ctrl-a` → `Ctrl-b` 2026-09-29** so `Ctrl-a` is free for nvim select-all; `§` stays the second prefix. A literal `Ctrl-b` can't be sent through (`prefix C-b` is the bookmark picker), so nvim page-up is `Ctrl-u`/`PageUp`.
 
 Day-to-day keys, copy mode in full, and pane/window/session tricks: see [[09-tmux-tips|tmux tips & tricks]].
 

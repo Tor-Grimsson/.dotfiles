@@ -81,11 +81,16 @@ in: `i a o I A O` (see Modes) · out: `Esc` or `jk`
 | C-b  C-f          | completion: scroll docs           |
 | C-s               | LSP signature help                |
 
-## Normal mode — moving
+## Normal mode — moving · jumping lines
 
 | keys       | does                                 |
 |------------|--------------------------------------|
 | h j k l    | ← ↓ ↑ →                              |
+| 5j  5k  5l | number + key — N lines / chars        |
+| gutter nr  | relative numbers — read it, 7j / 7k   |
+| :42  :+5   | line 42 · 5 lines down (:-5 up)       |
+| {  }       | paragraph up / down (blank lines)     |
+| C-o  C-i   | jump history back / forward           |
 | w  b  e    | word forward / back / to word end    |
 | 0  ^  $    | line start / first char / line end   |
 | gg  G  5G  | file top / bottom / line 5           |
@@ -113,7 +118,7 @@ in: `i a o I A O` (see Modes) · out: `Esc` or `jk`
 | ys  ds  cs        | surround add / delete / change         |
 | `<leader>`r rr R  | substitute motion / line / to eol      |
 | `<leader>`s       | replace cursor word in whole file      |
-| `<leader>`+  -    | number up / down (C-a = tmux prefix)   |
+| `<leader>`+  -    | number up / down (C-a / C-x too)   |
 | `<leader>`nh      | clear search highlight                 |
 | x                 | delete char — skips the yank register  |
 
@@ -139,6 +144,9 @@ in: `v` chars · `V` lines · `C-v` block · out: `Esc`
 
 | keys       | does                                  |
 |------------|---------------------------------------|
+| C-a  ggVG  | SELECT ALL — top, lines, to bottom    |
+| ggVGy      | select all + copy                     |
+| :%y+       | copy whole buffer to system clipboard |
 | any motion | grows the selection (w  $  }  …)      |
 | o          | jump to other end of selection        |
 | y  d  c    | copy / delete / change selection      |
@@ -261,6 +269,23 @@ the trigger is the FILETYPE — `<leader>`md sets it on an unsaved scratch buffe
 doc: nvim/after/ftplugin/markdown.lua
 doc: docs/documentation/04-dev-languages/10-neovim-config.md
 
+## Markdown — render · render-markdown.nvim
+
+Plugin, lazy-loaded on markdown buffers. Draws headings, tables, callouts,
+checkboxes, code blocks inline; the cursor line shows raw text.
+
+| keys / command           | does                                   |
+|--------------------------|----------------------------------------|
+| `<leader>`mr             | toggle render — THIS buffer            |
+| :RenderMarkdown toggle   | toggle render — everywhere             |
+| :RenderMarkdown enable   | force on · `disable` = off             |
+
+`<leader>`mm still flips conceal — the two overlap, toggle one if a buffer looks half-hidden.
+
+----
+doc: nvim/lua/grim/plugins/render-markdown.lua
+doc: docs/documentation/04-dev-languages/17-render-markdown-nvim.md
+
 ## Plugins — editing power-ups
 
 cross-listed in the mode sections — collected here per plugin:
@@ -300,7 +325,6 @@ tmux-navigator shadows nvim's redraw on C-l — use `:redraw!`
 | config location     | ~/.dotfiles/nvim → lua/grim/           |
 | leader              | Space — `<leader>`x = Space, then x    |
 | reload config       | quit + reopen — auto-session restores  |
-| increment trap      | C-a is tmux — use `<leader>`+ / -      |
 
 ----
 doc: docs/documentation/04-dev-languages/10-neovim-config.md

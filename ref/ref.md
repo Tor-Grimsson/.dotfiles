@@ -1,7 +1,7 @@
 # ref — the card system itself · bin/ref
 
 Filter: `ref-ref <word …>` · the engine, its files, and where the law for
-editing a card is written. The tmux prefix is `C-a`, so `pfx C-f` browses.
+editing a card is written. The tmux prefix is `C-b`, so `pfx C-f` browses.
 
 ## ref — usage
 

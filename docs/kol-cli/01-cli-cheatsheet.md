@@ -51,7 +51,7 @@ The daily drivers on one page. **Keys only** — for the *why* and the full tabl
 | § | Tool | Role | Trigger | Full doc |
 |---|------|------|---------|----------|
 | **1** | **[[01-cli-cheatsheet#1. Neovim → config · beginner|Neovim]]** | text editor | leader = `Space` | [[10-neovim-config|config]] · [[11-neovim-cheatsheet|beginner]] |
-| **2** | **[[01-cli-cheatsheet#2. tmux → help · tips|tmux]]** | terminal multiplexer | prefix = `Ctrl-a` | [[10-tmux-help|help]] · [[09-tmux-tips|tips]] |
+| **2** | **[[01-cli-cheatsheet#2. tmux → help · tips|tmux]]** | terminal multiplexer | prefix = `Ctrl-b` | [[10-tmux-help|help]] · [[09-tmux-tips|tips]] |
 | **3** | **[[01-cli-cheatsheet#3. yazi → yazi|yazi]]** | file manager | launch `y` | [[02-yazi|yazi]] |
 | **4** | **[[01-cli-cheatsheet#4. fzf → fzf|fzf]]** + atuin | fuzzy finder / history | `Ctrl-T` `Alt-C` (fzf) · `Ctrl-R` `Up` (atuin) | [[12-fzf|fzf]] · [[25-atuin|atuin]] |
 | **5** | **[[01-cli-cheatsheet#5. AeroSpace → aerospace|AeroSpace]]** | window manager | mod = `Alt` | [[05-aerospace|aerospace]] |
@@ -221,7 +221,7 @@ Most edits = a **verb** then a **target**. `ciw` = change inner word. `dap` = de
 
 **Help:** `pfx ?` lists every binding, live and scrollable · `tmux lsk` from the shell (pipe to `grep <x>` to search one) · `man tmux` for the full manual.
 
-**Prefix = `Ctrl-a`** (press, release, then the key — written `pfx`). Double-tap `Ctrl-a Ctrl-a` sends a literal Ctrl-a.
+**Prefix = `Ctrl-b`** (press, release, then the key — written `pfx`). `§` is the second prefix. `Ctrl-a` is free (nvim select-all, shell line-start).
 
 **Plugins:** tpm-managed — `tmux-sessionx` (`pfx O`) and `tmux-harpoon` (bookmarks, own key table `pfx a` — not `Alt` or `Ctrl+Shift`, both ruled out, see [[22-tmux-harpoon|full docs]]). Native detach/reattach still covers plain session persistence.
 

@@ -1,10 +1,10 @@
 # tmux — quick reference
 
-Filter: `ref-tmux <word …>` · `[e]` = example · pfx = `C-a` (second prefix `§` · `§ §` types a literal §)
+Filter: `ref-tmux <word …>` · `[e]` = example · pfx = `C-b` (second prefix `§` · `§ §` types a literal §)
 
 ## popover popup llm
 
-the prefix is `C-a` · esc backs out of an fzf picker · q leaves a pager ·
+the prefix is `C-b` · esc backs out of an fzf picker · q leaves a pager ·
 a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 
 | keys    | does                                    | close     |

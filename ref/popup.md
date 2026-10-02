@@ -1,6 +1,6 @@
 # popup — every floating box and the key that summons it
 
-Filter: `ref-popup <word …>` · pfx = `C-a` · one card for every overlay on this
+Filter: `ref-popup <word …>` · pfx = `C-b` · one card for every overlay on this
 desk, whoever draws it. Depth lives on the tool's own card — this is the index.
 
 ## popup — closing one, and the gotcha

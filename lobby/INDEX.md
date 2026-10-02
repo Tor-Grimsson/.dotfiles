@@ -34,7 +34,9 @@ decision is not a lobby row at all: the ticket closes, the choice moves to the f
 
 ## Queue
 
-**Empty.** Nothing outstanding — closed rows below, receipts under Filed elsewhere.
+| | Entry | About | Staged | State |
+|---|---|---|---|---|
+| 🔵 | [ag-init-report-handoff-not-outbox](inbox/ag-init-report-handoff-not-outbox.md) | `/ag-init` step 7 says "report nothing you read", so a newer handoff goes unmentioned, while unanswered 🔵 outbox receipts (nothing owed here) are flagged every boot. Report the handoff in one line; flag only 📌 remainders | 2026-09-29 | `filed` |
 
 ## Closed
 
@@ -74,6 +76,7 @@ does. The **Remainder** is this repo's to do; the state is theirs to report.
 
 | Date | Event |
 |---|---|
+| 2026-09-29 | **`ag-init-report-handoff-not-outbox` filed from kol-ds-ui** — the boot stayed silent on a newer handoff (protocol: "report nothing you read") and flagged three unanswered outbox receipts instead; the user's ruling is the reverse of both |
 | 2026-09-03 | **`kol-link-stops-at-the-wrong-package-json` filed from kol-client-olina and closed the same hour** — the first ticket into this repo from a client lobby, hours after that lobby was registered, and the first one `lobby --watch` announced mid-session instead of at a boot. One lookup, two symptoms: at a pnpm workspace root the nearest `package.json` is the workspace file, so the dependency check refused and `--status` came back empty. **A refusal that blames the repo for the cwd is worse than an error** — it is now an instruction naming the apps that import the package. The 2026-08-31 bulletin already said *"in a monorepo, from the app's own folder"*; the tool neither enforced nor detected it, which is the gap between a written convention and a working one |
 | 2026-08-30 | **`lobby-watch-exit-when-idle` retired the day it was filed — the guard it asked for is the bug it describes.** Filed from kol-chess on the strength of `bin/lobby`'s own help text, and correct that code and docs disagreed. Overruled on which side moves: the user asked three times, escalating, for `/ag-init` to hold the watch open, so the text moved and the loop stayed. **The trio is one bug in three hats** — this, `lobby-watch-exit-when-empty` and `LobbyWatchSkipsEveryReturn`, all fixed the same day: *a watch that optimises for the quiet case is dead in the loud one.* The pending predicate decides what is worth printing; it never decides whether to watch. Also corrected here: the emit path now skips a stub this repo has just filed, so our own filing cannot print as somebody else's return |
 | 2026-08-30 | **`LobbyWatchSkipsEveryReturn` filed from kol-fxr and fixed the same hour.** The user caught it by noticing the silence: *"pointless to have a monitor open that doesnt actually do anything."* `lobby --watch` gated on `**Last known:**`, which `lobby-return.sh` never rewrites when it appends a return — so all four of that session's returns were swallowed and the only line emitted was a hand-edited receipt. `receipt_pending()` now checks for a `## RETURNED` section first. Verified live: the rearmed watch fired on the next real receipt change, which the old predicate would have dropped |

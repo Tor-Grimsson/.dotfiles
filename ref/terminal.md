@@ -6,7 +6,7 @@ Filter: `ref-terminal <word …>` · `[e]` = example · ghostty (daily) · kitty
 
 | keys        | does                                       |
 |-------------|--------------------------------------------|
-| cmd+← cmd+→ | line start / end (← = C-a ×2, passes tmux) |
+| cmd+← cmd+→ | line start / end (← = C-a ×2, harmless repeat) |
 | cmd+delete  | kill line back (C-u)                       |
 | opt+delete  | delete word back                           |
 | opt+← opt+→ | word back / forward                        |

@@ -26,6 +26,7 @@ The runtimes, package managers, editors, and container tooling this machine deve
 | [[14-figma-mcp|Figma MCP server]] | Figma's official MCP server — reads design context and writes native layers since Code to Canvas. **Not installed here**; doc is the decision record. |
 | [[15-sqlit|sqlit]] | Terminal UI for SQL databases — 28 engines (SQLite, DuckDB, Postgres, …) in one keyboard-driven client, plus a headless `query` subcommand. uv-installed. |
 | [[16-duckdb|DuckDB]] | In-process analytical SQL — one binary, no server; queries JSON/CSV/parquet in place. Feeds sqlit via `bin/vault-db`. |
+| [[17-render-markdown-nvim|render-markdown.nvim]] | Neovim plugin that draws markdown inline — headings, tables, callouts, checkboxes — no browser. `<leader>mr` toggles it per buffer. |
 
 ## Guides
 - [[11-neovim-cheatsheet|Neovim cheatsheet (beginner)]] — zero-assumptions reference for writing and navigating text in [[03-neovim|Neovim]]: modes, movement, editing, search/replace, panic button.

@@ -105,5 +105,21 @@ ssh biskup@100.116.173.43 'ls -d /Volumes/*'
 open smb://biskup@100.116.173.43/BISKUP_8TB
 ```
 
+## jellyfin — media server login browser
+
+| thing         | value                                          |
+|---------------|------------------------------------------------|
+| url           | http://biskup.tail485b10.ts.net:8096           |
+| server        | Skipholt — runs on the iMac (biskup)           |
+| must be       | `http://` — no TLS here, https fails silently  |
+| no password   | Dashboard → Quick Connect → 6-digit code       |
+| needs         | tailscale on, on the device you browse from    |
+
+[e] — is it up? JSON back = healthy:
+
+```sh
+curl -s http://biskup.tail485b10.ts.net:8096/System/Info/Public
+```
+
 ----
 doc: docs/operations/04-remote-machine/03-tailscale-remote-access.md

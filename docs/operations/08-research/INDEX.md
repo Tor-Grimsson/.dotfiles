@@ -23,6 +23,8 @@ The sibling shelf [[operations/06-explorations|06-explorations]] holds *design* 
 |---|---|---|
 | 01 | [[08-research/01-tui-file-managers\|TUI file managers — layout modes]] | 8 terminal file managers ranked by how many genuine layout modes they offer (list · columns · vertical/horizontal splits · grid · tree) |
 
+| 02 | [[08-research/02-tui-tools-under-consideration\|TUI tools under consideration]] | leaf (markdown), ghgrab (partial git download), lazyrsync (rsync), tuxedo (todo.txt), kew (music) — pros/cons and overlap vs glow, ktui, rmpc |
+
 ## Related
 - [[operations/INDEX|operations/]] — repo machinery
 - [[documentation/02-file-management/INDEX|File Management]] — the installed half: yazi, broot, tree, eza

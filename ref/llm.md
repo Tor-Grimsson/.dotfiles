@@ -32,7 +32,7 @@ via `llm-anthropic`. Default is Haiku 4.5. Every exchange logs to SQLite.
 
 ## llm-pick — the popup
 
-the tmux prefix is `C-a`, so `pfx C-l` floats the menu over the pane
+the tmux prefix is `C-b`, so `pfx C-l` floats the menu over the pane
 
 | mode      | does                                    |
 |-----------|-----------------------------------------|
