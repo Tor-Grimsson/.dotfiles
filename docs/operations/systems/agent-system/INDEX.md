@@ -94,6 +94,7 @@ both humpty and jabberwocky were deliberately rebuilt for.
 | [[10-naming\|10 — naming]] | Names | The three-family bag: Glass=state · Ubu=actors · Alice=motion |
 | [[11-grant\|11 — grant]] | Trust | Time-boxed permission windows — design record of the **first** one (`prefix g` = 15m read-only, self-expiring, statusline-badged). There are three now: [[../claude-harness/08-grants-and-gates\|claude-harness/08]] |
 | [[12-setup-a-to-z\|12 — setup A–Z]] | Adopt | The zero-to-verified walkthrough of the published system: humpty · memory-glass · jabberwocky · dotfiles wiring, every command verbatim, traps footnoted |
+| [[13-workflow-assessment\|13 — workflow assessment]] | Review | Outside read of how the user works: IQ estimate, placement vs other Claude users, strengths, weaknesses, five fixes (2026-10-08) |
 
 ## Export rules (apply to every module)
 

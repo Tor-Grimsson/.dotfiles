@@ -37,6 +37,7 @@ cask "disk-drill"                  # File recovery
 # Cleanup
 cask "appcleaner"                  # App uninstaller
 cask "pearcleaner"                 # App uninstaller (open source)
+cask "keyboardcleantool"           # Locks keyboard + Touch Bar so you can wipe the keys; docs/documentation/09-productivity-desktop/09-keyboardcleantool.md
 
 # Screen capture / recording
 cask "kap"                         # Screen recorder

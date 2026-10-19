@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- app-icon review page — STRUCTURE ONLY. A circle stands for every mark. bin/propose.cjs builds the real one. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Icon — example</title>
+<style>
+  body { margin: 0; display: flex; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  .pane { flex: 1; padding: 32px 40px 100px; }
+  .light { background: #fafafa; color: #111; } .dark { background: #111; color: #fafafa; }
+  h1 { font: 700 56px/1 system-ui, sans-serif; margin: 0 0 8px; }
+  h2 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin: 36px 0 4px; }
+  .sub, .tag, .path { opacity: .55; } .tag, .path { font-size: 10px; }
+  .row { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin-top: 12px; }
+  .cell { display: flex; flex-direction: column; gap: 6px; }
+  .refs { padding-left: 20px; border-left: 1px solid rgba(128,128,128,.3); display: flex; gap: 14px; }
+  .tile { position: relative; background: #121215; border-radius: 22.37%; display: grid; place-items: center; }
+  .tile i { width: 60%; height: 60%; border-radius: 50%; background: #fff; }   /* the mark: middle 60 % */
+  .tile .g { position: absolute; inset: 20%; border: 1px dashed #f2d24b; visibility: hidden; }
+  body.guides .tile .g { visibility: visible; }
+  .tab { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 8px; width: 140px; }
+  .tab i { width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+  button { position: fixed; bottom: 16px; font: inherit; padding: 8px 14px; border-radius: 4px; border: 1px solid #888; }
+</style></head>
+<body class="guides">
+<script>
+const t = (px) => `<span class="tile" style="width:${px}px;height:${px}px"><i></i><span class="g"></span></span>`
+const pane = (cls) => `<div class="pane ${cls}">
+  <h1>APP</h1><p class="sub">One line: what the page shows and the rule (mark in the middle 60 %, ground #121215).</p>
+  <h2>The app icon</h2><p class="sub">What ships: the dark tile (linked), the light for the record, the favicon in two tabs.</p>
+  <div class="row"><div class="cell">${t(120)}<span class="tag">dark · public/touch-icons/apple-touch-icon-dark.svg</span></div>
+    <div class="cell"><span class="tab" style="background:#ececea;color:#0e0e11"><i></i>App</span><span class="tab" style="background:#2a2a2f;color:#fff"><i></i>App</span><span class="tag">favicon · public/favicon.svg</span></div></div>
+  <h2>On the home screen</h2><p class="sub">The family from assets/, at 60 pt, the new one in the row.</p>
+  <div class="row">${['KDS','FXR','R2B2','Metrics','Kolkrabbi','App'].map(n => `<div class="cell">${t(60)}<span class="tag">${n}</span></div>`).join('')}</div>
+  <h2>Candidates</h2><p class="sub">One row each: current · proposed · ramp · two family refs. Five or six rows.</p>
+  <div><b>row-id</b> <span class="sub">· face · one-line note</span><div class="path">_tmp/&lt;date&gt;-app-icon-proposals/row-id.svg</div>
+    <div class="row"><div class="cell">${t(120)}<span class="tag">current</span></div><div class="cell">${t(120)}<span class="tag">proposed</span></div>
+      ${[60,40,29,16].map(px => `<div class="cell">${t(px)}<span class="tag">${px}</span></div>`).join('')}
+      <div class="refs">${['FXR','R2B2'].map(n => `<div class="cell">${t(40)}<span class="tag">${n}</span></div>`).join('')}</div></div></div>
+  <h2>Words</h2><p class="sub">Name · description · share title · share image — brand register.</p>
+  <button style="left:${cls==='light'?'25%':'75%'}">guides · on</button></div>`
+document.body.innerHTML = pane('light') + pane('dark')
+document.querySelectorAll('button').forEach(b => b.onclick = () => { const on = document.body.classList.toggle('guides'); document.querySelectorAll('button').forEach(x => x.textContent = 'guides · ' + (on ? 'on' : 'off')) })
+</script>
+</body></html>

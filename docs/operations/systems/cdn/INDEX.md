@@ -29,7 +29,7 @@ browsable without hitting the bucket. `~/.dotfiles` is the **source of truth**; 
 |----------|--------|----------|-----------|------|
 | **B2** | `website` | `kolkrabbi:kolkrabbi/website` | [`bucket`](../../claude/packages/kol-cdn/kol-bucket-b2/kol-bucket-b2) | [[01-b2|01-b2]] · [[02-b2-tree|tree]] |
 | **B2** | `vault-media` | `kolkrabbi:kol-vault-media` | `bucket` (env override) | [[01-b2|01-b2]] · [[02-b2-tree|tree]] |
-| **R2** | `kol-media` | `admin.kolkrabbi.io` / `media.kolkrabbi.io` | [`bucket-r2`](../../claude/packages/kol-cdn/kol-bucket-r2/kol-bucket-r2) | [[03-r2|03-r2]] · [[04-r2-tree|tree]] |
+| **R2** | `kol-media` | `media.kolkrabbi.io` | [`bucket-r2`](../../claude/packages/kol-cdn/kol-bucket-r2/kol-bucket-r2) | [[03-r2|03-r2]] · [[04-r2-tree|tree]] |
 
 ## Docs
 
@@ -80,7 +80,7 @@ vault when the `docs/` change is committed (you own git; the agent never commits
 
 ## See also
 
-- [[documentation/15-cloudflare/INDEX|Cloudflare R2 guide]] — R2 / Wrangler / the `admin.kolkrabbi.io` API the R2 lister reads.
+- [[documentation/15-cloudflare/INDEX|Cloudflare R2 guide]] — R2 / Wrangler / the `media.kolkrabbi.io` API the R2 lister reads.
 - [`kol-bucket-b2`](../../claude/skills/kol-bucket-b2/SKILL.md) / [`kol-bucket-r2`](../../claude/skills/kol-bucket-r2/SKILL.md) skills — action (ls/tree/upload/sync/rm).
 - [`kol-cdn-overview`](../../claude/skills/kol-cdn-overview/SKILL.md) skill — orientation only, no commands.
 - [[13-docs-mirror|docs → vault mirror]] — the post-commit rsync that carries these trees.

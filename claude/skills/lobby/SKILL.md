@@ -1,13 +1,13 @@
 ---
 name: lobby
-description: The lobby router — an interactive dialog that asks what you want (file a ticket · read the queue · audit a ledger) and delegates to the right lobby-* skill. Use on a bare /lobby, or when the user mentions the lobby without saying which side. If they already named the action ("file that to humpty", "show me the queue"), skip the router and use the specific skill.
+description: The lobby router — an interactive dialog that asks what you want (file a ticket · read the queue · audit a ledger) and delegates to the right lobby-* skill. Use on a bare /lobby, or when the user mentions the lobby without saying which side. If they already named the action ("file that to the KOL", "show me the queue"), skip the router and use the specific skill.
 ---
 
 # lobby — the router
 
 A bare `/lobby` is ambiguous: it might mean *file something*, *show me what's queued*, or *this queue looks wrong*. Ask, then delegate. Never guess — guessing wrong writes a ticket nobody asked for, or reports a queue when the user wanted to file.
 
-**If the message already names the action, do not run the router.** "file that to humpty" → `/lobby-humpty` directly. "what's in the lobby" → `/lobby-list` directly. The router is for the bare invocation only.
+**If the message already names the action, do not run the router.** "file that to the KOL" → `/lobby-ds` directly. "what's in the lobby" → `/lobby-list` directly. The router is for the bare invocation only.
 
 ## Step 1 — what do you want
 
@@ -27,7 +27,6 @@ Only if they chose *File a ticket*. Ask with **AskUserQuestion**, and put your o
 | option | for | delegate to |
 |---|---|---|
 | **dotfiles** | scripts · configs · ref cards · shell · desk | `/lobby-dotfiles` |
-| **humpty** | the agent's own behaviour — muzzle, gates, output | `/lobby-humpty` |
 | **kol-website** | site content · UI | `/lobby-web` |
 | **kol-ds-ui** | components · tokens · design-system behaviour | `/lobby-ds` |
 

@@ -51,7 +51,7 @@ The tooling lobby. A script that lies, a ref card gone stale, a nav command poin
 
 `bin/` scripts · shell functions and aliases · `ref/` cards · tmux, nvim, aerospace, ghostty, yazi, broot configs · the docs vault in `~/.dotfiles/docs/` · hooks and skills that live in `claude/` · the Brewfile.
 
-**What doesn't:** agent *behaviour* → `/lobby-humpty`. Site content → `/lobby-web`. Components and tokens → `/lobby-ds`.
+**What doesn't:** Site content → `/lobby-web`. Components and tokens → `/lobby-ds`.
 
 ## The bar for closing
 

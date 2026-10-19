@@ -75,6 +75,7 @@ print(f"""LOBBY — {repo}'s inbox holds {len(tickets)} live ticket(s): {names}.
 This is queued work addressed to THIS repo's agent. Read the ledger
 ({ledger}) for the rows, then each entry in {hit}/inbox/, and START on
 them now — tell the user what the queue is and begin with the oldest
-unless they redirect. Ledger states stay the user's call.""")
+unless they redirect. Close each ticket on evidence the same turn; only
+parking, stale and reopening are the user's call.""")
 PY
 exit 0

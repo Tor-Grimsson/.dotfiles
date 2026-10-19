@@ -44,7 +44,7 @@ bucket-tree.sh --for-remote "$REMOTE"   # rclone remote → provider (the hook's
 | `_files/<bucket>/tree.full.txt` | 1:1 sorted path list | exact record + drift baseline |
 | `NN-<provider>-tree.md` | readable tree view per bucket | Obsidian |
 
-**Two listers, one shape:** B2 → `rclone lsjson -R`; R2 → `curl admin.kolkrabbi.io/api/list`
+**Two listers, one shape:** B2 → `rclone lsjson -R`; R2 → `curl media.kolkrabbi.io/api/list`
 (paginated on `cursor`). Both emit `<size>\t<path>` → a Python step writes all three outputs.
 R2 has no rclone remote (writes go through Wrangler OAuth), which is why it needs its own lister.
 
@@ -60,7 +60,7 @@ use the same wrapper, so they're covered.)
 
 - **Backgrounded + debounced** — a `${TMPDIR}/bucket-tree-pending-*` flag coalesces a burst into one snapshot (≈3 s); the write never blocks.
 - **Non-fatal** — a missing `bucket-tree.sh` or a snapshot error can't break the upload.
-- **Tracked** — both wrappers live in `claude/packages/` (symlinked to `~/.local/bin` by `bootstrap.sh`), so the hook syncs to every machine.
+- **Tracked** — both wrappers live in `claude/packages/kol-cdn/` (symlinked to `~/.local/bin` by `bootstrap-cli.sh`), so the hook syncs to every machine.
 
 ## The launchd net
 

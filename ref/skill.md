@@ -1,70 +1,33 @@
 # skills — quick reference
 
-Filter: `ref-skill <word …>` · slash commands are **user-invoked** · `tmpl-` = output contract
+Filter: `ref-skill <word …>` · slash commands are **user-invoked**
 `## keys` is the chat keybindings — not slash commands
 
-## tmpl — output format shape
+## reply — bullet
 
-how the reply is SHAPED — invoke one, it governs the next reply
-
-| keys              | does                                            |
-|-------------------|-------------------------------------------------|
-| /tmpl-present     | present understanding + steps, then STOP        |
-| /tmpl-ask         | ask · state · blocker · need — four lines       |
-| /tmpl-human       | write for a tired human — scannable, no walls   |
-| /tmpl-uncanny     | no apology, sympathy, or performed feeling      |
-| /tmpl-hl          | high level only, then step through together     |
-| /tmpl-bullet      | reformat the last reply into lists/tables       |
-| /tmpl-clear       | restate the last reply with far fewer words     |
-| /tmpl-stfu        | human-coded noise — substance only, ≤5 lines    |
-| /tmpl-yn  /yn     | one word — yes/no · 2+ = `1 no 2 yes` |
-| /tmpl-done        | settled items collapse to `N done`              |
-| /tmpl-path        | prior art → convention → done → the steps       |
-| /tmpl-proposal    | stage a visual side-by-side for approval        |
-| /dump             | research puked unparsed — verdict first         |
+| keys    | does                                        |
+|---------|---------------------------------------------|
+| /bullet | reformat the last reply into lists/tables   |
 
 ----
 doc: docs/operations/systems/claude-harness/INDEX.md
 
-## claude — bullet clear action npm
+## init — ag-init agent-init
 
-the live `/claude-` aliases · same contracts as `## tmpl`, different names
+| keys        | does                                     |
+|-------------|------------------------------------------|
+| /ag-init    | load the repo's agent context            |
+| /agent-init | same, long name                          |
 
-| keys                 | does                                        |
-|----------------------|---------------------------------------------|
-| /bullet              | reformat the last reply into lists/tables   |
-| /simply              | restate the last reply with far fewer words |
-| /what                | cut what nobody asked for — answer only     |
-| /claude-action-items | strip the last reply to a numbered runbook  |
-| /claude-npm          | check a JS project's deps for updates       |
-| /claude-kol-ds       | the kol-ds-ui orientation gate              |
-| /dump                | research puked unparsed — verdict first     |
-| /output              | the reply-shape control panel               |
-
-----
-doc: docs/operations/systems/claude-harness/INDEX.md
-
-## wl — word budget length
-
-word budget — **standing** until another is set · overflow folds into the footer
-
-| keys           | budget          |
-|----------------|-----------------|
-| /tmpl-wl-100   | ~250 words      |
-| /tmpl-wl-80    | ~200 words      |
-| /tmpl-wl-60    | ~150 words      |
-| /tmpl-wl-40    | ~100 words      |
-| /tmpl-wl-10    | ~25 — verdict + footer |
-
-## mode — goal · jana · rosa · nala
+## mode — goal · jana · rosa · yona · nala
 
 what the agent may DO this turn — the three sisters escalate
 
 | keys        | does                                     |
 |-------------|------------------------------------------|
 | /jana       | answer only — zero tool calls            |
-| /yana       | same as jana                             |
 | /rosa       | research WITH tools, change NOTHING      |
+| /yona       | rosa, but the SHORT answer               |
 | /nala       | + scratch writes — the answer is a diff  |
 | nala scope  | copies · dry-runs · lint the copy        |
 | nala never  | the live tree · reload · install         |
@@ -77,15 +40,17 @@ what the agent may DO this turn — the three sisters escalate
 | keys        | does                                        |
 |-------------|---------------------------------------------|
 | /kolds      | "the design system" — repo, 15 packages |
-| /kolds-ref  | cite a token/component before new       |
+| /claude-kol-ds | the kol-ds-ui orientation gate       |
 
-## glance — scan bump ticket
+## glance — scan bump ticket status plan
 
-| keys    | does                                        |
-|---------|---------------------------------------------|
-| /scan   | are the KOL packages behind — read-only     |
-| /bump   | apply them · KOL only · nothing else        |
-| /ticket | this repo's lobby, 3 lines · queued · owed  |
+| keys        | does                                        |
+|-------------|---------------------------------------------|
+| /scan       | are the KOL packages behind — read-only     |
+| /bump       | apply them · KOL only · nothing else        |
+| /ticket     | this repo's lobby, 3 lines · queued · owed  |
+| /status     | open + parked, one line — read-only         |
+| /plan-shape | plan canon · W › phase › list · close rule  |
 
 each answers ONE question and reports nothing else
 
@@ -107,6 +72,34 @@ the whole system — states, where things go, the law: `ref-lobby`
 | /log-work     | session log (retrospective)               |
 | /playbook     | live work journal entry                   |
 | /log-work-handoff | forward-looking state, mid-arc        |
+| /log-work-milestone | close of an arc                     |
+| /bulletin     | announce to every repo's agent at init    |
+
+## build — scaffold docs icon voice
+
+| keys                 | does                                     |
+|----------------------|------------------------------------------|
+| /scaffold-dev-stack  | new Vite + React + Tailwind project      |
+| /scaffold-dev-stack-kol | same, on the published KOL packages   |
+| /scaffold-llm-context | add .kol/llm-context to a repo          |
+| /scaffold-docs-system | stand up a repo's docs/ vault           |
+| /kol-migrate-structure | legacy layout → .kol/                  |
+| /kol-docs-md         | one doc to the kol-docs framework        |
+| /kol-docs-fm         | frontmatter only                         |
+| /kol-docs-overview   | the whole kol repo structure             |
+| /front-door          | what a visitor/crawler/share card sees   |
+| /app-icon            | an app's home-screen icon + favicon      |
+| /export-specs        | image export sizes · @Nx · social        |
+| /tone-of-voice       | write or review in the KOL voice         |
+| /upig                | u publish, i git                         |
+
+## cdn — r2 b2 bucket
+
+| keys              | does                                    |
+|-------------------|-----------------------------------------|
+| /kol-cdn-overview | which provider, which bucket            |
+| /kol-bucket-r2    | browse · fetch · upload kol-media       |
+| /kol-bucket-b2    | browse · fetch · upload the B2 bucket   |
 
 ## keys — undo draft stash
 

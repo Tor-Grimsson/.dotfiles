@@ -1,0 +1,44 @@
+[
+ {
+  "id": "web",
+  "name": "Kolkrabbi",
+  "source": "kol-website/apps/web",
+  "path": "assets/web/touch-icon.svg"
+ },
+ {
+  "id": "kds",
+  "name": "KDS",
+  "source": "kol-ds-ui",
+  "path": "assets/kds/touch-icon.svg"
+ },
+ {
+  "id": "fxr",
+  "name": "FXR",
+  "source": "kol-fxr",
+  "path": "assets/fxr/touch-icon.svg"
+ },
+ {
+  "id": "r2b2",
+  "name": "R2B2",
+  "source": "kol-website/apps/media",
+  "path": "assets/r2b2/touch-icon.svg"
+ },
+ {
+  "id": "metrics",
+  "name": "Metrics",
+  "source": "kol-website/apps/metrics",
+  "path": "assets/metrics/touch-icon.svg"
+ },
+ {
+  "id": "mirror",
+  "name": "Mirror",
+  "source": "kol-mirror",
+  "path": "assets/mirror/touch-icon.svg"
+ },
+ {
+  "id": "monitor",
+  "name": "Monitor",
+  "source": "kol-monitor",
+  "path": "assets/monitor/touch-icon.svg"
+ }
+]

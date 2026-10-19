@@ -11,7 +11,7 @@ Thin wrapper for the `kol-media` Cloudflare R2 bucket used by the `kol-media-adm
 
 - **Bucket:** `kol-media` (Cloudflare R2), managed by the `kol-media-admin` repo (`/Users/biskup/dev/projects/kol-apparat/kol-plugin/kol-media-admin`)
 - **Public CDN URL pattern:** `https://media.kolkrabbi.io/<key>`
-- **Admin/API origin:** `https://admin.kolkrabbi.io` — `GET /api/list` is public (no auth, CORS `*`); upload/rename/delete require the admin's Basic Auth and aren't exposed through this CLI (use the admin UI, or `wrangler` directly, for those)
+- **Admin/API origin:** `https://media.kolkrabbi.io` — `GET /api/list` is public (no auth, CORS `*`); upload/rename/delete require the admin's Basic Auth and aren't exposed through this CLI (use the admin UI, or `wrangler` directly, for those)
 - No folders as first-class objects — "folders" are just common key prefixes (e.g. `video/`, `type/`)
 - No tagging/metadata layer — deliberate non-goal, see the project's `ARCHITECTURE.md` §N
 

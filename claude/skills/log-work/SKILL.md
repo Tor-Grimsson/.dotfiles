@@ -26,6 +26,15 @@ If none exists, say "No agent context found here (looked for `.kol/llm-context/`
 ## Steps
 
 1. Read the current `<ctx>/AGENT-CONTEXT.md` to understand prior state.
+1b. **New log or amend?** Amend when BOTH hold: the newest log in `<ctx>/session-log/` was written in **this same session**, and the work since is a short tail on it (a follow-up ticket, a doc catch-up — a few bullets, no new arc). Then append to that log:
+
+   ```
+   ## Amended — YYYY-MM-DD
+
+   - [what changed, one bullet each]
+   ```
+
+   and fold one sentence into that log's existing AGENT-CONTEXT entry instead of adding a new one (the chain does not change). Skip steps 2–4 and go to step 5, with `(amended)` after the log path. Anything else — a new session, a new arc, or work that needs its own Current State / Next Steps — gets a new log.
 2. Create a new session log at `<ctx>/session-log/!`date +%Y-%m-%d`-$ARGUMENTS.md` (slugify the description).
 3. Use this format:
 

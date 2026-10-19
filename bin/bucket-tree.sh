@@ -25,7 +25,7 @@ TODAY="$(date +%F)"
 resolve()     { case "$1" in                       # bucket -> "provider|target"
   website)     echo "b2|kolkrabbi:kolkrabbi/website" ;;
   vault-media) echo "b2|kolkrabbi:kol-vault-media" ;;
-  kol-media)   echo "r2|https://admin.kolkrabbi.io" ;;
+  kol-media)   echo "r2|https://media.kolkrabbi.io" ;;
   *) return 1 ;; esac; }
 buckets_of()  { case "$1" in b2) echo "website vault-media" ;; r2) echo "kol-media" ;; *) return 1 ;; esac; }
 provider_of() { case "$1" in website|vault-media) echo b2 ;; kol-media) echo r2 ;; *) return 1 ;; esac; }

@@ -5,7 +5,7 @@ description: Report whether THIS repo's @kolkrabbi/* packages are behind, as bar
 
 # scan — are the KOL packages behind
 
-One question, one answer. Tickets are `/ticket`, a full dependency audit is `/claude-npm`, applying is `/bump`.
+One question, one answer. Tickets are `/ticket`, applying is `/bump`.
 
 ## Report
 

@@ -13,7 +13,7 @@ Pure orientation — answers *where is it, what's the shape*, not *run this comm
 |---|---|---|---|---|
 | **B2** (Backblaze) | `website` | `kolkrabbi:kolkrabbi/website` | The public site's media: `art-prints/` (print library), `asset-library/` (collections, homepage, foundry, studio assets), `hls-library/` (HLS + MP4 video — e.g. `video-library/work/` for kol-monorepo's work pages), `data-library/` (chess JSON/PGN) | Yes — `https://f005.backblazeb2.com/file/kolkrabbi/website/<path>` |
 | **B2** (Backblaze) | `vault-media` | `kolkrabbi:kol-vault-media` | The Obsidian **kol-vault**'s media offload — `tg-inbox` captures land in `lobby/`, vault embeds by CDN URL so binaries never touch git | No (private-ish) |
-| **R2** (Cloudflare) | `kol-media` | via `admin.kolkrabbi.io` / served at `media.kolkrabbi.io` | The `kol-media-admin` project's media store | Yes, via `media.kolkrabbi.io` |
+| **R2** (Cloudflare) | `kol-media` | `media.kolkrabbi.io` (admin, API and serving) | The `kol-media-admin` project's media store | Yes, via `media.kolkrabbi.io` |
 
 ## Who reads what
 

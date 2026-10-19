@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # bucket-r2 — thin wrapper for the kol-media Cloudflare R2 bucket.
-# Reads (ls/url/cat) go through the public admin.kolkrabbi.io API — no auth.
+# Reads (ls/url/cat) go through the public media.kolkrabbi.io API — no auth.
 # Writes (up/rm) go through `wrangler r2 object put/delete --remote`, using
 # whatever OAuth session `wrangler login` already set up — no R2 API token.
-#   BUCKET_R2_API   (default: https://admin.kolkrabbi.io)
+#   BUCKET_R2_API   (default: https://media.kolkrabbi.io)
 #   BUCKET_R2_CDN   (default: https://media.kolkrabbi.io)
 #   BUCKET_R2_NAME  (default: kol-media)
 
 set -euo pipefail
 
-API="${BUCKET_R2_API:-https://admin.kolkrabbi.io}"
+API="${BUCKET_R2_API:-https://media.kolkrabbi.io}"
 CDN="${BUCKET_R2_CDN:-https://media.kolkrabbi.io}"
 BUCKET="${BUCKET_R2_NAME:-kol-media}"
 

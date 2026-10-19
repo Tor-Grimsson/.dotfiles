@@ -37,7 +37,6 @@ Registry: `~/.dotfiles/files/folders.md` § `lobby` — read it rather than trus
 | repo | holds | writer |
 |---|---|---|
 | `~/.dotfiles/lobby/` | tooling · scripts · configs · ref cards · desk | `/lobby-dotfiles` |
-| `kol-dumpty/humpty/lobby/` | agent behaviour — muzzle, output discipline, gates | `/lobby-humpty` |
 | `kol-website/lobby/` | site content · UI | `/lobby-web` |
 | `kol-ds-ui/lobby/` | component specs · tokens · DS behaviour | `/lobby-ds` |
 

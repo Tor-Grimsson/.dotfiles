@@ -105,20 +105,18 @@ Sort by date to find the most recent.
 
 ### Writing Context
 
-When you complete significant work:
+Only when the user asks (`/log-work`) — never as a reflex at task end:
 1. Create a new session log in `.kol/llm-context/session-log/`
 2. Use the format: `YYYY-MM-DD-brief-description.md`
 3. Include: session metadata, changes made, current state, next steps
 4. Update `AGENT-CONTEXT.md` if the project's current state changed
-
-Or use the `/log-work` skill to automate this.
 
 ## Working Conventions
 
 ### Code Style
 
 - **No over-engineering** — Make only requested changes
-- **Remove unused code** — Delete completely, no backwards-compat hacks
+- **Retire unused code** — move it to `_tmp/`, never delete; no backwards-compat hacks
 - **Edit over create** — Prefer modifying existing files
 - **Use existing patterns** — Follow established naming and structure
 - **Apply exact values** — When user specifies a concrete number, use it

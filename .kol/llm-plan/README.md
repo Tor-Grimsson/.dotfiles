@@ -21,3 +21,4 @@ Forward-looking, not-yet-committed work for `~/.dotfiles`, peer to `llm-context/
 |---|---|
 | `01-parking-lot.md` | The backlog — speculative ideas + deferred cleanups, each with premise / shape / tradeoffs / kill criteria. |
 | `02-docs-restructure.md` | `docs/` restructure record (phase-1 done; follow-on `.obsidian` seeding + kol-vault sync-script repoint pending). |
+| `04-prune-the-machinery.md` | Shrink the agent apparatus — retire unused skills, merge memories to ~15, one home per rule, plain words in replies, paperwork sized to the work. From the 2026-10-08 workflow assessment. **DONE 2026-10-19.** |

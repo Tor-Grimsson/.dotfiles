@@ -157,6 +157,7 @@ Between those two moments the receipt honestly says *filed, no news*. It does no
 5. **No entry without a ledger row — and no ticket without a receipt.** Whatever writes the file writes the row, in the same action; whatever files a ticket *elsewhere* writes the `outbox/` stub in the filing repo, in that same action. An entry that exists without a row is drift the moment it lands — that is exactly how `ShowSansItalicDisplay` sat unrecorded in kol-website for a day. A ticket sent with no receipt is the same drift, one repo over.
 6. **A lobby is a work queue, not docs.** It sits outside `docs/` deliberately. Don't frontmatter-police it.
 7. **The destination ledger is the truth; the receipt is a dated copy.** An `outbox/` stub never overrides the ledger it points at. When they disagree the receipt is stale — re-sync it, don't argue with it.
+8. **Paperwork is the size of the work.** A small fix gets a one-line ledger row and a resolution of a sentence or two. The History table gets one short line per event, never a paragraph.
 
 ## Staleness
 

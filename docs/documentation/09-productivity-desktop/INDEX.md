@@ -20,6 +20,7 @@ Everyday desktop tools installed as Homebrew casks: the launcher, the docs edito
 | [[06-sketchybar|SketchyBar]] | **Archived** → `_archive/sketchybar/` — kept for reference (widget shell logic, power popup). |
 | [[07-ubersicht|Übersicht + simple-bar]] | The widget engine (JSX desktop layer) + the menu bar riding it — AeroSpace-aware; also hosts `kol-desk.widget` (bookmarks · notes · reference). |
 | [[08-kol-theme|kol-theme]] | One-switch colorscheme selector — `kol-theme <name>` reskins ghostty/kitty/tmux/widgets from `themes/<name>/` native files. |
+| [[09-keyboardcleantool|KeyboardCleanTool]] | Locks the keyboard + Touch Bar with one click so a laptop keyboard can be wiped. |
 
 ## Guides
 - [[sketchybar/INDEX|SketchyBar — complete guide]] — read-in-order how-to for the bar: the config model, every widget explained, adding your own, the styling toolkit, and the trendy-features roadmap. Companion to the [[06-sketchybar|SketchyBar]] reference.

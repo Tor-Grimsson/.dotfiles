@@ -122,13 +122,11 @@ if [ -d "$DOT/claude" ]; then
   ln -sfn "$DOT/claude/agents"         "$HOME/.claude/agents"
   ln -sfn "$DOT/claude/output-styles"  "$HOME/.claude/output-styles"
 fi
-# Claude skill dependencies (bucket CLIs etc.) → ~/.local/bin
-if [ -d "$DOT/claude/packages" ]; then
-  mkdir -p "$HOME/.local/bin"
-  for f in "$DOT/claude/packages"/*; do
-    [ -f "$f" ] && [ -x "$f" ] && ln -sf "$f" "$HOME/.local/bin/$(basename "$f")"
-  done
-fi
+# Claude skill dependencies (bucket CLIs) → ~/.local/bin. Linked by name: the
+# command names differ from the file names (mapping: claude/packages/kol-cdn/INDEX.md)
+mkdir -p "$HOME/.local/bin"
+ln -sf "$DOT/claude/packages/kol-cdn/kol-bucket-b2/kol-bucket-b2" "$HOME/.local/bin/bucket"
+ln -sf "$DOT/claude/packages/kol-cdn/kol-bucket-r2/kol-bucket-r2" "$HOME/.local/bin/bucket-r2"
 
 # ── Editor / file-tool configs (~/.config + single-file configs) ──────────────
 # nvim (whole dir — plugins self-install on first launch from the pinned lock)

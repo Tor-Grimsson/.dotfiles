@@ -1,6 +1,6 @@
 ---
 name: lobby-hygiene
-description: The lobby lifecycle discipline — keep any repo's lobby/ queue true to its own law (queue = live tasks only, resolutions filed same-turn, the ledger (INDEX.md or LEDGER.md) is the truth, statuses are the USER's call). Use when finishing work that originated from a lobby entry, when asked about lobby/queue state, or on /lobby-hygiene to audit-and-square a lobby. Born from the 2026-07-30 breach (work closed without bookkeeping, raw-file sweep mislabeled a parked entry as open).
+description: The lobby lifecycle discipline — keep any repo's lobby/ queue true to its own law (queue = live tasks only, resolutions filed same-turn, the ledger (INDEX.md or LEDGER.md) is the truth, the agent closes on evidence; parking/stale/reopen are the user's). Use when finishing work that originated from a lobby entry, when asked about lobby/queue state, or on /lobby-hygiene to audit-and-square a lobby. Born from the 2026-07-30 breach (work closed without bookkeeping, raw-file sweep mislabeled a parked entry as open).
 ---
 
 # lobby-hygiene — the ticket never lags the work
@@ -10,7 +10,7 @@ addressed to THAT repo's agent. **`lobby/inbox/` holds the live entries**;
 `lobby/INDEX.md` (or `LEDGER.md`) is the ledger; `done/` holds closed entries,
 `archive/` notes/rejects/deferrals, and **`outbox/` the receipts for tickets
 this repo filed elsewhere**. Read side: `/lobby-list` · `bin/lobby`
-(`prefix Ctrl+K`). Write side: `/lobby-dotfiles` · `/lobby-humpty` ·
+(`prefix Ctrl+K`). Write side: `/lobby-dotfiles` ·
 `/lobby-web` · `/lobby-ds` · `/lobby-icon`. Router: `/lobby`.
 
 ## The laws
@@ -58,6 +58,9 @@ this repo filed elsewhere**. Read side: `/lobby-list` · `bin/lobby`
 6. **The lobby is a work queue, not docs.** It sits outside `docs/`
    deliberately and does not follow the docs-framework conventions. Don't
    frontmatter-police it; match each lobby's own INDEX format.
+7. **Paperwork is the size of the work.** A small fix gets a one-line ledger
+   row and a resolution of a sentence or two. The History table gets one short
+   line per event, never a paragraph.
 
 ## /lobby-hygiene — the audit-and-square pass
 

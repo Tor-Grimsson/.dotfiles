@@ -80,7 +80,7 @@ tmux kill-session -t stats
 | pfx ,     | rename                                |
 | pfx &     | kill window                           |
 
-## pane split resize zoom stack
+## pane panel split resize zoom stack
 
 | keys        | does                                 |
 |-------------|--------------------------------------|
@@ -100,6 +100,7 @@ tmux kill-session -t stats
 |             |                                      |
 | **## layout** | rearrange ALL panes at once        |
 | pfx space   | cycle built-in pane layouts          |
+| pfx E       | spread panes evenly (equal widths)   |
 | pfx Alt-1–5 | preset: columns · rows · big-top · grid |
 
 symbols are shifted keys — `>` is shift+`.` · `<` shift+`,` ·

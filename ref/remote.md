@@ -40,6 +40,29 @@ ssh -o BatchMode=yes -o ConnectTimeout=8 biskup@100.116.173.43 'uptime'
 ssh biskup@100.116.173.43 'ls -d /Volumes/*'
 ```
 
+## scp — copy files folder transfer
+
+`scp` = **secure copy**: `cp` across machines, over ssh. Run it from the machine
+that receives the files. Remote side is `user@host:/path`, local side a plain path.
+
+| keys                          | does                              |
+|--------------------------------|------------------------------------|
+| `scp SRC DEST`                | copy one file                     |
+| `-r`                          | recursive — a folder + contents   |
+| `user@host:/path`             | the remote side of SRC or DEST    |
+| symlinks                      | copied as real files, not links   |
+| `TERM=xterm-256color` prefix  | if kitty's TERM is refused        |
+
+[e] — iMac folder → MBP:
+
+```sh
+scp -r biskup@100.116.173.43:/Users/biskup/dev/projects/kol-monitor/docs /Users/kolkrabbi/dev/projects/kol-mirror/
+```
+
+A folder full of links (an Obsidian `.obsidian/` is one) comes across as copies of
+what they pointed at — 336K became 25M on 2026-10-13. Copy those with
+`rsync -a` instead, which keeps links as links.
+
 ## mosh
 
 | keys                           | does                              |

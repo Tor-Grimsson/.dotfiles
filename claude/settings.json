@@ -24,7 +24,8 @@
       "Bash(pnpm deploy:*)",
       "Bash(pnpm exec wrangler pages deploy:*)",
       "mcp__playwright",
-      "mcp__glif"
+      "mcp__glif",
+      "Bash(pnpm publish:*)"
     ],
     "deny": []
   },
@@ -157,7 +158,8 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true,
     "figma@claude-plugins-official": true,
-    "cloudflare@cloudflare": true
+    "cloudflare@cloudflare": true,
+    "vercel@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -176,6 +178,11 @@
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": true,
   "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "xhigh"
+    }
+  },
   "promptSuggestionEnabled": false,
   "tui": "fullscreen",
   "voice": {

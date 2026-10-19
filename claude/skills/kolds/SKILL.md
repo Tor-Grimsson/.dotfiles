@@ -26,7 +26,3 @@ Says: **we are talking about kol-ds-ui**, its packages, and everything downstrea
 1. If the cwd is kol-ds-ui, follow `LLM_RULES.md` (context files first, then stop).
 2. If it isn't, treat this as "the subject is the design system" and reason from the table above; read the repo's files before making claims about its code.
 3. Never invent a package name — the 15 above are the set.
-
-## Family
-
-`/kolds-ref` — decisions must cite the system's existing tokens/components, not invent new ones. Same subject, stricter contract.
