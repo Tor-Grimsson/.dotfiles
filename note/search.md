@@ -63,6 +63,45 @@ History is SPLIT on purpose: Ctrl-R is fzf, Ctrl-P / Shift-Up is atuin.
 Ctrl-T and Alt-C are fd-backed (`FZF_DEFAULT_COMMAND` in `.zshrc`), so
 they obey gitignore and include hidden files.
 
+## fd into fzf — search a big folder (find, index, fuzzy, keyword)
+
+asked: *"I'm in /Volumes/kol-ssd-4000/library-root and want to find
+something by keyword with fzf — how?"*
+
+Answer: let fd list the paths, let fzf narrow them.
+
+| piece          | job                               |
+|----------------|-----------------------------------|
+| fd             | prints every path under the cwd   |
+| \|             | hands that list to fzf            |
+| fzf            | narrows the list as you type      |
+| -q "WORDS"     | --query: pre-fills the search box |
+
+[e] — as typed:
+
+```sh
+cd /Volumes/kol-ssd-4000/library-root
+fd | fzf -q "UT Messan"
+```
+
+Why it works: fzf searches nothing itself, it filters whatever lines
+arrive on stdin. fd supplies the list, so fzf matches the FULL path and
+folder names count too. A space in the query means "all of these words,
+in any order", so `ut messan` finds a path holding both. fd is
+case-insensitive by default, and `fd WORD` alone is enough when you only
+want names and no picker.
+
+fzf is fuzzy by default: `origo` also matches paths where those letters
+appear in order but scattered (`Photo … kokkur`), so a big folder gives
+tens of thousands of hits. A `'` in front makes that word exact:
+`fzf -q "'origo"`. Inside double quotes the shell passes it through
+untouched. `^WORD` and `WORD$` anchor to the start or end, `!WORD` drops
+paths containing it.
+
+If the preview pane on the right says `[bat warning]: Binary content from
+file`, nothing is wrong. The preview runs `bat`, and `bat` will not print
+a binary file (.psd, .glyph, images). Move to a text file and it previews.
+
 ## composing — pipes
 
 The pattern is always: producer | fzf | consumer. fd and rg -l are the

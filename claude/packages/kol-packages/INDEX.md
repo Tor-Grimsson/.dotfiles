@@ -6,3 +6,4 @@ Catch-all for single skills that don't need their own top-level family folder. S
 | Folder | Serves |
 |---|---|
 | `alga-tmpl/` | `algorithmic-art` skill — `generator_template.js` + `viewer.html`, the required starting point for p5.js artifacts |
+| `kol-print/` | `kol-print` skill — markdown → Kolkrabbi A4 PDF + DOCX + MD (flow, pagination, docx-js port, style assets, `check.sh`) |

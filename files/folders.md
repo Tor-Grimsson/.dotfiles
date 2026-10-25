@@ -90,6 +90,9 @@ spec: docs/operations/systems/lobby/ · card: `ref-lobby`
 | ~/dev/projects/kol-client/kol-client-olina/lobby | olina: client site UI + content       |
 | ~/dev/projects/kol-client/kol-client-hrafn/lobby | hrafn: client site UI + content       |
 | ~/dev/projects/kol-docs/kol-noter/lobby   | kol-noter: notes app UI + DS consumption    |
+| ~/dev/projects/kol-branding/lobby         | kol-branding: brand hub, research + template |
+| ~/dev/projects/kol-studio/lobby           | kol-studio: résumé, business, dashboard     |
+| ~/dev/projects/kol-atlas/lobby            | kol-atlas: Atlas workspace, quote, DS use   |
 | ~/.dotfiles/lobby                         | dotfiles: tooling + config issues           |
 
 ## config — dotfiles bin ref docs scripts

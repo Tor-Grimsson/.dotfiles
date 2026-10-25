@@ -2,7 +2,7 @@
 title: The four lobbies — paths, flags, and what belongs where
 type: reference
 status: active
-updated: 2026-09-04
+updated: 2026-10-24
 description: The registered lobbies (dotfiles, humpty, kol-website, kol-ds-ui), how a flag name is derived from a path, what belongs in each queue, and how a fifth repo joins.
 tags:
   - project/dotfiles
@@ -17,7 +17,7 @@ related:
 
 `~/.dotfiles/files/folders.md` § `lobby` is the **single catalog**. `clip-drop.sh` parses it at runtime; the skills read it; `bin/lobby` reads it. Nothing hardcodes the list — a hardcoded copy is exactly how `ref-pick` silently lost three cards.
 
-## The twelve
+## The fifteen
 
 | lobby | path | flag | skill | holds |
 |---|---|---|---|---|
@@ -33,6 +33,15 @@ related:
 | **kol-client-olina** | `~/dev/projects/kol-client/kol-client-olina/lobby` | `--kol-client-olina` | — | Olina Projects single-page site — UI, content, KOL package consumption |
 | **kol-client-hrafn** | `~/dev/projects/kol-client/kol-client-hrafn/lobby` | `--kol-client-hrafn` | — | the Hrafn Garðarsson portfolio — UI, content, KOL package consumption |
 | **kol-noter** | `~/dev/projects/kol-docs/kol-noter/lobby` | `--kol-noter` | — | the local-first notes app — UI, note/content components, DS consumption |
+| **kol-branding** | `~/dev/projects/kol-branding/lobby` | `--kol-branding` | — | the brand hub — research data and pages, brand-guide template, Kolkrabbi designs, DS consumption |
+| **kol-studio** | `~/dev/projects/kol-studio/lobby` | `--kol-studio` | — | the studio app — résumé treatments + export kit, business data, dashboard, DS consumption |
+| **kol-atlas** | `~/dev/projects/kol-atlas/lobby` | `--kol-atlas` | — | the Atlas Brand Identity workspace — pages, the markdown engine, the quote, DS consumption |
+
+**kol-atlas** joined **2026-10-24**, both directions; its five 2026-10-19/20 receipts (four to kol-ds-ui, one to kol-website) finally have a ledger above them — the kol-monitor pattern again, five days in.
+
+**kol-studio** joined **2026-10-23**, both directions; its four 2026-08-26 kol-ds-ui receipts finally have a ledger above them.
+
+**kol-branding** joined **2026-10-22**, both directions; its three earlier kol-ds-ui tickets (`MediaGalleryModes`, `TextFold`, `ColorRampNarrowCaptions`) got receipts the same day.
 
 **kol-noter** joined **2026-09-04**, both directions from the first day, in the same session that converged the repo onto `.kol/` and filed its first ticket — `note-component-extraction-lead` → kol-ds-ui, asking DS to set the terms before 51 component specs get written.
 

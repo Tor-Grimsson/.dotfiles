@@ -81,6 +81,9 @@ the whole system — states, where things go, the law: `ref-lobby`
 |----------------------|------------------------------------------|
 | /scaffold-dev-stack  | new Vite + React + Tailwind project      |
 | /scaffold-dev-stack-kol | same, on the published KOL packages   |
+| /dev-ip-host         | dev page on the phone · host: true      |
+| /repo-layout         | layout onto the KOL frame · site · app  |
+| /kol-print           | md → Kolkrabbi PDF · DOCX · MD          |
 | /scaffold-llm-context | add .kol/llm-context to a repo          |
 | /scaffold-docs-system | stand up a repo's docs/ vault           |
 | /kol-migrate-structure | legacy layout → .kol/                  |

@@ -2,7 +2,7 @@
 title: Lobby at a glance
 type: reference
 status: active
-updated: 2026-08-01
+updated: 2026-10-24
 description: One screen — the states, the four destinations, every command, the flow diagram, and the rules that bite. Everything else in this folder is the long version.
 tags:
   - project/dotfiles
@@ -76,6 +76,9 @@ related:
 | olina client site · UI · content | kol-client-olina | — | `--kol-client-olina` |
 | hrafn client site · UI · content | kol-client-hrafn | — | `--kol-client-hrafn` |
 | notes app · UI · note components | kol-noter | — | `--kol-noter` |
+| brand hub · research · template | kol-branding | — | `--kol-branding` |
+| studio app · résumé · business · dashboard | kol-studio | — | `--kol-studio` |
+| Atlas workspace · pages · engine · quote | kol-atlas | — | `--kol-atlas` |
 
 ## Commands
 

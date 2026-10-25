@@ -38,7 +38,9 @@ const icon = picked || pick ? {
 } : null
 const home = [...fam.map((f) => ({ name: f.name, path: f.path, svg: f.svg })), ...(icon ? [{ name: spec.app, path: icon.paths.dark, svg: icon.dark }] : [])]
 
-const DATA = { app: spec.app, title: spec.title || `${spec.app} App Icon`, lede: spec.lede || '', icon, home, rows, refs: refs.map((r) => ({ name: r.name, path: r.path, svg: r.svg })), current, words: spec.words || [], sizes: spec.sizes || { big: 120, ramp: [60, 40, 29, 16], ref: 40, home: 60 } }
+/* the wordmark (step 1's yes): each candidate as the boot loader on the pane's ground and as the share card */
+const wordmarks = (spec.wordmarks || []).map((w) => ({ id: w.id, note: w.note || '', path: w.path, svg: readSvg(abs(w.svg)), og: w.og ? readSvg(abs(w.og)) : null, ogPath: w.ogPath || '' }))
+const DATA = { app: spec.app, title: spec.title || `${spec.app} App Icon`, lede: spec.lede || '', icon, home, rows, wordmarks, wordmarkSub: spec.wordmarkSub || '', refs: refs.map((r) => ({ name: r.name, path: r.path, svg: r.svg })), current, words: spec.words || [], sizes: spec.sizes || { big: 120, ramp: [60, 40, 29, 16], ref: 40, home: 60 } }
 const displayFont = spec.displayFontCss ? fs.readFileSync(abs(spec.displayFontCss), 'utf8').trim() : ''
 const displayFamily = spec.displayFamily || (displayFont.match(/font-family:\s*"([^"]+)"/) || [])[1] || 'system-ui'
 
@@ -112,6 +114,8 @@ const GUIDE = (isDark) => { const key = isDark ? '#F2D24B' : '#CA3ABC'; return '
   + '<g stroke="#0A8DA4" stroke-width="0.1" stroke-dasharray="0.4 0.6" fill="none"><path d="M0 0L24 24"/><path d="M24 0L0 24"/></g>'
   + '<g stroke="' + key + '" stroke-width="0.1" stroke-dasharray="0.4 0.6" fill="none"><rect x="4" y="2" width="16" height="20" rx="1"/><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="12" cy="12" r="4"/></g>'
   + '<rect x="4.8" y="4.8" width="14.4" height="14.4" fill="none" stroke="' + key + '" stroke-width="0.18"/></svg>'; };
+/* a wide svg (wordmark, share card) at a width, its height from the viewBox */
+const wide = (svg, px) => uniq(svg).replace(/^<svg([^>]*?)\\s+width="[^"]*"/, '<svg$1').replace(/^<svg([^>]*?)\\s+height="[^"]*"/, '<svg$1').replace(/^<svg/, '<svg width="' + px + '" style="display:block;height:auto;max-width:100%;color:inherit"');  // inherit: an inlined favicon's <style>svg{color}</style> would ink every svg on the page
 const tile = (svg, px) => '<span class="icel">' + sized(svg, px) + GUIDE(dark(svg)) + '</span>';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function render(mount, label) {
@@ -123,6 +127,16 @@ function render(mount, label) {
     if (DATA.icon.light) h += '<div class="cell">' + tile(DATA.icon.light, S.big) + '<span class="tag">' + esc(DATA.icon.paths.light) + '</span></div>';
     if (DATA.icon.favicon) h += '<div class="cell"><div class="tabs"><div class="tab tl"><span class="fi">' + sized(DATA.icon.favicon, 16) + '</span>' + esc(DATA.app) + '</div><div class="tab td"><span class="fi">' + sized(DATA.icon.favicon, 16) + '</span>' + esc(DATA.app) + '</div></div><span class="tag">favicon · ' + esc(DATA.icon.paths.favicon) + '</span></div>';
     h += '</div>';
+  }
+  if (DATA.wordmarks.length) {
+    h += '<h2>The wordmark</h2><p class="sub">' + esc(DATA.wordmarkSub) + '</p>';
+    h += '<div class="head"><span style="width:200px">loader · 166 wide, this pane\\'s ground</span><span>share card · 1200 × 630 at 360</span></div>';
+    for (const w of DATA.wordmarks) {
+      h += '<div class="row"><div class="name">' + esc(w.id) + (w.note ? ' <span class="note">— ' + esc(w.note) + '</span>' : '') + '<span class="path">' + esc(w.path) + (w.ogPath ? ' · ' + esc(w.ogPath) : '') + '</span></div><div class="cells">';
+      h += '<div class="cell" style="width:200px">' + wide(w.svg, 166) + '</div>';
+      if (w.og) h += '<div class="cell">' + wide(w.og, 360) + '</div>';
+      h += '</div></div>';
+    }
   }
   h += '<h2>On the home screen</h2><p class="sub">Every KOL app as it ships, at the phone\\'s own size (60 pt), ' + (DATA.icon ? 'with ' + esc(DATA.app) + ' in the row.' : 'the row ' + esc(DATA.app) + ' joins.') + '</p><div class="home">';
   for (const f of DATA.home) h += '<figure>' + tile(f.svg, S.home) + '<figcaption>' + esc(f.name) + '<br>' + esc(f.path) + '</figcaption></figure>';
@@ -163,6 +177,7 @@ fs.writeFileSync(path.join(outdir, 'legend.txt'), [
   `pick: ${spec.pick || 'open'}${picked ? ` → ${picked.path}` : ''}`,
   'candidates:',
   ...rows.map((r) => `  ${r.id}  ${r.path}  ${r.group}${r.note ? ' — ' + r.note : ''}`),
+  ...(wordmarks.length ? ['wordmarks:', ...wordmarks.map((w) => `  ${w.id}  ${w.path}${w.note ? ' — ' + w.note : ''}`)] : []),
   'family (as shipped):',
   ...fam.map((f) => `  ${f.name}  ${f.path}`),
 ].join('\n') + '\n')

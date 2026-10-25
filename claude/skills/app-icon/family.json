@@ -40,5 +40,17 @@
   "name": "Monitor",
   "source": "kol-monitor",
   "path": "assets/monitor/touch-icon.svg"
+ },
+ {
+  "id": "studio",
+  "name": "Studio",
+  "source": "kol-studio",
+  "path": "assets/studio/touch-icon.svg"
+ },
+ {
+  "id": "branding",
+  "name": "Branding",
+  "source": "kol-branding",
+  "path": "assets/branding/touch-icon.svg"
  }
 ]

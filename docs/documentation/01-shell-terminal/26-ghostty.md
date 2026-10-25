@@ -65,7 +65,7 @@ The whole configuration is one tracked file. No GUI-only state to export (the tr
 | `auto-update = check`, `auto-update-channel = stable` | Check for updates on the stable channel (check only — doesn't auto-install). |
 
 ## How to use
-- **Mirror contract (2026-07-29):** `kitty/kitty.conf` mirrors this config setting-for-setting (font, ligatures, symbol_map, option-as-alt, the Cmd+← tmux-prefix fix, cursor, padding, titlebar, clipboard, split dimming; theme via the shared kol-theme include). Change one terminal → change the other. No kitty equivalent: window-save-state, alpha-blending.
+- **Mirror contract (2026-07-29):** `kitty/kitty.conf` mirrors this config setting-for-setting (font, ligatures, symbol_map, option-as-alt, the Cmd+← tmux-prefix fix, cursor, padding, titlebar, clipboard, split dimming; theme via the shared kol-theme include). Change one terminal → change the other. No kitty equivalent: window-save-state, alpha-blending. Kitty-only: the ░▒▓ shade-block tab bar (`kitty/tab_bar.py`) — ghostty tabs are native.
 - **First run:** macOS prompts for permissions; allow them. The config is already live via the symlink — no setup screen to click through.
 - **Change the theme:** `ghostty +list-themes` to browse (463 bundled), then edit the `theme =` line and reload with `Cmd+Shift+,`.
 - **Inspect the resolved config:** `ghostty +show-config` (add `--default --docs` to see every setting with its default and inline docs).

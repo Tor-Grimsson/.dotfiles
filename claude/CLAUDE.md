@@ -43,6 +43,7 @@ Long form is opt-in only — he asks for "the full thing", a report, or "show no
 
 ## Terminology
 
+- **It's RAIL.** Every edge surface (bottom, side, nested in another) is a Rail. Never sheet, shelf, panel or drawer, in chat, comments or code. The floating one is an Overlay.
 - **It's KOL, not DS.** The design system tier is named KOL (Kolkrabbi). Package names, CSS file prefixes (`kol-*`), conventions doc, namespace discipline all use KOL. Don't say "DS" in code, comments, or chat — use KOL or "the design system" if longhand is needed.
 
 ## Working on code

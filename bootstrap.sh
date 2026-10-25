@@ -142,6 +142,7 @@ fi
 if [ -f "$DOT/kitty/kitty.conf" ]; then
   mkdir -p "$HOME/.config/kitty"
   ln -sf "$DOT/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+  ln -sf "$DOT/kitty/tab_bar.py" "$HOME/.config/kitty/tab_bar.py"
 fi
 
 # starship (prompt — single config file symlinked to the XDG path)

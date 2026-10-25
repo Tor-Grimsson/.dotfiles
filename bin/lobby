@@ -67,6 +67,7 @@ lobby_name() { local d="${1%/lobby}"; d="${d##*/}"; printf '%s' "${d#.}"; }
 ledger() {
   [ -f "$1/INDEX.md" ] && { printf '%s/INDEX.md' "$1"; return; }
   [ -f "$1/LEDGER.md" ] && { printf '%s/LEDGER.md' "$1"; return; }
+  return 0  # no ledger → empty output; a non-zero here kills `l=$(ledger …)` under set -e
 }
 
 # queue = live entries. inbox/ is the standard; fall back to loose root .md for
@@ -175,6 +176,7 @@ lint() {
   local bad=0 lp l name miss sec
   while read -r lp; do
     [ -n "$lp" ] || continue
+    [ -d "$(dirname "$lp")" ] || continue   # repo not cloned on this machine
     name=$(lobby_name "$lp")
     l=$(ledger "$lp")
     if [ -z "$l" ]; then
@@ -327,10 +329,24 @@ watch_estate() {
     root="${lp%/lobby}"
     case "$here" in "$root"|"$root"/*) mine="$lp" ;; esac
   done < <(lobby_paths)
-  prev=$(watch_stamps "$mine")
+  # The Monitor that runs this is killed every 30 min and re-armed, and a fresh
+  # start used to baseline on the CURRENT tree — so anything that landed between
+  # the last tick and the restart was absorbed unseen (kol-print-skill, from
+  # kol-atlas, 2026-10-24: in at 23:45:10, re-armed at 23:45:43, never reported).
+  # Every tick saves what it saw; a restart within 10 min resumes from that.
+  # Older than that is a new session, and the boot announces the queue itself.
+  state="${XDG_CACHE_HOME:-$HOME/.cache}/lobby-watch/$(printf '%s' "${mine:-none}" | tr '/' '_')"
+  mkdir -p "${state%/*}"
+  if [ -n "$(find "$state" -mmin -10 2>/dev/null)" ]; then
+    prev=$(cat "$state")
+  else
+    prev=$(watch_stamps "$mine")
+  fi
+  printf '%s\n' "$prev" > "$state"
   while :; do
     sleep "$interval"
     cur=$(watch_stamps "$mine")
+    printf '%s\n' "$cur" > "$state"
     if [ "$cur" != "$prev" ]; then
       while read -r key; do
         [ -n "$key" ] || continue

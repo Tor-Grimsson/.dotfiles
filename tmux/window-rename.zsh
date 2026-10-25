@@ -19,5 +19,9 @@ n=$(tmux display -p '#W')
 # zsh -f still picks the vi keymap when $EDITOR contains "vi" (nvim), and vi-insert backspace
 # stops at the insert point — the prefilled name is behind it. Force emacs.
 bindkey -e
+# esc closes: in emacs mode it is only a meta prefix, so it must be bound to abort vared
+# (returns nonzero → the `|| return 0` below). KEYTIMEOUT is centiseconds; 5 keeps arrow keys working.
+bindkey '^[' send-break
+KEYTIMEOUT=5
 vared -p 'rename → ' n || return 0
 [[ -n $n ]] && tmux rename-window -- "$n"

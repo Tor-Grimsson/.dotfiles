@@ -1,6 +1,6 @@
 ---
 _template:
-  version: 1
+  version: 2
   path: .kol/llm-context/HISTORY.md
   sync: skip
 ---

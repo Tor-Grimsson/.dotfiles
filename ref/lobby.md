@@ -57,7 +57,7 @@ write a ticket INTO another repo — the owning repo reads it there
 | pfx C-p                      | the capture menu (clip-drop)       |
 
 flags: `--dotfiles` · `--humpty` · `--kol-website` · `--kol-ds-ui`
-flag-only (no skill): `--kol-mirror` · `--kol-monitor` · `--kol-r2b2`
+flag-only (no skill): `--kol-mirror` · `--kol-monitor` · `--kol-r2b2` · `--kol-studio`
 
 [e] screenshot in the clipboard, filing it from anywhere:
 

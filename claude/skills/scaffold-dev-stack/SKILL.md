@@ -44,6 +44,8 @@ Add the Tailwind plugin (read the file, apply the equivalent edit if the templat
 ```js
 import tailwindcss from '@tailwindcss/vite'
 // plugins: [react(), tailwindcss()]
+// Listen on the LAN so a phone on the same wifi opens it — in the config, never a `--host` script flag (pnpm doesn't pass it through):
+// server: { host: true }   // add `port` here when the app has one
 ```
 
 ### 4. src/index.css
@@ -67,7 +69,7 @@ Overwrite entirely — Tailwind, nothing else:
 
 ### 7. Verify — actually run it
 
-`pnpm dev`, load the page, confirm: the `PROJECT_NAME` heading renders, the button picks up its Tailwind classes (utilities generating), no console errors. Report what works and anything left for the user (umami).
+`pnpm dev`, load the page, confirm: the `PROJECT_NAME` heading renders, the button picks up its Tailwind classes (utilities generating), no console errors. Give the user the **Network** URL Vite prints (`http://<LAN IP>:<port>`) — that's the address for a phone. Report what works and anything left for the user (umami).
 
 ## Docs
 

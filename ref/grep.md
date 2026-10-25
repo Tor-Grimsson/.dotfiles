@@ -102,6 +102,30 @@ fd -t d ref
 ----
 doc: note/search.md
 
+## find — fd into fzf (search, index, fuzzy, keyword)
+
+fd lists every path, fzf narrows it · the why is in `note-search fuzzy`
+
+| keys           | does                              |
+|----------------|-----------------------------------|
+| fd \| fzf      | list every path, type to narrow   |
+| fzf -q "WORDS" | start with the query pre-filled   |
+| space in query | match ALL words, any order        |
+| 'WORD          | exact text, not fuzzy             |
+| ^WORD · WORD$  | starts with · ends with           |
+| !WORD          | exclude paths with WORD           |
+| fd WORD        | names only, no fzf needed         |
+
+[e] — as typed, on the library drive:
+
+```sh
+cd /Volumes/kol-ssd-4000/library-root
+fd | fzf -q "UT Messan"
+```
+
+----
+doc: note/search.md
+
 ## fzf
 
 | keys | does                                 |
