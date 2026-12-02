@@ -1,5 +1,5 @@
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Studio favicon: kol-icons foundation filling the box, ink by colour scheme -->
+<!-- Studio favicon (2026-10-28): the S, Wide Dark — the glyph alone, ink by colour scheme -->
 <style>svg { color: #0E0E11; } @media (prefers-color-scheme: dark) { svg { color: #FFFFFF; } }</style>
-<g transform="translate(12 12) scale(1.5484) translate(-12 -12)"><g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.618 5H17.382L18.882 8L17.382 11H13.618L12.118 8L13.618 5Z"/><path d="M6.618 9H10.382L11.882 12L10.382 15H6.618L5.118 12L6.618 9Z"/><path d="M13.618 13H17.382L18.882 16L17.382 19H13.618L12.118 16L13.618 13Z"/></g></g>
+<path d="M5.777 0.223C9.103 0.223 11.124-1.146 11.124-3.453C11.124-5.713 9.381-6.238 7.695-6.628L6.016-7.026C4.281-7.432 4.058-7.679 4.058-8.164C4.058-8.705 4.639-9.063 5.626-9.063C6.947-9.063 7.504-8.490 7.575-7.368L10.806-7.695C10.774-9.970 9.087-11.363 5.721-11.363C2.570-11.363 0.645-10.177 0.637-7.886C0.637-5.841 2.117-5.021 3.796-4.623L5.467-4.241C7.146-3.851 7.575-3.605 7.575-3.016C7.575-2.395 7.026-2.077 6.008-2.077C4.719-2.077 4.074-2.586 3.963-3.835L0.430-3.509C0.525-1.090 2.411 0.223 5.777 0.223" transform="translate(0.332 23.250) scale(2.0197)" fill="currentColor"/>
 </svg>

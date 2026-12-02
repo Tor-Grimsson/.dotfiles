@@ -48,3 +48,10 @@ opt.splitbelow = true -- split horizontal window to the bottom
 opt.swapfile = true
 opt.undofile = true
 opt.updatetime = 250 -- also drives CursorHold (gitsigns/LSP hover timing)
+
+-- no ~ on the empty lines below the end of a file, in every window
+opt.fillchars:append({ eob = " " })
+
+-- no empty command-line row under the status bar; `:` and messages use the
+-- status bar's row only while they are showing
+opt.cmdheight = 0

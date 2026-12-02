@@ -184,7 +184,7 @@ Most edits = a **verb** then a **target**. `ciw` = change inner word. `dap` = de
 | Key | Does | Key | Does |
 |---|---|---|---|
 | `<leader>sv` `sh` | split vert / horiz | `<leader>sx` `sm` | close / maximize split |
-| `<leader>ee` | toggle file tree (nvim-tree) | `Ctrl-h/j/k/l` | move splits **+ tmux panes** ¹ |
+| `<leader>ee` | toggle file tree (neo-tree) | `Ctrl-h/j/k/l` | move splits **+ tmux panes** ¹ |
 | `<leader>to` `tx` `tn` `tp` | tab new / close / next / prev | | |
 
 ¹ crosses into tmux via `vim-tmux-navigator` — see **Cross-tool shortcuts** above.

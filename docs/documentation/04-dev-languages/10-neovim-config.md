@@ -176,7 +176,7 @@ so seeing that prompt at all means a real crash.
 |---|---|
 | Plugin manager | `lazy.nvim` |
 | Colorscheme | `gruvbox-material` (sainnhe, `foreground = "original"` → classic Gruvbox palette, medium bg) — active; `catppuccin` (mocha, darkened), `tokyonight` (folke, `night` + josean's "coolnight" navy override), `dracula`, `shades-of-purple` kept as disabled specs to flip |
-| File explorer | `nvim-tree` |
+| File explorer | `neo-tree` (replaced `nvim-tree` 2026-11-14) |
 | Fuzzy finder | `telescope` + `telescope-fzf-native` + `plenary` |
 | LSP | `nvim-lspconfig`, `mason`, `mason-lspconfig`, `mason-tool-installer` |
 | Completion | `nvim-cmp` + `LuaSnip` + `friendly-snippets` + buffer/path sources + `lspkind` |
@@ -184,7 +184,7 @@ so seeing that prompt at all means a real crash.
 | Formatting | `conform.nvim` — prettier (web), stylua (lua), isort+black (python); **format on save** |
 | Linting | `nvim-lint` — pylint (python); lints on save / leave-insert |
 | Git | `gitsigns` (gutter + hunk ops), `lazygit` (full TUI) |
-| UI | `lualine` (statusline), `bufferline` (tabs mode), `alpha` (dashboard), `dressing`, `indent-blankline` |
+| UI | `lualine` (statusline), `tabby` (tab line styled like the tmux window list, colours from the kol-theme tmux.conf; replaced `bufferline` 2026-11-14), `alpha` (dashboard), `dressing`, `indent-blankline` |
 | Editing | `autopairs`, `nvim-surround`, `substitute`, `flash` (jump motions), `vim-maximizer`, `todo-comments`, `trouble` |
 | Navigation | `vim-tmux-navigator` (Ctrl-h/j/k/l across splits + tmux panes), `auto-session`, `yazi.nvim` (`<leader>fy` — floating [[02-yazi|yazi]] at the current file) |
 | Disabled | `which-key`, `ai` (ChatGPT) — present but fully commented out (no-op placeholders) |

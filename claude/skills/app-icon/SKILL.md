@@ -30,7 +30,7 @@ what, macOS Dock, the round protocol, rejections, precedents — read it before 
    (fonts `~/Library/Fonts/PPRightGrotesk-*.otf`; opentype.js borrowed from a sibling). Mirror's
    `make.cjs` is the reference generator (`kol-mirror/_tmp/2026-10-14-app-icon-proposals/`). Five or six rows.
 3. **Build** `node ~/.claude/skills/app-icon/bin/propose.cjs spec.json .` → `preview.html`,
-   `artifact.html`, one SVG per row — the shape in `example.html`. A wordmark round (step 1's yes) goes on the
+   `artifact.html`, one SVG per row — the shape in `example.html`. **Set icons, not app tiles** (the lock pair, 2026-10-30 — the user: *"adjust it so it works for this purpose"*): `"glyphs": true` in the spec drops the home-screen row, the tile radius and the 60 % box, prints the stroke ramp instead of the tile facts and says "set refs" for the refs column; candidates are the set's SVGs by absolute path, `sizes` `{ big: 96, ramp: [16, 20, 24, 32, 48], ref: 24 }`. A wordmark round (step 1's yes) goes on the
    same page: `spec.wordmarks` = `[{ id, note, svg, path, og, ogPath }]` renders each as the loader on both grounds
    and the share card (`kol-mirror/_tmp/2026-10-22-wordmark-proposals/` is the reference). Never a PNG sheet.
 4. **Verify** every new row rendered, then publish (`<App> App Icon`; a redo = the same url).

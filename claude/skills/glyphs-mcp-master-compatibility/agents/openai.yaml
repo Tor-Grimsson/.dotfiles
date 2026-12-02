@@ -1,0 +1,4 @@
+interface:
+  display_name: "Glyphs Master Compatibility"
+  short_description: "Review correspondence and align contour starts"
+  default_prompt: "Use $glyphs-mcp-master-compatibility to review master correspondence and align supported contour starts."

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Glyphs Font Workflows"
+  short_description: "Find the right workflow for a Glyphs font task"
+  default_prompt: "Use $glyphs to inspect the connection and choose the workflow for my font task."
+
+policy:
+  allow_implicit_invocation: false

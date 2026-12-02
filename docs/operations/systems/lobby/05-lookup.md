@@ -79,6 +79,7 @@ related:
 | brand hub · research · template | kol-branding | — | `--kol-branding` |
 | studio app · résumé · business · dashboard | kol-studio | — | `--kol-studio` |
 | Atlas workspace · pages · engine · quote | kol-atlas | — | `--kol-atlas` |
+| estate planning · structure · repo map | kol-hq | — | `--kol-hq` |
 
 ## Commands
 

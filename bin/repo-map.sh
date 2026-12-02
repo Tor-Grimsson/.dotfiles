@@ -13,7 +13,7 @@ repo-map.sh — the live repo estate + drift against the hand-kept map.
 
 USAGE
   repo-map.sh              print the estate and flag drift (exit 1 on drift)
-  repo-map.sh --update     refresh the generated block in 01-repos.md
+  repo-map.sh --update     refresh THIS machine's block in 01-repos.md (MBP · iMac)
   repo-map.sh --list       plain repo list, one per line (for piping)
 
 WHAT IT READS
@@ -28,6 +28,8 @@ EOF
 ROOT="${REPO_ROOT:-$HOME/dev/projects}"
 DOT="${DOT:-$HOME/.dotfiles}"
 MAP="$DOT/docs/operations/systems/repo-map/01-repos.md"
+# the two machines share this repo (ARCHITECTURE §1); each owns one generated block
+MACHINE=$([ "$(uname -m)" = arm64 ] && echo MBP || echo iMac)
 
 case "${1:-}" in -h|--help) usage; exit 0 ;; esac
 
@@ -146,7 +148,7 @@ fi
 
 generated_block() {
   local all; all=$(repos)
-  printf '### Generated — the live estate (`repo-map.sh --update`, %s)\n\n' "$(date +%F)"
+  printf '### %s — the live estate (`repo-map.sh --update`, %s)\n\n' "$MACHINE" "$(date +%F)"
   printf '%s repos · %s families\n\n' "$(printf '%s\n' "$all" | wc -l | tr -d ' ')" \
                                       "$(families | wc -l | tr -d ' ')"
   printf '| repo | docs | .kol | memory | package |\n|---|---|---|---|---|\n'
@@ -170,16 +172,23 @@ done
 
 if [ "${1:-}" = "--update" ]; then
   [ -f "$MAP" ] || { echo "repo-map: no map at $MAP" >&2; exit 1; }
-  grep -q '^<!-- GENERATED:' "$MAP" || { echo "repo-map: no GENERATED markers in $MAP" >&2; exit 1; }
-  # splice by markers — sed slices, no awk -v (a multi-line -v value breaks awk)
+  # one block per machine — each splices only its own markers, so the iMac run
+  # and the MBP run never overwrite each other through the synced file
+  open="<!-- GENERATED:$MACHINE -->" close="<!-- /GENERATED:$MACHINE -->"
   tmp=$(mktemp)
-  {
-    sed -n '1,/^<!-- GENERATED:/p' "$MAP"
-    printf '\n'
-    generated_block
-    printf '\n'
-    sed -n '/^<!-- \/GENERATED/,$p' "$MAP"
-  } > "$tmp" && mv "$tmp" "$MAP"
+  if grep -qF "$open" "$MAP"; then
+    # splice by markers — sed slices, no awk -v (a multi-line -v value breaks awk)
+    {
+      sed -n "1,\|^$open|p" "$MAP"
+      printf '\n'
+      generated_block
+      printf '\n'
+      sed -n "\|^$close|,\$p" "$MAP"
+    } > "$tmp"
+  else
+    { cat "$MAP"; printf '\n%s\n\n' "$open"; generated_block; printf '\n%s\n' "$close"; } > "$tmp"
+  fi
+  mv "$tmp" "$MAP"
   echo "✅ generated block refreshed in ${MAP/#$HOME/~}"
   [ -n "$missing" ] && printf '\n⚠ meaning rows still missing (author them by hand):\n%s' "$missing"
   exit 0

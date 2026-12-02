@@ -201,7 +201,7 @@ the syntax composes: w write · q quit · a all · ! force —
 | delete a word          | daw                                   |
 | get out of anything    | Esc (insert: jk)                      |
 
-## Plugins — search · grep · find & files
+## Plugins — search, grep, find, files, open, tree, explorer
 
 | plugin    | keys               | does                                  |
 |-----------|--------------------|---------------------------------------|
@@ -211,8 +211,13 @@ the syntax composes: w write · q quit · a all · ! force —
 | harpoon   | `<leader>`a   C-e  | bookmark file · the 4-slot menu       |
 | harpoon   | C-y C-i C-n C-s    | jump slot 1 · 2 · 3 · 4               |
 | harpoon   | C-S-p  C-S-n       | prev / next slot                      |
-| nvim-tree | `<leader>`ee  ef   | file tree · tree at current file      |
-| nvim-tree | `<leader>`ec  er   | collapse · refresh                    |
+| neo-tree  | `<leader>`ee  ef   | file tree / tree at current file      |
+| neo-tree  | `<leader>`ec  er   | collapse / refresh                    |
+| neo-tree  | C-t  Enter         | open file in new tab / here           |
+| neo-tree  | -  C-]             | top up a folder / top = this folder   |
+| neo-tree  | :Neotree dir=path  | tree at path — Tab completes it       |
+| neo-tree  | `<leader>`eo       | ask for a path, open the tree there   |
+| neo-tree  | H  <  >            | hidden files on/off / prev, next view |
 | oil       | -                  | folder as editable text — :w applies  |
 | yazi      | `<leader>`fy       | yazi at current file                  |
 
@@ -300,7 +305,7 @@ cross-listed in the mode sections — collected here per plugin:
 | treesitter | C-Space  Bksp     | grow / shrink selection by node      |
 | treesitter | ]n [n · ]N [N     | next/prev node · sibling (visual)    |
 
-## Plugins — splits · tabs · session · workspace
+## Plugins — splits, tabs, nav, session, workspace
 
 | plugin         | keys                  | does                             |
 |----------------|-----------------------|----------------------------------|
@@ -309,6 +314,9 @@ cross-listed in the mode sections — collected here per plugin:
 | maximizer      | `<leader>`sm          | maximize / restore split         |
 | tabs           | `<leader>`to  tx      | tab open · close                 |
 | tabs           | `<leader>`tn  tp  tf  | next · prev · buffer → tab       |
+| tabs           | gt  gT                | next / prev (built-in)           |
+| tabs           | :tabmove -1  +1       | move tab left / right            |
+| tabby          | :Tabby rename_tab x   | name this tab                    |
 | auto-session   | `<leader>`wr  ws      | restore · save session (cwd)     |
 | tmux-navigator | C-h/j/k/l · `C-\`     | splits + tmux panes · previous   |
 

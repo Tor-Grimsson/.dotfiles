@@ -54,7 +54,7 @@ duckdb -c "select * from read_csv_auto('data.csv') limit 5"
 
 # The vault pairing — rebuild, then browse in sqlit
 vault-db
-sqlit --db-type duckdb --file-path ~/.cache/vault.duckdb
+sqlit --db-type duckdb --file-path=$HOME/.cache/vault.duckdb
 ```
 
 ## Flags

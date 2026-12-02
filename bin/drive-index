@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# drive-index — a plain-text file list for the home folder and each external
+# drive, so a name search works instantly, with a drive unplugged, and from
+# the other machine.
+#
+#   drive-index              rebuild the home list and every mounted drive's
+#   drive-index --pick [w…]  fzf over every list, print the picked path
+#   drive-index --sync       off the iMac: copy the iMac's lists here
+#   drive-index -h|--help
+#
+# Lists live in ~/.cache/drive-index/<name>.txt, one absolute path per line,
+# folders end in /. home.txt skips ~/Library, hidden and gitignored files; a
+# drive list keeps everything. An unplugged drive keeps its last list. Run
+# nightly by launchd (macos/launchd/com.kolkrabbi.drive-index.plist). --sync
+# rsyncs the iMac's lists into ~/.cache/drive-index/imac/ — offline, the last
+# copy stays. Read by `ff` (quick pick) and `file-find` (full UI).
+set -euo pipefail
+dir="$HOME/.cache/drive-index"
+imac="biskup@100.116.173.43"
+
+sync() {
+  [ "$(uname -m)" = x86_64 ] && return 0
+  mkdir -p "$dir/imac"
+  rsync -aq --timeout=5 -e 'ssh -o BatchMode=yes -o ConnectTimeout=5' \
+    "$imac:.cache/drive-index/*.txt" "$dir/imac/" 2>/dev/null || true
+}
+
+case "${1:-}" in
+  -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  --sync) sync; exit 0 ;;
+  --pick)
+    shift
+    sync
+    shopt -s nullglob
+    lists=("$dir"/*.txt "$dir"/imac/*.txt)
+    [ ${#lists[@]} -gt 0 ] || { echo "drive-index: no lists yet — run drive-index" >&2; exit 1; }
+    cat "${lists[@]}" | fzf --scheme=path --no-preview --prompt 'drives> ' -q "$*"
+    exit ;;
+esac
+
+index() {   # index NAME fd-args… — write the list, replace the old one only on success
+  local name=$1; shift
+  fd "$@" > "$dir/$name.tmp" && mv "$dir/$name.tmp" "$dir/$name.txt"
+  echo "$name: $(wc -l < "$dir/$name.txt" | tr -d ' ') paths"
+}
+
+mkdir -p "$dir"
+index home --one-file-system -E Library -E .Trash . "$HOME"
+for v in /Volumes/*; do
+  [ -L "$v" ] && continue   # "Macintosh HD" is a symlink to /
+  diskutil info "$v" | grep -q 'Protocol: *Disk Image' && continue   # a mounted .dmg
+  index "$(basename "$v")" -H --no-ignore --one-file-system \
+     -E .Spotlight-V100 -E .fseventsd -E .Trashes -E .DocumentRevisions-V100 \
+     -E .TemporaryItems -E .DS_Store -E '._*' \
+     . "$v"
+done

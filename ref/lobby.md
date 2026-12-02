@@ -45,7 +45,8 @@ write a ticket INTO another repo — the owning repo reads it there
 | lobby --watch                | THIS repo — in · out · returns     |
 |                              | in: a ticket lands in our inbox    |
 |                              | out: one WE filed moved there      |
-|                              | /ag-init arms it as a Monitor      |
+| lobby --watch --once         | same · exits after the 1st event   |
+|                              | /ag-init runs it as a bg job       |
 | (automatic)                  | lobby-peer hook — fires on a write  |
 |                              | into any inbox/: row · receipt ·    |
 |                              | SendMessage the live peer session   |

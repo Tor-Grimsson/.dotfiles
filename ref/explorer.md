@@ -127,7 +127,7 @@ smallest · ~35KB of C
 
 | keys | does                                       |
 |------|--------------------------------------------|
-| `<leader>`ee · ef | nvim-tree · tree at current file |
+| `<leader>`ee  ef | neo-tree / tree at current file  |
 | `<leader>`ec · er | collapse · refresh               |
 | vifm | :t2 · :t1 · :tree — tree views in vifm     |
 

@@ -55,7 +55,7 @@ close the file in sqlit before re-running vault-db — one writer at a time
 
 ```sh
 vault-db
-sqlit --db-type duckdb --file-path ~/.cache/vault.duckdb
+sqlit --db-type duckdb --file-path=$HOME/.cache/vault.duckdb
 ```
 
 ----

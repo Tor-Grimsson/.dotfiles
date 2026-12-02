@@ -71,6 +71,7 @@ If none exists, say "No agent context found here (looked for `.kol/llm-context/`
    - Prepend the new entry to the "Last updated" chain, then **trim the chain to the 5 most recent entries**. Cut the older tail outright — each entry already links its own `session-log/…md`, so nothing is lost.
    - AGENT-CONTEXT is *current state*, not an archive. `session-log/` is the archive. If any rolling/append-only section (a status list, a chain) is past ~5 entries or the file is past ~30 KB, trim the oldest.
    - Keep each new entry tight (a few sentences) — verbosity is the other half of the bloat.
+4b. **Return the shell to the repo root** — `cd` back to the repo root as the last tool call, so the session's working directory is never left inside `<ctx>/`.
 5. **Output two lines and stop. This clamp OVERRIDES the global report shape** — logging is bookkeeping, not a report:
 
    ```

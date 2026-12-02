@@ -342,6 +342,13 @@ gh repo rename NEW-NAME
 gh repo rename NEW-NAME -R OWNER/OLD-NAME
 ```
 
+[e] — make it private (or `public`), here or from anywhere:
+
+```sh
+gh repo edit --visibility private --accept-visibility-change-consequences
+gh repo edit OWNER/NAME --visibility private --accept-visibility-change-consequences
+```
+
 [e] — clone someone else's, then read its url back:
 
 ```sh

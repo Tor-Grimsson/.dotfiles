@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  drive-index — rebuild the per-drive file lists in ~/.cache/drive-index/
+  every night at 04:30. A drive that is unplugged keeps its last list.
+
+  /bin/zsh -lc because launchd hands a job a minimal environment with no brew on
+  PATH — the same workaround dot-sync and tg-inbox use.
+
+  Doc: docs/operations/systems/search/01-apps.md
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kolkrabbi.drive-index</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>"$HOME/.dotfiles/bin/drive-index"</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>4</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/drive-index.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/drive-index.err.log</string>
+</dict>
+</plist>

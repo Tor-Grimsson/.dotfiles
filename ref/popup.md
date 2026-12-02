@@ -21,6 +21,8 @@ never open a popup from inside a popup — nested popups misbehave
 | pfx C-f | ref-card picker → section → read   | ref-pick           |
 | pfx C-l | ask an llm                         | llm-pick           |
 | pfx C-k | the lobby queue                    | bin/lobby          |
+| pfx C-e | any file by name — home + drives   | file-find          |
+| pfx C-u | text in my docs and cards          | doc-find           |
 | pfx C-j | agent roster — jump to a session   | agent-pick         |
 | pfx C-p | capture menu — clip · screenshot   | clip-drop.sh       |
 | pfx C-w | add an aerospace app rule          | aero-add           |

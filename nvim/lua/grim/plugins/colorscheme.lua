@@ -103,6 +103,9 @@ return {
       vim.g.gruvbox_material_enable_bold = 1
       vim.g.gruvbox_material_enable_italic = 1
       vim.g.gruvbox_material_better_performance = 1
+      -- no own background: nvim shows the terminal's (kitty/tmux #1d1f20), so the
+      -- editor, tab line and padding are one colour
+      vim.g.gruvbox_material_transparent_background = 1
       vim.cmd("colorscheme gruvbox-material")
     end,
   },

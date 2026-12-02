@@ -26,6 +26,9 @@ what the agent may DO this turn — the three sisters escalate
 | keys        | does                                     |
 |-------------|------------------------------------------|
 | /jana       | answer only — zero tool calls            |
+| /r          | short answer, no action — 1–2 sentences  |
+| /m          | facts only — data, no words, no action   |
+| /peer       | ask another repo's session, report, wait |
 | /rosa       | research WITH tools, change NOTHING      |
 | /yona       | rosa, but the SHORT answer               |
 | /nala       | + scratch writes — the answer is a diff  |
@@ -33,14 +36,15 @@ what the agent may DO this turn — the three sisters escalate
 | nala never  | the live tree · reload · install         |
 | /kol-goal   | goal the Stop hook won't let you abandon |
 |             | `- [ ]` items — `done` refused till all ticked |
+| /g          | alias of /kol-goal                       |
 | /kol-goal-force | + refuses the ask-shaped exit — YOU decide |
 
-## kolds
+## kol-ds
 
 | keys        | does                                        |
 |-------------|---------------------------------------------|
-| /kolds      | "the design system" — repo, 15 packages |
-| /claude-kol-ds | the kol-ds-ui orientation gate       |
+| /kol-ds     | the design system — 26 packages, 2 styles   |
+| /kol-ds-claude | the kol-ds-ui orientation gate      |
 
 ## glance — scan bump ticket status plan
 
@@ -51,6 +55,7 @@ what the agent may DO this turn — the three sisters escalate
 | /ticket     | this repo's lobby, 3 lines · queued · owed  |
 | /status     | open + parked, one line — read-only         |
 | /plan-shape | plan canon · W › phase › list · close rule  |
+| /p          | alias of /plan-shape                        |
 
 each answers ONE question and reports nothing else
 
@@ -84,6 +89,7 @@ the whole system — states, where things go, the law: `ref-lobby`
 | /dev-ip-host         | dev page on the phone · host: true      |
 | /repo-layout         | layout onto the KOL frame · site · app  |
 | /kol-print           | md → Kolkrabbi PDF · DOCX · MD          |
+| /voyager             | fake client data from VOYAGER, live     |
 | /scaffold-llm-context | add .kol/llm-context to a repo          |
 | /scaffold-docs-system | stand up a repo's docs/ vault           |
 | /kol-migrate-structure | legacy layout → .kol/                  |
@@ -93,6 +99,8 @@ the whole system — states, where things go, the law: `ref-lobby`
 | /front-door          | what a visitor/crawler/share card sees   |
 | /app-icon            | an app's home-screen icon + favicon      |
 | /export-specs        | image export sizes · @Nx · social        |
+| /frame-specs         | frame sizes · 400–2000 widths · Hug      |
+| /kol-goal-artifact   | reference → frame · brief · render check |
 | /tone-of-voice       | write or review in the KOL voice         |
 | /upig                | u publish, i git                         |
 

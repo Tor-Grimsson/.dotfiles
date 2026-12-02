@@ -205,6 +205,15 @@ if [ -f "$DOT/macos/launchd/com.kolkrabbi.tg-inbox.plist" ]; then
   launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.kolkrabbi.tg-inbox.plist"
 fi
 
+# drive-index launchd agent — nightly per-drive file lists for `ff` (bin/drive-index).
+# Copied, not symlinked. Harmless on a machine with no external drives.
+if [ -f "$DOT/macos/launchd/com.kolkrabbi.drive-index.plist" ]; then
+  mkdir -p "$HOME/Library/LaunchAgents"
+  cp "$DOT/macos/launchd/com.kolkrabbi.drive-index.plist" "$HOME/Library/LaunchAgents/"
+  launchctl bootout "gui/$(id -u)/com.kolkrabbi.drive-index" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.kolkrabbi.drive-index.plist"
+fi
+
 # agent-drop launchd agent — QueueDirectories on ~/_inbox/agent: a dropped file
 # starts one headless `claude -p` triage run (bin/agent-drop). Copied, not
 # symlinked. NOT installed by default — headless runs cost money and this one is

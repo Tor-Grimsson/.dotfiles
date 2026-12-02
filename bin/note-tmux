@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# note-tmux — alias of `note tmux` (bin/note owns the engine).
+exec "$HOME/.dotfiles/bin/note" tmux "$@"

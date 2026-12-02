@@ -25,9 +25,22 @@
       "Bash(pnpm exec wrangler pages deploy:*)",
       "mcp__playwright",
       "mcp__glif",
-      "Bash(pnpm publish:*)"
+      "Bash(pnpm publish:*)",
+      "Bash(pnpm run deploy:*)",
+      "Bash(npx wrangler deploy:*)",
+      "Bash(npx wrangler pages deploy:*)",
+      "Bash(pnpm run api:deploy)",
+      "Bash(pnpm api:deploy)",
+      "Bash(pnpm run api:invite)",
+      "Bash(pnpm api:invite)",
+      "Bash(pnpm run media:deploy)",
+      "Bash(pnpm media:deploy)",
+      "Bash(vercel:*)"
     ],
-    "deny": []
+    "deny": [],
+    "additionalDirectories": [
+      "~/.dotfiles/claude/packages/scaffold"
+    ]
   },
   "model": "opus",
   "hooks": {
@@ -51,6 +64,16 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.dotfiles/claude/hooks/config-gate.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__plugin_figma_figma__.*|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.dotfiles/claude/hooks/figma-law.sh\"",
+            "timeout": 10
           }
         ]
       }
@@ -159,7 +182,8 @@
     "ponytail@ponytail": true,
     "figma@claude-plugins-official": true,
     "cloudflare@cloudflare": true,
-    "vercel@claude-plugins-official": true
+    "vercel@claude-plugins-official": true,
+    "modern-web-guidance@googlechrome": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -172,6 +196,12 @@
       "source": {
         "source": "github",
         "repo": "cloudflare/skills"
+      }
+    },
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
       }
     }
   },

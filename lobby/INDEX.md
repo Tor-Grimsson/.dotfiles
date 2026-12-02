@@ -36,11 +36,19 @@ decision is not a lobby row at all: the ticket closes, the choice moves to the f
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🔵 | [kol-foundry-joins-lobby](inbox/kol-foundry-joins-lobby.md) | **kol-foundry** — register kol-foundry as a lobby (scaffold, ledger, folders.md + registry rows) and back-fill receipts for its three kol-ds-ui tickets | 2026-11-08 | 🔵 `filed` |
+| 🔵 | [b2-print-master-bucket](inbox/b2-print-master-bucket.md) | **kol-hq** — add the new private B2 bucket `kol-print-master` (print TIFs) to `cdn/01-b2.md` and the bucket snapshot | 2026-11-29 | 🔵 `filed` |
+| ⚪ | [claude-global-memory](archive/claude-global-memory.md) | **kol-website** — a user-level `~/.claude/memory/` imported by global CLAUDE.md; read all 19 project memories and promote the cross-repo patterns | 2026-10-30 | ⚪ `parked` — memory built; CLAUDE.md import waits on config-grant |
+| 🔵 | [local-folder-replaces-tmp](inbox/local-folder-replaces-tmp.md) | **kol-fxr** — make `_local/` (retired, tmp, screenshots, trash) the rule for every repo in place of `_tmp/`; built in kol-fxr as the reference | 2026-11-29 | 🔵 `filed` |
 
 ## Closed
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [r2-bucket-tree-in-cloudflare-docs](done/r2-bucket-tree-in-cloudflare-docs.md) | **kol-website** — list kol-media's top-level lanes in the Cloudflare docs and link the full tree | 2026-10-30 | 2026-10-30 | `closed` — `15-cloudflare/05-kol-media-setup.md` § What's in it |
+| 🟢 | [creative-tooling-doc-home](done/creative-tooling-doc-home.md) | **kol-website** — the creative-tooling doc (Remotion, Playwright capture, GLIF, Figma MCP) left kol-website; place it in the vault | 2026-10-29 | 2026-10-30 | `closed` — `08-screen-capture/04-creative-tooling.md`, both INDEXes; Remotion marked retired |
+| 🟢 | [KolPrintSkillOnPackage](done/KolPrintSkillOnPackage.md) | **kol-ds-ui** — `/kol-print` runs the published `@kolkrabbi/kol-print` with `--studio`; the dotfiles package retires | 2026-10-28 | 2026-10-28 | `closed` — `@kolkrabbi/kol-print@0.1.0`; studio in `claude/skills/kol-print/studio/`, checks in `verify.mjs` |
+| 🟢 | [voyager-skill](done/voyager-skill.md) | **kol-hq** — a skill that fills nondescript client data from `kol-ds-ui/apps/voyager-fixture` instead of inventing a client | 2026-10-27 | 2026-10-27 | `closed` — ruled YES 2026-10-27; `claude/skills/voyager/SKILL.md` + `claude/packages/kol-packages/voyager/` (`check.sh` passes) |
 | 🟢 | [kol-print-skill](done/kol-print-skill.md) | **kol-atlas** — a global `/kol-print` skill: one kol-docs markdown file → Kolkrabbi document (A4 sheets, Grid header, footer) as PDF + DOCX + MD to Downloads, optional canvas page; proven pipeline in `kol-atlas/_tmp/2026-10-24-docx-build/` | 2026-10-24 | 2026-10-25 | `closed` — `claude/skills/kol-print/SKILL.md` + `claude/packages/kol-packages/kol-print/`; Positioning re-run byte-identical to the originals, validates; kol-branding run clean |
 | 🟢 | [scaffold-vite-server-host-true](done/scaffold-vite-server-host-true.md) | **kol-ds-ui** — scaffolded Vite apps get `server: { host: true }` so a phone on the LAN opens them; never a `--host` script flag | 2026-10-23 | 2026-10-23 | `closed` — `scaffold-dev-stack` § 3 + § 7, `scaffold-dev-stack-kol` § 4 + § 9 |
 | 🟢 | [status-skill-one-line-state](done/status-skill-one-line-state.md) | a `/status` skill: open + parked in one line, read-only | 2026-10-15 | 2026-10-15 | `closed` — `claude/skills/status/SKILL.md`; newest AGENT-CONTEXT ruling wins over older plans/receipts |
@@ -83,6 +91,14 @@ does. The **Remainder** is this repo's to do; the state is theirs to report.
 
 | Date | Event |
 |---|---|
+| 2026-11-29 | **`local-folder-replaces-tmp` filed from kol-fxr**: the user's ask to make `_local/` the rule for every repo in place of `_tmp/`, with kol-fxr's build as the reference. |
+| 2026-11-29 | **`b2-print-master-bucket` filed from kol-hq**: the private B2 bucket for the print TIFs goes into the B2 doc. |
+| 2026-11-08 | **`kol-foundry-joins-lobby` filed from kol-foundry** — kol-foundry has no lobby/, so its kol-ds-ui tickets carry no receipts |
+| 2026-10-30 | **`claude-global-memory` filed from kol-website** — global memory folder + promote cross-repo memory patterns |
+| 2026-10-30 | **`r2-bucket-tree-in-cloudflare-docs` filed from kol-website** — the kol-media bucket's lanes in the Cloudflare docs, linking the full tree in kol-website |
+| 2026-10-29 | **`creative-tooling-doc-home` filed from kol-website** — the creative-tooling doc wants a home in the vault |
+| 2026-10-28 | **`KolPrintSkillOnPackage`** filed from kol-ds-ui: /kol-print runs @kolkrabbi/kol-print; the studio's details stay in dotfiles. |
+| 2026-10-27 | **`voyager-skill`** filed from kol-hq: A Voyager skill — fill nondescript client data from VOYAGER. |
 | 2026-10-15 | **`status-skill-one-line-state` and `plan-shape-w-phase-list` closed**: `/status` and `/plan-shape` skills written; receipts returned to kol-website and kol-ds-ui |
 | 2026-10-15 | **`plan-shape-w-phase-list` filed from kol-ds-ui**: W › phase › list and the W close rule, today defined only in three kol-ds-ui plan files, as one callable dotfiles home |
 | 2026-10-15 | **`status-skill-one-line-state` filed from kol-website**: the user's status-answer shape, held in two project memories, as a skill every repo gets |
@@ -133,3 +149,5 @@ does. The **Remainder** is this repo's to do; the state is theirs to report.
 | 2026-10-24 | **`kol-print-skill` filed from kol-atlas** — the PDF + DOCX + MD export in the Kolkrabbi document style, built by hand three times in one session, as a global skill. |
 | 2026-10-25 | **`kol-print-skill` closed** — `/kol-print` ships; the pipeline is a package, Positioning re-runs byte-identical, kol-branding prints clean. Receipt returned to kol-atlas. |
 | 2026-10-25 | **`bin/lobby --watch` resumes across re-arms** — every tick saves what it saw; a restart within 10 min picks up from it, so a ticket landing between the last tick and the re-arm is no longer absorbed unseen (`kol-print-skill` was). |
+| 2026-10-27 | **`voyager-skill` closed** → **/voyager**. Ruled YES 2026-10-27. Shipped as `/voyager` — `claude/skills/voyager/SKILL.md`; the reader is `claude/packages/kol-packages/voyager/voyager.mjs`. It imports the live fixture at `kol-ds-ui/apps/voyager-fixture/src` on every run (nothing copied), so it follows VOYAGER as the DS changes it: `node voyager.mjs <path>` prints a value (info · bio · timeline · press · social · vendors · brand · guide …), `node voyager.mjs fill <file>` replaces `{{voyager:<path>}}` tokens and exits 1 naming any path with no value. Apps inside kol-ds-ui import `voyager-fixture` directly instead. Verified: `check.sh` fills `fixtures/letter.md` (founder, legal entity, email, brand accent `#850F36`) with no tokens left; a bad path is reported, exit 1. Rows in `ref/skill.md` and `claude/packages/kol-packages/INDEX.md`. |
+| 2026-10-28 | **`KolPrintSkillOnPackage` closed** → **@kolkrabbi/kol-print@0.1.0**. /kol-print now runs `npx -y @kolkrabbi/kol-print <doc.md> --studio ~/.dotfiles/claude/skills/kol-print/studio/studio.json`. The studio's details and logo live in the skill (`claude/skills/kol-print/studio/`), outside any package. The DOCX validation and both page-1 previews moved to `claude/skills/kol-print/verify.mjs` (zero deps; docx-preview from jsdelivr). Proved on the probe: PDF pixel-identical, DOCX document.xml and MD identical to the dotfiles tool; `claude/skills/kol-print/check.sh` passes through the published 0.1.0. The dotfiles package retired to `_tmp/2026-10-28-kol-print-package/`; skill, print doc and kol-packages INDEX updated. |

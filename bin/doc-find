@@ -1,0 +1,162 @@
+#!/usr/bin/env bash
+# doc-find — search the repo's markdown through vault-db's DuckDB table, then
+# drill into the lines that matched.
+#
+#   doc-find [words …]     start with a query (optional)
+#   doc-find -h|--help
+#
+# Screen: left column = the search, the keywords box, the docs list; the
+# rendered doc on the right. The prompt names the scope (docs+.kol >).
+# 1 docs     every word must appear somewhere in the file — title, description,
+#            tags, path or body. Sorted by hits; a hit in a heading counts 3×.
+#            Enter → the file's matching lines.
+# keywords   the tags of the docs in the list, most common first. Click one to
+#            keep only docs carrying it (highlighted); click again to drop it.
+# 2 matches  the lines holding any of the words; typing narrows them, the
+#            preview sits on the line. Enter → nvim at that line.
+# Ctrl+S     scope overlay — Tab toggles docs · .kol · ref · note, Enter applies
+# Ctrl+Y     reveal the file in every running yazi (ya emit-to 0 = broadcast)
+# ?          these keys, in a popup
+# Esc        clears the search; on an empty search it goes back / quits
+#
+# Data is ~/.cache/vault.duckdb — built by vault-db if missing. Re-run vault-db
+# after files change; this never rebuilds on its own.
+set -euo pipefail
+dot="$HOME/.dotfiles"
+db="${VAULT_DB:-$HOME/.cache/vault.duckdb}"
+scopefile="$HOME/.cache/doc-find.scope"
+scopes=(docs .kol ref note)
+self="$dot/bin/doc-find"
+
+active() { [ -s "$scopefile" ] && cat "$scopefile" || echo docs; }
+picked() { [ -n "${DOCFIND_PICKED:-}" ] && cat "$DOCFIND_PICKED" 2>/dev/null || true; }
+
+case "${1:-}" in
+  -h|--help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  --list|--header)
+    # fzf calls these on every keystroke. --list: path<TAB>hits<TAB>label.
+    # --header: the keywords box — tags of the listed docs, wrapped to fit.
+    mode=$1; shift
+    set -f; set -- $*   # split the query into words, no globbing
+    in=$(active | sed "s/.*/'&'/" | paste -sd, -)
+    text="lower(concat_ws(' ', title, description, array_to_string(tags, ' '), path, body))"
+    heads="lower(array_to_string(regexp_extract_all(body, '(?m)^#{1,6} .*'), ' '))"
+    count() { echo "(length($1) - length(replace($1, '$2', ''))) // length('$2')"; }
+    where="scope in ($in)" hits="0"
+    for w in "$@"; do
+      w=$(printf '%s' "${w//\'/\'\'}" | tr '[:upper:]' '[:lower:]')   # SQL-escape, lowercase
+      where+=" and $text like '%$w%'"
+      hits+=" + $(count "$text" "$w") + 2 * ($(count "$heads" "$w"))"
+    done
+    tags=$(picked | sed "s/'/''/g; s/.*/'&'/" | paste -sd, -)
+    [ -n "$tags" ] && where+=" and list_has_all(tags, [$tags])"
+    if [ "$mode" = --header ]; then
+      width=$(( ${FZF_COLUMNS:-120} * 40 / 100 - 6 ))
+      duckdb -readonly -noheader -list "$db" -c "
+        select t from (select unnest(tags) t from docs where $where)
+        group by t order by count(*) desc, t;" |
+      awk -v w="$width" -v plain="${PLAIN:-}" -v sel="$(picked | paste -sd' ' -)" '
+        BEGIN { n = split(sel, s, " "); for (i = 1; i <= n; i++) on[s[i]] = 1 }
+        { cell = ($0 in on && !plain) ? "\033[7m" $0 "\033[0m" : $0
+          if (len && len + 2 + length($0) > w) { print line; line = ""; len = 0; rows++ }
+          if (rows == 4) exit
+          line = len ? line "  " cell : cell; len += (len ? 2 : 0) + length($0) }
+        END { if (rows < 4 && len) print line }'
+      exit 0
+    fi
+    duckdb -readonly -noheader -list -separator $'\t' "$db" -c "
+      select path, $hits as n,
+             title || '  · ' || scope || coalesce('/' || nullif(shelf, '(root)'), '') || coalesce('/' || nullif(category, ''), '')
+      from docs where $where order by n desc, path;"
+    exit 0 ;;
+  --toggle)
+    # click-header: fzf's "word" is split on the tab delimiter, so it is the
+    # whole line — find the tag under the clicked column in a plain re-render.
+    shift
+    tag=$(PLAIN=1 "$self" --header "$*" | sed -n "${FZF_CLICK_HEADER_LINE:-0}p" |
+      awk -v c="${FZF_CLICK_HEADER_COLUMN:-0}" '{ pos = 1
+        for (i = 1; i <= NF; i++) { s = index(substr($0, pos), $i) + pos - 1
+          if (c >= s && c < s + length($i)) { print $i; exit }
+          pos = s + length($i) } }')
+    [ -n "$tag" ] || exit 0
+    if grep -qxF -- "$tag" "$DOCFIND_PICKED"; then
+      grep -vxF -- "$tag" "$DOCFIND_PICKED" > "$DOCFIND_PICKED.tmp" || true
+      mv "$DOCFIND_PICKED.tmp" "$DOCFIND_PICKED"
+    else
+      echo "$tag" >> "$DOCFIND_PICKED"
+    fi
+    exit 0 ;;
+  --prompt)
+    echo "$(active | paste -sd+ -) > "; exit 0 ;;
+  --keys)
+    printf '%s\n' 'enter     docs → matches → nvim at line' \
+      'click     a keyword: keep only docs with it' \
+      'ctrl-s    scope: docs · .kol · ref · note' \
+      'ctrl-y    reveal in yazi' \
+      'esc       clear search · back · quit' |
+      fzf --tmux center,56,11 --no-input --no-preview --layout=reverse --header 'keys · esc close' >/dev/null || true
+    exit 0 ;;
+  --scope)
+    # the Ctrl+S overlay: current scopes pre-ticked, Tab toggles, Enter saves
+    pre=""; i=0
+    for s in "${scopes[@]}"; do i=$((i+1)); active | grep -qxF -- "$s" && pre+="pos($i)+toggle+"; done
+    picked=$(printf '%s\n' "${scopes[@]}" | fzf --tmux center,32,10 --multi --no-preview --layout=reverse \
+      --prompt 'scope > ' --header 'tab toggle · enter apply' \
+      --bind "load:${pre}first") || exit 0
+    [ -n "$picked" ] && printf '%s\n' "$picked" > "$scopefile"
+    exit 0 ;;
+esac
+
+[ -f "$db" ] || vault-db >/dev/null
+
+# picked keywords live for this run only; fzf's child commands inherit the path
+export DOCFIND_PICKED; DOCFIND_PICKED=$(mktemp)
+trap 'rm -f "$DOCFIND_PICKED"' EXIT
+
+# Whole pane: override the --height/--border in FZF_DEFAULT_OPTS. Search, the
+# keywords header and the list each get a box down the left column.
+full=(--height=100% --border=none --margin=0 --padding=0 --layout=reverse
+      --input-border=rounded --list-border=rounded)
+esc='esc:transform:[ -n {q} ] && echo clear-query || echo abort'
+# Overlays: inside tmux they are popups, so the app stays drawn underneath
+# (execute-silent keeps the screen); outside tmux they take the terminal.
+run=execute; [ -n "${TMUX:-}" ] && run=execute-silent
+glow_cmd="CLICOLOR_FORCE=1 glow -s $dot/ref/glow-style.json -w \$FZF_PREVIEW_COLUMNS $dot/{1} | cat"
+
+query="$*"
+while :; do
+  rc=0
+  refresh="reload($self --list {q})+transform-header($self --header {q})"
+  out=$(fzf "${full[@]}" --disabled --print-query --query "$query" --ansi \
+      --header-border=rounded --header-label ' keywords ' \
+      --delimiter $'\t' --with-nth '2,3' \
+      --bind "start:$refresh+transform-prompt($self --prompt)" \
+      --bind "change:$refresh" \
+      --bind "click-header:execute-silent($self --toggle {q})+$refresh" \
+      --bind "ctrl-s:$run($self --scope)+$refresh+transform-prompt($self --prompt)" \
+      --bind "ctrl-y:execute-silent(ya emit-to 0 reveal $dot/{1})" \
+      --bind "?:$run($self --keys)" \
+      --bind "$esc" \
+      --preview "$glow_cmd" --preview-window 'right,60%') || rc=$?
+  [ "$rc" -eq 130 ] && exit 0
+  query=$(sed -n 1p <<<"$out")
+  path=$(sed -n 2p <<<"$out" | cut -f1)
+  [ -n "$path" ] || continue            # Enter on an empty list
+
+  # rg patterns: one -e per word, any word marks a line
+  set -f; pats=(); for w in $query; do pats+=(-e "$w"); done; set +f
+  [ ${#pats[@]} -gt 0 ] || pats=(-e '')
+
+  while :; do
+    hit=$(rg -n -i -F --no-heading "${pats[@]}" "$dot/$path" \
+      | sed 's/:/\t/' \
+      | fzf "${full[@]}" --prompt "$path > " \
+          --delimiter $'\t' \
+          --bind "ctrl-y:execute-silent(ya emit-to 0 reveal $dot/$path)" \
+          --bind "$esc" \
+          --bind "?:$run($self --keys)" \
+          --preview "bat --color=always --style=numbers --highlight-line {1} $dot/$path" \
+          --preview-window 'right,60%,+{1}-/2') || break
+    nvim "+$(cut -f1 <<<"$hit")" "$dot/$path"
+  done
+done

@@ -30,7 +30,7 @@ Two cross-cutting axes live in **tags**, not folders:
 | 05 | [[documentation/05-network-security/INDEX|Network & Security]] | 8 | scanners, throughput, antivirus, password vault, SSH |
 | 06 | [[documentation/06-media-av/INDEX|Media & A/V]] | 8 | player, transcoders, downloader, torrents, speech-to-text, text-to-speech, terminal music (mpd + rmpc) |
 | 07 | [[documentation/07-pdf-images/INDEX|PDF & Images]] | 5 | image toolkit, PDF↔image/SVG, clipboard PNG, bitmap→vector tracer (potrace) |
-| 08 | [[documentation/08-screen-capture/INDEX|Screen Capture]] | 3 | screen recorders, keystroke overlay |
+| 08 | [[documentation/08-screen-capture/INDEX|Screen Capture]] | 4 | screen recorders, keystroke overlay, Playwright · GLIF · Figma capture |
 | 09 | [[documentation/09-productivity-desktop/INDEX|Productivity & Desktop]] | 7 | launcher, system monitor, notes, dev browser, tiling window manager, menu bar (SketchyBar), keyboard lock for cleaning (KeyboardCleanTool) |
 | 10 | [[documentation/10-fonts/INDEX|Fonts]] | 2 | Nerd Font, font viewer |
 | 11 | [[documentation/11-cloud-sync/INDEX|Cloud & Sync]] | 1 | rclone |

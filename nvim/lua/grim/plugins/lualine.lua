@@ -61,6 +61,8 @@ return {
     lualine.setup({
       options = {
         theme = "auto", -- follows the editor colorscheme (Dracula); revert: theme = my_lualine_theme
+        -- the tree's bottom bar is neo-tree's own (files / buffers / git icons)
+        disabled_filetypes = { statusline = { "neo-tree" } },
       },
       sections = {
         lualine_x = {

@@ -7,16 +7,15 @@ description: Turn one kol-docs markdown file into a Kolkrabbi A4 document — PD
 
 `/kol-print <path-to.md> [--canvas <artifact-url>]`
 
-The pipeline lives in `~/.dotfiles/claude/packages/kol-packages/kol-print/` — run it, never rebuild it. Its traps and scale rule: `~/.dotfiles/docs/operations/systems/print/INDEX.md`.
+The engine is the published **`@kolkrabbi/kol-print`** (kol-ds-ui `packages/print`) — run it, never rebuild it. This skill holds what the package must not: the studio's details (`studio/`) and the checks that need local tools (`verify.mjs`). Traps and scale rule: `~/.dotfiles/docs/operations/systems/print/INDEX.md`.
 
 ## 1. Tools present
 
 ```
-K=~/.dotfiles/claude/packages/kol-packages/kol-print
-[ -d $K/node_modules ] || npm install --prefix $K --no-audit --no-fund
+S=~/.dotfiles/claude/skills/kol-print
 ```
 
-It also needs Google Chrome and poppler (`pdfinfo`, `pdftoppm`). Missing → tell the user which, and stop. Never install them.
+Needs Node (for `npx`), Google Chrome and poppler (`pdfinfo`, `pdftoppm`). Missing → tell the user which, and stop. Never install them.
 
 ## 2. Project details
 
@@ -28,12 +27,13 @@ They come from `.kol/print.json` at the repo root:
   "dates": "26 Oct 2026 – 5 Feb 2027" }
 ```
 
-`project`, `slug`, `client` and `dates` are required. The studio's own details (name, designer, address, header contacts) are fixed in the package's `assets/studio.json`. No file yet → fill what the repo states (its brief, its README), ask the user for the rest in one question, then write it.
+`project`, `slug`, `client` and `dates` are required. The studio's own details (name, designer, address, header contacts, logo) are `$S/studio/studio.json` — always passed with `--studio`; the package ships none. No file yet → fill what the repo states (its brief, its README), ask the user for the rest in one question, then write it.
 
 ## 3. Run
 
 ```
-node $K/kol-print.js <path-to.md>
+npx -y @kolkrabbi/kol-print <path-to.md> --studio $S/studio/studio.json
+node $S/verify.mjs <out>.pdf <out>.docx
 ```
 
 - `--nn 07` sets the file number. By default it is the source's own `NN-` prefix. Use the pack's numbering when the user gives one.
@@ -45,8 +45,8 @@ Chrome runs headless from the CLI and exits on its own. No server, no port, noth
 ## 4. Verify — read what it printed
 
 - `sheets N · pdf pages N` — a mismatch prints `✗ MISMATCH` and the run has failed.
-- `validate: All validations PASSED!` — anything else has failed.
-- Open both page-1 images it names (PDF and DOCX) with Read and look at them.
+- `validate: All validations PASSED!` from `verify.mjs` — anything else has failed.
+- Open both page-1 images `verify.mjs` names (PDF and DOCX) with Read and look at them.
 
 A failed check is reported as failed, with the line. The DOCX preview cannot draw page-number fields, so a blank `/` in its footer is the preview, not the file.
 

@@ -14,6 +14,8 @@ the front door · text lives in `grep` / `rg` · a FILENAME lives in `fd`
 | faster      | rg "WORD" PATH — `ref-grep rg`        |
 | a filename  | fd NAME — `ref-grep find`             |
 | in nvim     | telescope — `ref-nvim plugins`        |
+| the docs    | doc-find WORDS — preview, open, yazi  |
+| any file    | file-find WORDS — `note-search drives`|
 | shell histy | C-r fzf · C-p atuin — `ref-shell`     |
 
 [e] — as typed, from `~/.dotfiles`:
@@ -26,6 +28,37 @@ grep -rl "aerospace" ref
 
 ----
 doc: note/search.md
+
+## faq — i know the name, type, place, text
+
+| i know…               | type                            |
+|-----------------------|---------------------------------|
+| part of the name      | fd WORD                         |
+| …and it's a folder    | fd -t d WORD                    |
+| the exact name        | fd -g NAME.ext                  |
+| two words, any order  | fd \| fzf -f "WORD WORD"        |
+| the type              | fd -e pdf WORD                  |
+| roughly where         | fd WORD ~/Documents             |
+| it's hidden (.name)   | fd -H WORD                      |
+| touched it recently   | fd --changed-within 2d . FOLDER |
+| home or a drive       | file-find WORD · ff WORD        |
+| somewhere on this Mac | mdfind -name WORD               |
+| a word inside         | rg -l WORD FOLDER               |
+| …any case             | rg -il WORD FOLDER              |
+| been in that folder   | z WORD                          |
+| in my docs or cards   | doc-find WORD                   |
+| typed it before       | C-r                             |
+
+[e] — as typed:
+
+```sh
+fd -t d lobby
+fd -e pdf atlas ~/Downloads
+rg -il "drive-index" note
+```
+
+----
+doc: docs/operations/systems/search/INDEX.md
 
 ## grep — ugrep flags
 
@@ -111,7 +144,7 @@ fd lists every path, fzf narrows it · the why is in `note-search fuzzy`
 | fd \| fzf      | list every path, type to narrow   |
 | fzf -q "WORDS" | start with the query pre-filled   |
 | space in query | match ALL words, any order        |
-| 'WORD          | exact text, not fuzzy             |
+| 'WORD          | fuzzy (exact is our default)      |
 | ^WORD · WORD$  | starts with · ends with           |
 | !WORD          | exclude paths with WORD           |
 | fd WORD        | names only, no fzf needed         |
@@ -130,9 +163,9 @@ doc: note/search.md
 
 | keys | does                                 |
 |------|--------------------------------------|
-| C-r  | fuzzy shell-history search           |
-| C-t  | insert a file path at the prompt     |
-| M-c  | cd into a picked directory           |
+| C-t  | fzf-file-widget — paste a file path  |
+| M-c  | fzf-cd-widget — cd into a folder     |
+| C-r  | fzf-history-widget — paste a command |
 | Tab  | fzf-powered tab completion           |
 | fe   | pick a file → nvim                   |
 | fzv  | fzf + image preview (chafa)          |

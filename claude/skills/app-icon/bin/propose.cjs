@@ -24,7 +24,8 @@ const refs = (spec.refs || ['fxr', 'r2b2']).map((id) => fam.find((f) => f.id ===
 const rows = spec.candidates.map((c) => {
   const svg = c.svg ? readSvg(abs(c.svg)) : L.tile(c.glyph, { ground: 'dark', note: `${spec.app} app icon, dark — ${c.id}: ${c.note || ''}` })
   fs.writeFileSync(path.join(outdir, `${c.id}.svg`), svg)
-  return { id: c.id, group: c.group || '', note: c.note || '', heading: c.heading || '', sub: c.sub || '', path: `${spec.candidatePathPrefix || ''}${c.id}.svg`, svg }
+  /* glyphs mode: a row may carry its own current drawing (the set's file) beside the proposal (2026-10-30, the harmony set) */
+  return { id: c.id, group: c.group || '', note: c.note || '', heading: c.heading || '', sub: c.sub || '', path: `${spec.candidatePathPrefix || ''}${c.id}.svg`, svg, current: c.current ? readSvg(abs(c.current)) : null, refs: c.refs ? c.refs.map((r) => ({ name: r.name, svg: readSvg(abs(r.svg)) })) : null }
 })
 const current = spec.current ? { svg: readSvg(abs(spec.current.svg)), label: spec.current.label || spec.current.svg } : null
 const pick = spec.pick ? rows.find((r) => r.id === spec.pick) : null
@@ -40,7 +41,7 @@ const home = [...fam.map((f) => ({ name: f.name, path: f.path, svg: f.svg })), .
 
 /* the wordmark (step 1's yes): each candidate as the boot loader on the pane's ground and as the share card */
 const wordmarks = (spec.wordmarks || []).map((w) => ({ id: w.id, note: w.note || '', path: w.path, svg: readSvg(abs(w.svg)), og: w.og ? readSvg(abs(w.og)) : null, ogPath: w.ogPath || '' }))
-const DATA = { app: spec.app, title: spec.title || `${spec.app} App Icon`, lede: spec.lede || '', icon, home, rows, wordmarks, wordmarkSub: spec.wordmarkSub || '', refs: refs.map((r) => ({ name: r.name, path: r.path, svg: r.svg })), current, words: spec.words || [], sizes: spec.sizes || { big: 120, ramp: [60, 40, 29, 16], ref: 40, home: 60 } }
+const DATA = { glyphs: !!spec.glyphs, app: spec.app, title: spec.title || `${spec.app} App Icon`, lede: spec.lede || '', icon, home, rows, wordmarks, wordmarkSub: spec.wordmarkSub || '', refs: refs.map((r) => ({ name: r.name, path: r.path, svg: r.svg })), current, labels: spec.labels || null, hidePath: !!spec.hidePath, words: spec.words || [], sizes: spec.sizes || { big: 120, ramp: [60, 40, 29, 16], ref: 40, home: 60 } }
 const displayFont = spec.displayFontCss ? fs.readFileSync(abs(spec.displayFontCss), 'utf8').trim() : ''
 const displayFamily = spec.displayFamily || (displayFont.match(/font-family:\s*"([^"]+)"/) || [])[1] || 'system-ui'
 
@@ -74,8 +75,9 @@ h2 { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: u
 .refs { display: flex; gap: 14px; align-items: flex-end; padding-left: 20px; margin-left: 8px; border-left: 1px solid var(--line); }
 .icel { position: relative; display: inline-block; line-height: 0; }
 .icel > svg:first-child { display: block; border-radius: 22.37%; }
+body.glyphs .icel > svg:first-child { border-radius: 0; }
 /* visibility, not display — .icel > svg { display:block } would out-specify a display:none guide */
-.guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; opacity: .6; }
 body.guides-on .guide { visibility: visible; }
 .home { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
 .home figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 132px; }
@@ -103,6 +105,7 @@ body:not(.guides-on) #guides-btn-r { color: rgba(17,17,17,.45); }
 <script>
 document.body.classList.add('guides-on');
 const DATA = ${JSON.stringify(DATA)};
+if (DATA.glyphs) document.body.classList.add('glyphs');
 const S = DATA.sizes;
 let n = 0;
 /* every inlined svg gets its own ids — the glitch cut's clipPaths, FXR's, would otherwise share one */
@@ -110,17 +113,20 @@ const uniq = (svg) => { const k = ++n; return svg.replace(/id="([^"]+)"/g, (m, i
 const sized = (svg, px) => uniq(svg).replace(/^<svg([^>]*?)(\\s+width="[^"]*")?(\\s+height="[^"]*")?/, '<svg$1').replace(/^<svg/, '<svg width="' + px + '" height="' + px + '"');
 const dark = (svg) => !/<rect[^>]*fill="#FAFAFA"/i.test(svg);
 /* KeylineBg verbatim (kol-ds-ui showcase/src/lib/icon-controls.jsx) + the app-icon rule's 60 % box; key colour by the TILE's ground */
-const GUIDE = (isDark) => { const key = isDark ? '#F2D24B' : '#CA3ABC'; return '<svg class="guide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-  + '<g stroke="#0A8DA4" stroke-width="0.1" stroke-dasharray="0.4 0.6" fill="none"><path d="M0 0L24 24"/><path d="M24 0L0 24"/></g>'
-  + '<g stroke="' + key + '" stroke-width="0.1" stroke-dasharray="0.4 0.6" fill="none"><rect x="4" y="2" width="16" height="20" rx="1"/><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="12" cy="12" r="4"/></g>'
-  + '<rect x="4.8" y="4.8" width="14.4" height="14.4" fill="none" stroke="' + key + '" stroke-width="0.18"/></svg>'; };
+/* glyphs mode (2026-10-30, the user: "make them full strength so I can see them"): key colour by the PANE, solid 0.2 strokes */
+let paneLight = false;
+const GUIDE = (isDark) => { const key = (DATA.glyphs ? !paneLight : isDark) ? '#F2D24B' : '#CA3ABC'; const w = '0.1'; const dash = ' stroke-dasharray="0.4 0.6"'; return '<svg class="guide" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+  + '<g stroke="#0A8DA4" stroke-width="' + w + '"' + dash + ' fill="none"><path d="M0 0L24 24"/><path d="M24 0L0 24"/></g>'
+  + '<g stroke="' + key + '" stroke-width="' + w + '"' + dash + ' fill="none"><rect x="4" y="2" width="16" height="20" rx="1"/><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="12" cy="12" r="4"/></g>'
+  + (DATA.glyphs ? '' : '<rect x="4.8" y="4.8" width="14.4" height="14.4" fill="none" stroke="' + key + '" stroke-width="0.18"/>') + '</svg>'; };
 /* a wide svg (wordmark, share card) at a width, its height from the viewBox */
 const wide = (svg, px) => uniq(svg).replace(/^<svg([^>]*?)\\s+width="[^"]*"/, '<svg$1').replace(/^<svg([^>]*?)\\s+height="[^"]*"/, '<svg$1').replace(/^<svg/, '<svg width="' + px + '" style="display:block;height:auto;max-width:100%;color:inherit"');  // inherit: an inlined favicon's <style>svg{color}</style> would ink every svg on the page
 const tile = (svg, px) => '<span class="icel">' + sized(svg, px) + GUIDE(dark(svg)) + '</span>';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function render(mount, label) {
+  paneLight = label === 'light';
   let h = '<h1>' + esc(DATA.app).toUpperCase() + '</h1><p class="lede">' + esc(DATA.lede) + '</p>'
-    + '<p class="facts">tiles are the 180 × 180 export at page scale · the mark in the middle 60 % (4.8–19.2 of 24) · ground #121215 · radius 22.37 % · ' + label + ' pane</p>';
+    + '<p class="facts">' + (DATA.glyphs ? 'stroke 1.5u on the 24 grid → 1px  · 1.25px  · 1.5px  · 2px  · 3px  · 6px  · the keyline guide on every cell' : 'tiles are the 180 × 180 export at page scale · the mark in the middle 60 % (4.8–19.2 of 24) · ground #121215 · radius 22.37 %') + ' · ' + label + ' pane</p>';
   if (DATA.icon) {
     h += '<h2>The app icon</h2><p class="sub">What ships: the dark tile is what apple-touch-icon links; the favicon in a light and a dark tab.</p><div class="approw">';
     h += '<div class="cell">' + tile(DATA.icon.dark, S.big) + '<span class="tag">dark · ' + esc(DATA.icon.paths.dark) + '</span></div>';
@@ -138,18 +144,22 @@ function render(mount, label) {
       h += '</div></div>';
     }
   }
+  if (!DATA.glyphs) {
   h += '<h2>On the home screen</h2><p class="sub">Every KOL app as it ships, at the phone\\'s own size (60 pt), ' + (DATA.icon ? 'with ' + esc(DATA.app) + ' in the row.' : 'the row ' + esc(DATA.app) + ' joins.') + '</p><div class="home">';
   for (const f of DATA.home) h += '<figure>' + tile(f.svg, S.home) + '<figcaption>' + esc(f.name) + '<br>' + esc(f.path) + '</figcaption></figure>';
   h += '</div>';
-  h += '<h2>Current and proposed</h2><p class="sub">' + (DATA.current ? 'Current = ' + esc(DATA.current.label) + '. ' : '') + 'Proposed at ' + S.big + ', then the ramp down to the favicon, then the two lettering siblings at ' + S.ref + ' for weight.</p>';
-  h += '<div class="head" style="--big:' + S.big + 'px">' + (DATA.current ? '<span class="c">current · ' + S.big + '</span>' : '') + '<span class="c">proposed · ' + S.big + '</span><span>ramp ' + S.ramp.join(' · ') + '</span><span>family · ' + S.ref + '</span></div>';
+  }
+  h += '<h2>Current and proposed</h2><p class="sub">' + (DATA.current ? 'Current = ' + esc(DATA.current.label) + '. ' : '') + (DATA.glyphs ? 'Each at ' + S.big + ', then the ramp down to 16, then its set references at ' + S.ref + '.' : 'Proposed at ' + S.big + ', then the ramp down to the favicon, then the two lettering siblings at ' + S.ref + ' for weight.') + '</p>';
+  h += '<div class="head" style="--big:' + S.big + 'px">' + (DATA.current ? '<span class="c">current · ' + S.big + '</span>' : DATA.rows.some((r) => r.current) ? '<span class="c">current · ' + S.big + '</span>' : '') + '<span class="c">proposed · ' + S.big + '</span><span>ramp ' + S.ramp.join(' · ') + '</span><span>' + (DATA.glyphs ? 'set refs' : 'family') + ' · ' + S.ref + '</span></div>';
   for (const r of DATA.rows) {
     if (r.heading) h += '<h2>' + esc(r.heading) + '</h2>' + (r.sub ? '<p class="sub">' + esc(r.sub) + '</p>' : '');
-    h += '<div class="row"><div class="name">' + esc(r.id) + (r.group ? ' <span class="cat">· ' + esc(r.group) + '</span>' : '') + (r.note ? ' <span class="note">— ' + esc(r.note) + '</span>' : '') + '<span class="path">' + esc(r.path) + '</span></div><div class="cells">';
-    if (DATA.current) h += '<div class="cell">' + tile(DATA.current.svg, S.big) + '</div>';
-    h += '<div class="cell">' + tile(r.svg, S.big) + '</div>';
+    h += '<div class="row"><div class="name">' + esc(r.id) + (r.group ? ' <span class="cat">· ' + esc(r.group) + '</span>' : '') + (r.note ? ' <span class="note">— ' + esc(r.note) + '</span>' : '') + (DATA.hidePath ? '' : '<span class="path">' + esc(r.path) + '</span>') + '</div><div class="cells">';
+    const L = DATA.labels; const lab = (t) => (L && t ? '<span class="tag">' + esc(t) + '</span>' : '');
+    if (r.current) h += '<div class="cell">' + tile(r.current, S.big) + lab(L && L.current) + '</div>'; else if (DATA.current) h += '<div class="cell">' + tile(DATA.current.svg, S.big) + lab(L && L.current) + '</div>';
+    h += '<div class="cell">' + tile(r.svg, S.big) + lab(L && L.proposed) + '</div>';
     h += '<div class="cell"><div class="ramp">' + S.ramp.map((px) => '<div class="cell">' + tile(r.svg, px) + '<span class="tag">' + px + '</span></div>').join('') + '</div></div>';
-    h += '<div class="refs">' + DATA.refs.map((f) => '<div class="cell">' + tile(f.svg, S.ref) + '<span class="tag">' + esc(f.name) + '</span></div>').join('') + '</div>';
+    /* glyphs mode: a row may name its own set neighbours (2026-11-18, kolbox round 2) */
+    h += '<div class="refs">' + (r.refs || DATA.refs).map((f) => '<div class="cell">' + tile(f.svg, S.ref) + '<span class="tag">' + esc(f.name) + '</span></div>').join('') + '</div>';
     h += '</div></div>';
   }
   if (DATA.words.length) {

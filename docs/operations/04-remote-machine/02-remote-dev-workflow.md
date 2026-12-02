@@ -104,7 +104,7 @@ If SSH (rather than `gh`+HTTPS) is the git transport for this, account B needs i
 ## Troubleshooting
 
 - **First `nvim` launch feels slow / spams messages.** Normal — `mason.nvim` installs LSP servers per filetype on first open, and treesitter compiles parsers. Needs network; one-time cost per box.
-- **Everything feels laggy over the connection.** Interactive UI (telescope live-grep, nvim-tree toggling) round-trips every keystroke — a genuinely high-latency link (satellite, poor wifi) will feel it no matter what's configured. Not fixable from this side; a lower-latency network path is the only lever.
+- **Everything feels laggy over the connection.** Interactive UI (telescope live-grep, neo-tree toggling) round-trips every keystroke — a genuinely high-latency link (satellite, poor wifi) will feel it no matter what's configured. Not fixable from this side; a lower-latency network path is the only lever.
 
 ## Related
 - [[01-ssh-toolkit|SSH toolkit]] — the transport layer this workflow runs on top of.

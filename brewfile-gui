@@ -4,55 +4,59 @@
 # foreign/remote box you only need CLI tools on.
 # Install/sync with:  brew bundle --file="$HOME/.dotfiles/brewfile-gui"
 # Rationale, drift audit, and portability notes live in TOOLING.md.
+# `# cask` lines marked OUT of brew: the app updates itself — install it from
+# its own site on a new machine; brew no longer installs or upgrades it.
 # ════════════════════════════════════════════════════════════════════════════
 
 tap "siddharthvaddem/openscreen"   # provides the openscreen cask
 tap "nikitabobko/tap"              # provides the aerospace cask
 # tap "FelixKratz/formulae"        # sketchybar's tap — config archived 2026-07-11 (_archive/sketchybar), bar replaced by Übersicht + simple-bar
 
-# Browser / terminal / editor
+# ── Browser / terminal / editor ────────────────────────────────────────────────
 cask "firefox@developer-edition"   # Web browser
-cask "iterm2"                      # Terminal emulator
+# cask "iterm2"                      # Terminal emulator — REMOVED from the Mac 2026-11-29
 cask "ghostty"                     # Terminal emulator (GPU, Zig) — trialing vs iTerm2 for CPU
 cask "kitty"                       # Terminal emulator (GPU) — evaluating for skitty-notes + Kitty plugins (kol-terminality)
-cask "visual-studio-code"          # Code editor
+# cask "visual-studio-code"          # Code editor — OUT of brew 2026-11-29, updates itself
 
-# Window / launcher / menu bar
+# ── Window / launcher / menu bar ───────────────────────────────────────────────
 cask "aerospace"                   # Tiling window manager (i3-like, keyboard-driven)
 cask "rectangle"                   # Floating-window snapping (halves/quarters/thirds) — replaced Magnet 2026-08-01: gaps + PER-EDGE margins, all `defaults write` keys, so the geometry lives in macos/defaults.sh instead of a GUI
 # brew "FelixKratz/formulae/sketchybar" # archived — config kept at _archive/sketchybar for reference; `brew services stop sketchybar` + uninstall when ready
 cask "ubersicht"                   # Desktop widget engine (JSX/WebView) — hosts simple-bar (the menu bar) + kol-bookmarks.widget; config: ubersicht/
 cask "raycast"                     # Launcher / command palette
-cask "hiddenbar"                   # Hide menu-bar items
-cask "stats"                       # Menu-bar system monitor
+# cask "hiddenbar"                   # Hide menu-bar items — REMOVED from the Mac 2026-11-29
+# cask "stats"                       # Menu-bar system monitor — REMOVED from the Mac 2026-11-29
 
-# File managers / file utils
+# ── File managers / file utils ─────────────────────────────────────────────────
 cask "marta"                       # Two-pane file manager
 cask "namechanger"                 # Batch file renaming
 cask "keka"                        # Archiver
-cask "disk-drill"                  # File recovery
+# cask "disk-drill"                  # File recovery — REMOVED from the Mac 2026-11-29
+cask "qlmarkdown"                  # Quick Look markdown preview in Finder (Space on a .md); open the app once to register
+cask "syntax-highlight"            # Quick Look syntax colours for code in Finder (Space on .css/.js/.sh …); open the app once to register
 # NOTE: macfuse intentionally NOT bundled — its kext triggers a sudo/perms dance on
 #       every (re)install. Install manually when needed: brew install --cask macfuse
 
-# Cleanup
+# ── Cleanup ────────────────────────────────────────────────────────────────────
 cask "appcleaner"                  # App uninstaller
 cask "pearcleaner"                 # App uninstaller (open source)
-cask "keyboardcleantool"           # Locks keyboard + Touch Bar so you can wipe the keys; docs/documentation/09-productivity-desktop/09-keyboardcleantool.md
+# cask "keyboardcleantool"           # Locks keyboard + Touch Bar so you can wipe the keys; docs/documentation/09-productivity-desktop/09-keyboardcleantool.md — REMOVED from the Mac 2026-11-29
 
-# Screen capture / recording
+# ── Screen capture / recording ─────────────────────────────────────────────────
 cask "kap"                         # Screen recorder
-cask "keycastr"                    # Keystroke visualizer (for screencasts)
+# cask "keycastr"                    # Keystroke visualizer (for screencasts) — REMOVED from the Mac 2026-11-29
 cask "openscreen"                  # Screen recorder + video editor (siddharthvaddem tap)
 
-# Notes / dev / remote
-cask "obsidian"                    # Markdown knowledge base
-cask "orbstack"                    # Docker / Linux VMs
-cask "termius"                     # SSH client
+# ── Notes / dev / remote ───────────────────────────────────────────────────────
+# cask "obsidian"                    # Markdown knowledge base — OUT of brew 2026-11-29, updates itself
+# cask "orbstack"                    # Docker / Linux VMs — OUT of brew 2026-11-29, updates itself
+# cask "termius"                     # SSH client — REMOVED from the Mac 2026-11-29
 
-# Password manager
+# ── Password manager ───────────────────────────────────────────────────────────
 cask "bitwarden"                   # Password manager (desktop)
 
-# Fonts
+# ── Fonts ──────────────────────────────────────────────────────────────────────
 cask "font-meslo-lg-nerd-font"     # Nerd Font (terminal/powerline glyphs)
 cask "font-meslo-for-powerlevel10k" # MesloLGS NF — the exact font iTerm profile + p10k reference
 cask "fontgoggles"                 # Font viewer for many font formats

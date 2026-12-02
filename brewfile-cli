@@ -112,6 +112,9 @@ brew "img2pdf"     # Images → PDF (lossless JPEG embedding)
 brew "pdf2svg"     # PDF → SVG (vector)
 brew "potrace"     # Bitmap → SVG tracer (logo/lineart vectorising); reads PNM/BMP only — feed it via ImageMagick
 brew "pngpaste"    # Paste clipboard PNG to a file
+brew "tesseract"   # OCR engine — text out of images and scanned PDFs (tesseract in.png out)
+brew "tesseract-lang" # every OCR language pack beyond English (isl, deu, …) — tesseract -l isl
+
 # NOTE: pdf2image is uv-tool-managed (see the uv line above), not a brew formula —
 #       the formula ships poppler-duplicate binaries that clash with poppler's symlinks.
 
@@ -123,8 +126,8 @@ brew "entr"        # Re-run a command when files change (watch mode) — pdf-fro
 
 # ── System & cloud ──────────────────────────────────────────────────────────
 brew "fastfetch"   # System info banner (neofetch successor — neofetch was pulled from Homebrew)
-brew "htop"        # Interactive process/resource monitor (TUI) — live CPU/mem, find & kill hoggers
-brew "btop"        # Themeable resource monitor (boxed cpu/mem/net/proc panels) — kol-theme consumer; htop stays for quick kills
+brew "htop"        # Interactive process/resource monitor (TUI) — live system stats, CPU/mem, find & kill hoggers
+brew "btop"        # Themeable resource monitor, live system stats (boxed cpu/mem/net/proc panels) — kol-theme consumer; htop stays for quick kills
 brew "rclone"      # Rsync for cloud storage
 
 # NOTE: pkgconf + poppler + python@3.x are intentionally omitted — they arrive as

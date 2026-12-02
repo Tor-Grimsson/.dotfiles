@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+# file-find — find any file or folder by name across the home folder and the
+# drives, with filters and a preview. The full-screen sibling of `ff`.
+#
+#   file-find [words …]    start with a query (optional)
+#   file-find -h|--help
+#
+# Screen: left column = the search, the filters box, the results; the preview
+# on the right (folder → tree · image → picture · md → rendered · pdf → text ·
+# video/audio → ffprobe · other text → bat). The prompt names the scope.
+# filters    click to keep only: folder · file · pdf · image · video · audio ·
+#            md. Kinds and types combine; click again to drop.
+# Enter      open it (a folder opens in Finder)
+# Ctrl+O     quit and cd to its folder (via the zsh wrapper in .zshrc)
+# Ctrl+S     scope overlay — Tab toggles home · each drive · imac/…, Enter applies
+# Ctrl+Y     reveal it in every running yazi
+# ?          these keys, in a popup
+# Esc        clears the search; on an empty search it quits
+#
+# Data is ~/.cache/drive-index/ — built by drive-index (nightly). Off the iMac
+# the iMac's lists are copied over first. A path not on this Mac still lists;
+# its preview says so.
+set -euo pipefail
+dot="$HOME/.dotfiles"
+dir="$HOME/.cache/drive-index"
+scopefile="$HOME/.cache/file-find.scope"
+self="$dot/bin/file-find"
+filters=(folder file pdf image video audio md)
+pdf='pdf' image='png|jpe?g|gif|webp|heic|tiff?|bmp|svg|avif|psd'
+video='mp4|mov|mkv|avi|webm|m4v' audio='mp3|wav|flac|aiff?|m4a|ogg' md='md'
+
+names() { (cd "$dir" && ls *.txt imac/*.txt 2>/dev/null | sed 's/\.txt$//'); }
+active() { [ -s "$scopefile" ] && cat "$scopefile" || names; }
+picked() { cat "$FILEFIND_PICKED" 2>/dev/null || true; }
+
+case "${1:-}" in
+  -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  --list)
+    # fzf reloads this on start, on a filter click and on a scope change
+    lists=(); while IFS= read -r n; do [ -f "$dir/$n.txt" ] && lists+=("$dir/$n.txt"); done < <(active)
+    [ ${#lists[@]} -gt 0 ] || exit 0
+    kind=cat exts=""
+    for f in $(picked); do
+      case $f in
+        folder) kind="grep /\$" ;;
+        file)   kind="grep -v /\$" ;;
+        *)      exts+="${exts:+|}${!f}" ;;
+      esac
+    done
+    picked | grep -qx folder && picked | grep -qx file && kind=cat
+    cat "${lists[@]}" | LC_ALL=C $kind |
+      if [ -n "$exts" ]; then LC_ALL=C grep -iE "\.($exts)/?\$"; else cat; fi
+    exit 0 ;;
+  --header)
+    sel=" $(picked | paste -sd' ' -) "
+    for f in "${filters[@]}"; do
+      [[ $sel == *" $f "* && -z ${PLAIN:-} ]] && printf '\033[7m%s\033[0m  ' "$f" || printf '%s  ' "$f"
+    done; echo
+    exit 0 ;;
+  --toggle)
+    tag=$(PLAIN=1 "$self" --header | awk -v c="${FZF_CLICK_HEADER_COLUMN:-0}" '{ pos = 1
+      for (i = 1; i <= NF; i++) { s = index(substr($0, pos), $i) + pos - 1
+        if (c >= s && c < s + length($i)) { print $i; exit }
+        pos = s + length($i) } }')
+    [ -n "$tag" ] || exit 0
+    if grep -qxF -- "$tag" "$FILEFIND_PICKED"; then
+      grep -vxF -- "$tag" "$FILEFIND_PICKED" > "$FILEFIND_PICKED.tmp" || true
+      mv "$FILEFIND_PICKED.tmp" "$FILEFIND_PICKED"
+    else
+      echo "$tag" >> "$FILEFIND_PICKED"
+    fi
+    exit 0 ;;
+  --prompt)
+    if [ -s "$scopefile" ]; then echo "$(paste -sd+ - < "$scopefile") > "; else echo "all > "; fi
+    exit 0 ;;
+  --preview)
+    p=${2%/}
+    [ -e "$p" ] || { printf 'not on this Mac\n\n%s\n' "$2"; exit 0; }
+    ls -ldhT "$p" | awk '{ print $5 "  ·  " $6 " " $7 " " $9 }'; echo
+    if [ -d "$p" ]; then eza -T --level=2 --icons --color=always "$p" | head -300; exit 0; fi
+    ext=$(tr '[:upper:]' '[:lower:]' <<<"${p##*.}")
+    case $ext in
+      png|jpg|jpeg|gif|webp|heic|tif|tiff|bmp|svg|avif|psd)
+        chafa -f symbols -s "${FZF_PREVIEW_COLUMNS}x$(( FZF_PREVIEW_LINES - 3 ))" "$p" 2>/dev/null || file -b "$p" ;;
+      md) CLICOLOR_FORCE=1 glow -s "$dot/ref/glow-style.json" -w "$FZF_PREVIEW_COLUMNS" "$p" | cat ;;
+      pdf) pdftotext -l 2 -layout "$p" - 2>/dev/null | head -200 ;;
+      mp4|mov|mkv|avi|webm|m4v|mp3|wav|flac|aif|aiff|m4a|ogg)
+        ffprobe -hide_banner "$p" 2>&1 | grep -E 'Duration|Stream' ;;
+      *) if file -b --mime "$p" | grep -q '^text/'; then bat --color=always --style=numbers "$p"
+         else file -b "$p"; fi ;;
+    esac
+    exit 0 ;;
+  --open)
+    p=${2%/}; [ -e "$p" ] && open -- "$p"; exit 0 ;;
+  --dir)
+    p=${2%/}; [ -d "$p" ] && echo "$p" || dirname -- "$p"; exit 0 ;;
+  --cd-pane)
+    # popup mode: type `cd <folder>` into the pane the popup was opened from
+    d=$("$self" --dir "$3"); tmux send-keys -t "$2" "cd $(printf %q "$d")" Enter; exit 0 ;;
+  --keys)
+    printf '%s\n' 'enter     open (folder → Finder)' \
+      'ctrl-o    quit and cd to its folder' \
+      'click     a filter: keep only that kind/type' \
+      'ctrl-s    scope: home · drives · imac/…' \
+      'ctrl-y    reveal in yazi' \
+      'esc       clear search · quit' |
+      fzf --tmux center,52,12 --no-input --no-preview --layout=reverse --header 'keys · esc close' >/dev/null || true
+    exit 0 ;;
+  --scope)
+    all=$(names); pre=""; i=0
+    while IFS= read -r s; do i=$((i+1)); active | grep -qxF -- "$s" && pre+="pos($i)+toggle+"; done <<<"$all"
+    sel=$(fzf --tmux center,40,16 --multi --no-preview --layout=reverse \
+      --prompt 'scope > ' --header 'tab toggle · enter apply' \
+      --bind "load:${pre}first" <<<"$all") || exit 0
+    # every list ticked = no scope file, so a new drive joins on its own
+    if [ "$sel" = "$all" ]; then rm -f "$scopefile"; else printf '%s\n' "$sel" > "$scopefile"; fi
+    exit 0 ;;
+esac
+
+pane=""; [ "${1:-}" = --pane ] && { pane=$2; shift 2; }
+cdo="ctrl-o:become($self --dir {})"
+[ -n "$pane" ] && cdo="ctrl-o:execute-silent($self --cd-pane $pane {})+abort"
+
+"$dot/bin/drive-index" --sync
+[ -n "$(names)" ] || "$dot/bin/drive-index" >/dev/null
+
+# picked filters live for this run only; fzf's child commands inherit the path
+export FILEFIND_PICKED; FILEFIND_PICKED=$(mktemp)
+trap 'rm -f "$FILEFIND_PICKED"' EXIT
+
+run=execute; [ -n "${TMUX:-}" ] && run=execute-silent
+refresh="reload($self --list)+transform-header($self --header)"
+fzf --height=100% --border=none --margin=0 --padding=0 --layout=reverse \
+    --input-border=rounded --list-border=rounded \
+    --header-border=rounded --header-label ' filters ' \
+    --scheme=path --exact --ansi --query "$*" \
+    --bind "start:$refresh+transform-prompt($self --prompt)" \
+    --bind "click-header:execute-silent($self --toggle)+$refresh" \
+    --bind "ctrl-s:$run($self --scope)+$refresh+transform-prompt($self --prompt)" \
+    --bind "enter:execute-silent($self --open {})" \
+    --bind "$cdo" \
+    --bind "ctrl-y:execute-silent(ya emit-to 0 reveal {})" \
+    --bind "?:$run($self --keys)" \
+    --bind 'esc:transform:[ -n {q} ] && echo clear-query || echo abort' \
+    --preview "$self --preview {}" --preview-window 'right,55%' || true

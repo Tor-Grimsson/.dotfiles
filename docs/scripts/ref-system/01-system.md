@@ -67,6 +67,7 @@ It is deliberately kept **out of `card_list()`**, because every walker there (`c
 
 - `card_def()` — the registry: card → `data-file|base-tag|renderer`. Every card owns its file since the keys dissolution (2026-07-29); the base-tag slot remains for future scoped views. All cards carry the `glow` renderer.
 - the awk filter — keeps sections whose `## ` title contains ALL requested words, case-insensitive substring. Every card uses natural titles; the old tag words all survive in them ([[02-cards|02]]).
+- the fallback (2026-11-28) — when no title has the words, `ref` widens instead of printing nothing: the card's own text, then every card's titles, then every card's text. `ref-terminal tools` used to dead-end.
 - `show()` — glow renders every card ([[03-glow|03]]; [[05-terminal|05]] for the pager/color mechanics); bat remains only as the no-glow fallback.
 
 ## Why it exists
@@ -78,6 +79,10 @@ The `keys` pattern (one concern, flat tagged data, zero prose) proved the most-u
 `bin/note` + `note/*.md` + `note-<card>` is a **second engine, not a second format**. ref cards say what a *tool does* — keybinds and steps; note cards explain *systems* — what a thing means. The dialect in [[02-cards|02 — cards]] governs both, `ref --lint` checks `note/*.md` alongside `ref/*.md`, and `~/.claude/skills/ref-admin` is the arbiter for either.
 
 Notes was briefly built *exempt* from the dialect on the grounds that a 46-char cell suits keybinds and not prose. Wrong call, reversed the next day: prose belongs in the paragraphs around the table, exactly as `ref/yazi.md` already does it. Two ways to express the same thing always drift — the reason is recorded in `card_lint()` itself so the next family hits it before writing a file. Own record: [[note-system|note system]].
+
+### `brew` is GENERATED, not hand-kept (2026-11-28)
+
+`ref-brew` lists what is installed. `bin/ref` writes `ref/brew.md` from `brewfile-cli` and `brewfile-gui` whenever either is newer, so the card cannot drift from the manifest. Sections are the brewfiles' own `# ── name ───` rules, rows are the trailing comments. Edit a brewfile, never the card.
 
 ## Adding a card
 

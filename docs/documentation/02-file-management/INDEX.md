@@ -2,7 +2,7 @@
 title: File Management
 type: index
 status: active
-updated: 2026-07-09
+updated: 2026-10-28
 description: Tools for browsing, navigating, organizing, archiving, and renaming files on macOS and in the shell — plus the modern CLI core (eza, bat, fd, ripgrep, fzf, zoxide).
 tags:
   - domain/files
@@ -27,6 +27,8 @@ Browsing, navigating, organizing, archiving, and renaming files — across the t
 | [[14-dust|dust]] | Modern `du` — biggest-first tree of disk usage with inline bar graphs. |
 | [[15-sevenzip|7-Zip (sevenzip)]] | High-ratio archiver (`7zz`); yazi's archive preview/extract backend. |
 | [[16-resvg|resvg]] | Fast, correct SVG → PNG rasterizer; yazi's SVG preview backend. |
+| [[25-qlmarkdown|QLMarkdown]] | Quick Look extension that renders markdown in Finder — Space on a `.md`. |
+| [[26-syntax-highlight|Syntax Highlight]] | Quick Look extension that colours code in Finder — Space on a `.css`, `.js`, `.sh`. |
 
 ## On trial — the layout-mode survey (2026-08-01)
 

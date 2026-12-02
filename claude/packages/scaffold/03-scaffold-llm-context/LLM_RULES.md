@@ -32,6 +32,10 @@ Announcements every repo must hear at init. This file is symlinked into each rep
 one entry here reaches every agent. Cite the version, name the old behaviour, say what a repo
 must do.
 
+- **2026-10-28 · kolkrabbi.io subdomains are one word, singular, naming the thing.** The app
+  folder, hosting project and subdomain carry the same word (`apps/metric` · `kol-metric` ·
+  `metric.kolkrabbi.io`); a renamed subdomain keeps its old name as a permanent redirect. A new
+  app or subdomain follows it. Law + live table: kol-website `docs/operations/02-infrastructure/01-hosting-dns.md`.
 - **2026-10-02 · `PageHeader` is in `kol-component`, not `kol-shell` (since `kol-shell@0.41.0`,
   2026-09-03).** Same component, same props; kol-shell does not re-export it, so a page that still
   imports it from kol-shell throws on load. Change the import to `@kolkrabbi/kol-component`.

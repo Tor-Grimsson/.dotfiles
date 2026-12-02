@@ -1,0 +1,6 @@
+interface:
+  display_name: "Glyphs OpenType Features"
+  short_description: "Write and verify native OpenType feature source"
+  default_prompt: "Use $glyphs-mcp-opentype-features to review or revise my font feature source and verify the requested behavior."
+policy:
+  allow_implicit_invocation: true

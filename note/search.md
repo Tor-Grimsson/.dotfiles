@@ -20,6 +20,74 @@ fzf searches nothing — it filters a list that something else produced.
 That is why it composes with everything: any command that prints lines
 can feed it.
 
+## questions — jump, name, text, docs, drives
+
+Most "search" is really "get me to the folder I already know". Navigating
+by memory of the tree is fine — these just make the memory faster. Name
+the question first, then the tool is obvious.
+
+| question                       | tool                     |
+|--------------------------------|--------------------------|
+| take me to a folder I've been  | z WORD · zi to pick      |
+| take me to a folder below here | Alt-C                    |
+| take me to a bookmarked folder | to TAG                   |
+| a file NAME, here and below    | fd WORD · Ctrl-T         |
+| a file NAME, anywhere indexed  | mdfind -name WORD        |
+| a NAME, home + drives          | file-find WORDS · ff     |
+| TEXT inside files              | rg WORD                  |
+| something in my own docs/cards | doc-find WORDS           |
+
+The last two rows are the same idea at two sizes. vault-db turns the
+repo's markdown into a database once, doc-find asks it questions; the
+drive index turns each drive into a file list once, ff asks it questions.
+Build the list ahead of time, search the list — that is why both are
+instant where walking the disk is slow.
+
+[e] — as typed:
+
+```sh
+z kolk
+fd -e pdf invoice ~/Documents
+mdfind -name aftra
+rg -l "kol-theme" ~/dev/projects
+```
+
+----
+doc: docs/operations/systems/search/INDEX.md
+
+## drives — file-find, ff, drive index, home
+
+Every night at 04:30 `drive-index` writes a list of every path in the
+home folder and on each drive. `file-find` and `ff` search those lists,
+so an unplugged drive is still searchable, and the MBP sees the iMac's.
+
+| type              | gets                                 |
+|-------------------|--------------------------------------|
+| file-find WORDS   | full screen: filters + preview       |
+| pfx C-e           | file-find as a popup                 |
+| pfx C-u           | doc-find as a popup                  |
+| ff WORDS          | quick pick: cd in, or open the file  |
+| drive-index       | rebuild the lists now                |
+
+| in file-find      | does                                 |
+|-------------------|--------------------------------------|
+| click a filter    | folder · file · pdf · image · video  |
+| Enter             | open it (folder → Finder)            |
+| C-o               | quit and cd to its folder            |
+| C-s               | scope: home · a drive · imac/…       |
+| C-y               | reveal in yazi                       |
+
+[e] — as typed:
+
+```sh
+file-find atlas pdf
+ff "aftra 2024"
+drive-index
+```
+
+----
+doc: docs/operations/systems/search/01-apps.md
+
 ## fd — files by name
 
 Fast tree walk, regex on the NAME, gitignore-aware by default.
@@ -55,10 +123,10 @@ History is SPLIT on purpose: Ctrl-R is fzf, Ctrl-P / Shift-Up is atuin.
 
 | keys      | does                                   |
 |-----------|----------------------------------------|
-| Ctrl-R    | fuzzy history search                   |
-| Ctrl-T    | fuzzy file pick → paste onto the line  |
-| Alt-C     | fuzzy dir pick (tree preview) → cd     |
-| `**<Tab>` | fuzzy-complete a path in place         |
+| Ctrl-R    | history search                         |
+| Ctrl-T    | file pick → paste onto the line        |
+| Alt-C     | dir pick (tree preview) → cd           |
+| `**<Tab>` | complete a path in place               |
 
 Ctrl-T and Alt-C are fd-backed (`FZF_DEFAULT_COMMAND` in `.zshrc`), so
 they obey gitignore and include hidden files.
@@ -91,10 +159,10 @@ in any order", so `ut messan` finds a path holding both. fd is
 case-insensitive by default, and `fd WORD` alone is enough when you only
 want names and no picker.
 
-fzf is fuzzy by default: `origo` also matches paths where those letters
-appear in order but scattered (`Photo … kokkur`), so a big folder gives
-tens of thousands of hits. A `'` in front makes that word exact:
-`fzf -q "'origo"`. Inside double quotes the shell passes it through
+fzf is set to exact here (`--exact` in `.zshrc`): `origo` matches only
+paths containing "origo". Out of the box fzf is fuzzy — letters in
+order but scattered (`Photo … kokkur`) — and a `'` in front still turns
+that back on for one word: `fzf -q "'origo"`. Inside double quotes the shell passes it through
 untouched. `^WORD` and `WORD$` anchor to the start or end, `!WORD` drops
 paths containing it.
 

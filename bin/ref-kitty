@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ref-kitty — the kitty sections of the terminal card (bin/ref owns the engine).
+exec "$HOME/.dotfiles/bin/ref" terminal kitty "$@"

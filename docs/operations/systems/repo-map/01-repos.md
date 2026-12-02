@@ -2,7 +2,7 @@
 title: Repo table — what each one is
 type: reference
 status: active
-updated: 2026-07-30
+updated: 2026-10-27
 description: One row per repo — hand-kept meaning (what it is, what it connects to) plus a generated structure block (docs/.kol/memory/package presence) refreshed by repo-map.sh. Meaning is authored; structure is derived; drift is flagged, never silently rewritten.
 tags:
   - project/dotfiles
@@ -27,6 +27,8 @@ related:
 | **kol-glass** | the aggregator lens — owns nothing, symlinks every repo's `docs/` and `.kol/llm-memory/` into one vault | symlinks everything · `sync.sh` regenerates |
 | **kol-monitor** | `monitor.kolkrabbi.io` — the live monitoring surface | consumes ds-ui packages |
 | **kol-mirror** | the mirror surface | consumes ds-ui packages |
+| **kol-atlas** | client repo — the Atlas Brand Identity workspace (atlas.kolkrabbi.io) | consumes ds-ui packages |
+| **kol-branding** | research — the brand hub: research data and pages, brand-guide template | consumes ds-ui packages |
 
 ## kol-apps/ — the family (20 repos)
 
@@ -50,13 +52,21 @@ Live surfaces: `kol-chrome-vcap` → vcap.kolkrabbi.io.
 
 ⚠ **`kol-dumpty/` is not a repo** — it's a plain folder holding three. Anything living directly in it (e.g. `lobby/`) is untracked and backed by nothing.
 
+## Leaving
+
+- `_kol-out/kol-r2b2` — outdated; its work now lives in **kol-website**.
+- `kol-acyr-website` — going out.
+- `kol-olina` — going out.
+
 ## Not repos
 
 `_kol-lobby` · `_kol-quick` · `kol-ds-type` · `kol-studio` — folders under `~/dev/projects` that are neither repos nor families. Either they should be, or they should move; flagged 2026-07-30, undecided.
 
-<!-- GENERATED: repo-map.sh --update — do not hand-edit below this line -->
+Generated per machine by `repo-map.sh --update` — each machine refreshes only its own block. Do not hand-edit inside the markers.
 
-### Generated — the live estate (`repo-map.sh --update`, 2026-08-14)
+<!-- GENERATED:iMac -->
+
+### iMac — the live estate (`repo-map.sh --update`, 2026-08-14)
 
 30 repos · 2 families
 
@@ -93,4 +103,27 @@ Live surfaces: `kol-chrome-vcap` → vcap.kolkrabbi.io.
 | `kol-vault` | · | · | · | · |
 | `kol-website` | ✓ | ✓ | ✓ | ✓ |
 
-<!-- /GENERATED -->
+<!-- /GENERATED:iMac -->
+
+<!-- GENERATED:MBP -->
+
+### MBP — the live estate (`repo-map.sh --update`, 2026-10-27)
+
+12 repos · 1 families
+
+| repo | docs | .kol | memory | package |
+|---|---|---|---|---|
+| `_kol-out/kol-r2b2` | ✓ | ✓ | · | ✓ |
+| `kol-acyr-website` | ✓ | · | · | ✓ |
+| `kol-atlas` | ✓ | ✓ | · | ✓ |
+| `kol-branding` | ✓ | ✓ | · | ✓ |
+| `kol-chrome-vcap` | ✓ | · | · | · |
+| `kol-ds-ui` | ✓ | ✓ | ✓ | ✓ |
+| `kol-fxr` | ✓ | ✓ | · | ✓ |
+| `kol-mirror` | ✓ | ✓ | · | ✓ |
+| `kol-monitor` | ✓ | ✓ | · | ✓ |
+| `kol-olina` | ✓ | ✓ | · | ✓ |
+| `kol-studio` | ✓ | ✓ | ✓ | ✓ |
+| `kol-website` | ✓ | ✓ | ✓ | ✓ |
+
+<!-- /GENERATED:MBP -->

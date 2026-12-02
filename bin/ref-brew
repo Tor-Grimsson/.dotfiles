@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ref-brew — alias of `ref brew` (bin/ref owns the engine).
+exec "$HOME/.dotfiles/bin/ref" brew "$@"

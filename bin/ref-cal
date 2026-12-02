@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# ref-cal — alias of `ref cal` (bin/ref owns the engine).
+exec "$HOME/.dotfiles/bin/ref" cal "$@"

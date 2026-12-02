@@ -1,0 +1,14 @@
+{
+  "app": "Lock pair",
+  "title": "Lock pair review",
+  "repoId": "kol-ds-ui",
+  "glyphs": true,
+  "lede": "kol-icon-set-interface/eye-lock, scaled to the inner square: the shipped drawing at 0.9 about the centre, so it spans 4.8–19.2 by 3–21 instead of 4–20 by 2–22, the body then 0.95 of that height from its base (10.74–21); stroke stays 1.5. Open: the shackle lifted to the tall keyline's top at 2, left leg still in the body, the right leg cut at the shoulder. Nothing in the set has changed.",
+  "refs": [],
+  "sizes": { "big": 96, "ramp": [16, 20, 24, 32, 48], "ref": 24, "home": 60 },
+  "candidatePathPrefix": "_tmp/icons/2026-10-30-lock-pair/page/",
+  "candidates": [
+    { "id": "lock", "group": "eye-lock · proposed", "note": "the shipped lock at 0.9, the body 0.95 of that height from its base · body 4.8–19.2 × 10.74–21 · shackle 7.5/16.5 from 10.74 to the top at 3 · stroke 1.5", "svg": "/Users/kolkrabbi/dev/projects/kol-ds-ui/_tmp/icons/2026-10-30-lock-pair/lock.svg", "heading": "The pair", "sub": "closed and open" },
+    { "id": "unlock", "group": "eye-lock · proposed", "note": "the same body · the shackle lifted one unit to the tall keyline's top at 2, its left leg still in the body · the right leg cut at the shoulder, y4.7 · the bite to the body is 6 units", "svg": "/Users/kolkrabbi/dev/projects/kol-ds-ui/_tmp/icons/2026-10-30-lock-pair/unlock.svg" }
+  ]
+}

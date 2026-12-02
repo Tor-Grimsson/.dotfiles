@@ -1,0 +1,4 @@
+interface:
+  display_name: "Glyphs Italic First Pass"
+  short_description: "Prepare and verify a first mechanical italic slant"
+  default_prompt: "Use $glyphs-mcp-italic-first-pass to prepare and verify the requested slant in the specified glyphs and masters."

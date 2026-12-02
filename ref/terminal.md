@@ -12,13 +12,41 @@ Filter: `ref-terminal <word …>` · `[e]` = example · ghostty (daily) · kitty
 | opt+← opt+→ | word back / forward                        |
 | cmd+shift+, | reload config                              |
 
-## kitty
+## kitty split window close
 
 | keys          | does                                    |
 |---------------|-----------------------------------------|
 | (same map)    | kitty.conf mirrors ghostty, 29/7/26     |
 | shift+enter   | newline in Claude Code (ESC+CR)         |
 | ctrl+shift+f5 | reload config in a running window       |
+| cmd+enter     | new split (kitty "window") — not tmux   |
+| ctrl+shift+w  | close the focused split, or `exit`     |
+
+## kitty tabs
+
+| keys            | does                          |
+|-----------------|-------------------------------|
+| cmd+t           | new tab                       |
+| cmd+w           | close tab                     |
+| cmd+1 … cmd+9   | go to tab N                   |
+| cmd+shift+[ ]   | previous / next tab           |
+| ctrl+tab        | next tab (+shift = previous)  |
+| ctrl+shift+. ,  | move tab right / left         |
+| cmd+shift+i     | rename tab                    |
+
+## kitty font spacing padding look
+
+all in ~/.dotfiles/kitty/kitty.conf; line spacing needs a full quit (cmd+q)
+
+| setting / keys               | does                                   |
+|------------------------------|----------------------------------------|
+| font_family MesloLGS NF      | the font                               |
+| font_size 16.0               | the size                               |
+| modify_font cell_height 120% | line spacing, text stays centred       |
+| window_padding_width 10      | gap around the text, in pt             |
+| tab_bar_style custom         | shade-block tabs (kitty/tab_bar.py)    |
+| cmd+plus cmd+minus           | font bigger / smaller, this window     |
+| cmd+0                        | font size back to the conf value       |
 
 ## config edit reload restart
 

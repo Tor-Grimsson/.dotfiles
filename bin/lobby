@@ -23,6 +23,9 @@ USAGE
                         answered — the move is news before anybody writes back.
                         Other repos' queues are theirs and their own sessions
                         watch them. Stays armed for the session — /ag-init 6b
+  lobby --watch --once  same, but exits after the first tick that reports
+                        anything — for a background job with no time cap,
+                        restarted after each event. What /ag-init 6b runs
   lobby --lint          every ledger carries the same six sections — States ·
                         Queue · Closed · Archived · Filed elsewhere · History.
                         Exits 1 on drift. humpty's aliases are sanctioned
@@ -316,7 +319,7 @@ watch_owner() {
 }
 
 watch_estate() {
-  local prev cur key f was now mine= lp root interval="${LOBBY_WATCH_INTERVAL:-60}"
+  local said prev cur key f was now mine= lp root interval="${LOBBY_WATCH_INTERVAL:-60}"
   # A RECEIPT is yours wherever you sit — you filed it, so it is reported from
   # any repo. A TICKET landing in someone else's inbox is THEIR queue: their
   # boot hook announces it when they get there, and narrating it here is noise
@@ -348,6 +351,7 @@ watch_estate() {
     cur=$(watch_stamps "$mine")
     printf '%s\n' "$cur" > "$state"
     if [ "$cur" != "$prev" ]; then
+      said=
       while read -r key; do
         [ -n "$key" ] || continue
         f="${key#*:}"
@@ -373,6 +377,7 @@ watch_estate() {
               "$(receipt_field "$f" 'Filed' | sed 's/.*→ *//')" \
               "$(receipt_field "$f" 'Last known')" \
               "$(receipt_field "$f" 'Remainder here')"
+            said=1
             ;;
           O:*)
             # First sight is not movement — a receipt filed this tick has no
@@ -383,6 +388,7 @@ watch_estate() {
               "$(basename "$f" .md)" \
               "$(receipt_field "$f" 'Filed' | sed 's/.*→ *//')" \
               "$was" "$now"
+            said=1
             ;;
           T:*)
             # A ticket is news only the first time it is seen. Editing one, or
@@ -391,11 +397,16 @@ watch_estate() {
             [ "$(watch_owner "$f")" = "$mine" ] || continue
             printf 'LOBBY TICKET — %s → %s · queued\n' \
               "$(basename "$f" .md)" "$(lobby_name "$(watch_owner "$f")")"
+            said=1
             ;;
         esac
       done < <(comm -13 <(printf '%s\n' "$prev" | sort) \
                         <(printf '%s\n' "$cur"  | sort) | awk '{print $1}' | sort -u)
       prev=$cur
+      # --once: end after the first tick that said something. Run it as a
+      # plain background job (no 30-min Monitor cap) and restart it per event;
+      # the saved state above means nothing is lost between the two.
+      [ -n "${ONCE:-}" ] && [ -n "$said" ] && return 0
     fi
   done
 }
@@ -405,7 +416,7 @@ case "${1:-}" in
   --counts) counts; exit 0 ;;
   --outbox) outbox; exit 0 ;;
   --lint)   lint; exit $? ;;
-  --watch)  watch_estate; exit 0 ;;
+  --watch)  [ "${2:-}" = --once ] && ONCE=1; watch_estate; exit 0 ;;
 esac
 
 command -v fzf >/dev/null || { counts; exit 0; }

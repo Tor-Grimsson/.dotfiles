@@ -1,6 +1,6 @@
 ---
 name: tone-of-voice
-description: Author or review text in Kolkrabbi's voice — two registers, one router. Brand register (public-facing copy - site, brand book, press, marketing) from kol-studio's Brand Voice Guide; docs register (documentation prose) from kol-website's Writing Guidelines voice section. Use when writing or reviewing user-facing copy or docs prose, auditing a page's text for voice conformance, or when the user says "tone of voice", "voice check", "does this sound like us". Review is report-only; rewrites need an act-verb.
+description: Author or review text in Kolkrabbi's voice — two registers, one router. Brand register (public-facing copy - site, brand book, press, marketing) from apps/brand's Brand Voice Guide; docs register (documentation prose) from kol-website's Writing Guidelines voice section. Use when writing or reviewing user-facing copy or docs prose, auditing a page's text for voice conformance, or when the user says "tone of voice", "voice check", "does this sound like us". Review is report-only; rewrites need an act-verb.
 ---
 
 # tone-of-voice — Kolkrabbi's two registers
@@ -11,7 +11,7 @@ paths every time this loads:
 
 | Register | Canon | Scope of the citation |
 |---|---|---|
-| **Brand** | `~/dev/projects/kol-studio/data/studio/11-brand-voice-guide.md` | The whole document |
+| **Brand** | `~/dev/projects/kol-website/apps/brand/src/brand/data/brand-voice-guide.md` | The whole document |
 | **Docs** | `~/dev/projects/kol-website/docs/documentation/00-docs/01-writing-guidelines.md` | **§ Voice and Tone + § Language Rules ONLY** — see the staleness flag |
 
 ⚠ **Staleness flag (2026-08-06):** the Writing Guidelines' *structural* half —
@@ -69,5 +69,5 @@ same contract as a subagent.
 ## Known drift (audit targets, not settled facts)
 
 `kol-website/apps/brand/src/pages/brand/Tone.jsx` is hand-authored and reads
-from neither guide. kol-studio's guide is the canonical brand source (same
-ownership precedent as `business-data.js`, 2026-07-30).
+from neither guide. The guide in `apps/brand/src/brand/data/` is the canonical brand source
+(moved from kol-studio `data/studio/` 2026-10-27, beside `branded-assets.js` and `info.js`).

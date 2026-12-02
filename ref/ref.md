@@ -14,6 +14,8 @@ editing a card is written. The tmux prefix is `C-b`, so `pfx C-f` browses.
 | `ref-<card> --help` | that card's own section list           |
 | `ref --lint`        | check every card against the dialect   |
 | `ref --grep <w>`    | any card — sections whose TEXT has it  |
+| `ref <word>`        | not a card → any card's TITLES with it |
+| no title has it     | every section that MENTIONS it         |
 
 words NARROW, they don't drill — every word is matched against the same
 section title, case-insensitive, substring. cards have no subsections.
@@ -39,6 +41,7 @@ don't hand-copy the list anywhere; these three print the live one
 | picker       | `bin/ref-pick`                        |
 | card data    | `ref/<card>.md`                       |
 | the odd one  | files → `files/folders.md`            |
+| generated    | brew ← `brewfile-cli` + `brewfile-gui` |
 | theme        | `ref/glow-style.json`                 |
 | system docs  | `docs/scripts/ref-system/`            |
 | how to edit  | that folder's `02-cards.md`           |

@@ -275,6 +275,7 @@ export FZF_DEFAULT_OPTS="
     --height 60%
     --layout=reverse
     --border
+    --exact
     --preview '[ -d {} ] && eza -T --level=2 --color=always {} || bat --color=always --style=numbers {}'
   "
 
@@ -315,10 +316,10 @@ export FZF_DEFAULT_OPTS="
   bindkey '^[[1;3B' down-line-or-history           # Opt+Down → plain history
   alias cat='bat --paging=never'
   # eza — modern ls (icons need the Nerd Font, which is installed)
-  alias ls='eza --group-directories-first --icons'
-  alias ll='eza -lah --git --icons --group-directories-first'
-  alias la='eza -a --icons --group-directories-first'
-  alias lt='eza --tree --level=2 --icons --group-directories-first'
+  alias ls='eza --group-directories-first --icons=auto'
+  alias ll='eza -lah --git --icons=auto --group-directories-first'
+  alias la='eza -a --icons=auto --group-directories-first'
+  alias lt='eza --tree --level=2 --icons=auto --group-directories-first'
 
   # fe — fuzzy-pick a file (fd → fzf, bat preview) and open it in nvim; optional arg prefilters the list.
   fe() {
@@ -358,6 +359,24 @@ export FZF_DEFAULT_OPTS="
         --preview 'eza -la --icons --group-directories-first --color=always {} 2>/dev/null || ls -la {}') || return
     fi
     cd -- "$target"
+  }
+
+  # ff — find anything on the external drives by name (bin/drive-index lists; docs/scripts/drive-index.md).
+  # Folder → cd in · file → cd to its folder and open it · not on this machine → print + copy the path.
+  ff() {
+    local p
+    p=$(drive-index --pick "$@") || return
+    p=${p%/}
+    if [[ -d $p ]]; then cd -- "$p"
+    elif [[ -e $p ]]; then cd -- "${p:h}" && open -- "$p"
+    else print -r -- "$p"; print -rn -- "$p" | pbcopy; print -u2 "ff: not on this machine — path copied"
+    fi
+  }
+
+  # file-find — full-screen ff (bin/file-find). Wrapped only so its Ctrl+O can cd this shell.
+  file-find() {
+    local d
+    d=$(command file-find "$@") && [[ -d $d ]] && cd -- "$d"
   }
 
 # zoxide — smarter cd: `z <fragment>` jumps to the best-matching visited dir, `zi` picks via fzf.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Glyphs Kerning"
+  short_description: "Set exact kerning pairs and review collision repairs"
+  default_prompt: "Use $glyphs-mcp-kerning to inspect the requested pairs and make only the kerning changes I specify."

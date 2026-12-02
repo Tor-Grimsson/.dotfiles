@@ -41,11 +41,11 @@ One Brewfile, identical on both machines (chosen over a per-host split).
 
 ---
 
-## §4 — Skills are sourced from kol-system and bundled self-contained
+## §4 — Skills are sourced here and bundled self-contained
 
-Canonical skill source is `~/dev/projects/kol-system/claude/skills/` + `~/dev/projects/kol-system/_framework/`. Curated copies live in `claude/skills/`. The kol-docs-* skills (+ `scaffold-docs-system`) read their bundled `kol-docs-{fm,md,lib}` packages so they have no external dependency.
+`claude/skills/` is the canonical skill source (since 2026-07; corrected here 2026-10-27). `kol-system` was frozen in 2026-07 and is gone from disk; every skill since was authored here directly. The kol-docs-* skills (+ `scaffold-docs-system`) read their bundled `kol-docs-{fm,md,lib}` packages so they have no external dependency.
 
-**Consequence:** the repo is portable to a machine without kol-system. No automated re-sync skill exists — `init-agent-context-sync` was quarantined 2026-07-05 (no evidence of real use across 6+ repos); re-syncing skills/framework from kol-system is a manual pull now.
+**Consequence:** skills are edited here and nowhere else, and the repo is portable — no skill depends on another checkout.
 
 **Do not revisit** unless skills move to a package manager.
 

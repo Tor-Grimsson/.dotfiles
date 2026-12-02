@@ -121,6 +121,7 @@ if [ -d "$DOT/claude" ]; then
   ln -sfn "$DOT/claude/commands"       "$HOME/.claude/commands"
   ln -sfn "$DOT/claude/agents"         "$HOME/.claude/agents"
   ln -sfn "$DOT/claude/output-styles"  "$HOME/.claude/output-styles"
+  ln -sfn "$DOT/claude/memory"         "$HOME/.claude/memory"
 fi
 # Claude skill dependencies (bucket CLIs) → ~/.local/bin. Linked by name: the
 # command names differ from the file names (mapping: claude/packages/kol-cdn/INDEX.md)

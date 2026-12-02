@@ -20,7 +20,7 @@ return {
     -- Set menu
     dashboard.section.buttons.val = {
       dashboard.button("e", "  > New File", "<cmd>ene<CR>"),
-      dashboard.button("<Leader> ee", "  > Toggle file explorer", "<cmd>NvimTreeToggle<CR>"),
+      dashboard.button("<Leader> ee", "  > Toggle file explorer", "<cmd>Neotree toggle<CR>"),
       dashboard.button("<Leader> ff", "󰱼 > Find File", "<cmd>Telescope find_files<CR>"),
       dashboard.button("<Leader> fs", "  > Find Word", "<cmd>Telescope live_grep<CR>"),
       dashboard.button("<Leader> wr", "󰁯  > Restore Session For Current Directory", "<cmd>AutoSession restore<CR>"),

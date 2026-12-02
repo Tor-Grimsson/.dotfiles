@@ -20,6 +20,8 @@ a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 | pfx C-w | app rule (aero-add) — see ref-desk      | esc       |
 | pfx C-f | ref-card picker (ref-pick)              | esc · q   |
 | pfx C-k | lobby queue (lobby) — see ref-lobby     | esc · q   |
+| pfx C-e | file-find — any file, home + drives     | esc       |
+| pfx C-u | doc-find — text in docs + cards         | esc       |
 | pfx C-l | ask llm (llm-pick) — see ref-llm        | esc · q   |
 
 ## bookmark
@@ -37,7 +39,7 @@ a raw shell or REPL needs `exit` or Ctrl-D · two = picker first, then pager
 | pfx C-d     | layout → window in current session          |
 | pfx C-o     | layout → its own session                    |
 | tmuxinator  | dashboards: home · stats · torrent          |
-| pfx space   | cycle built-in pane layouts                 |
+| pfx space   | cycle pane layouts — tap again: repeats     |
 | pfx Alt-1–5 | preset: columns · rows · big-top · grid |
 
 [e] — the saved layouts, `~/.config/tmuxinator/*.yml`:
@@ -80,7 +82,7 @@ tmux kill-session -t stats
 | pfx ,     | rename                                |
 | pfx &     | kill window                           |
 
-## pane panel split resize zoom stack
+## pane panel split resize zoom stack swap move join
 
 | keys        | does                                 |
 |-------------|--------------------------------------|
@@ -94,17 +96,19 @@ tmux kill-session -t stats
 | pfx <       | join: pick window, pull it in below  |
 | pfx >       | join: pick window, send pane to it   |
 | pfx !       | break pane out to its own window     |
-| pfx { / }   | swap with previous / next            |
+| pfx { / }   | swap prev / next — tap again: repeats|
 | pfx q       | flash pane numbers — press to jump   |
 | pfx x       | kill pane                            |
 |             |                                      |
 | **## layout** | rearrange ALL panes at once        |
-| pfx space   | cycle built-in pane layouts          |
+| pfx space   | cycle layouts — tap again: repeats   |
 | pfx E       | spread panes evenly (equal widths)   |
 | pfx Alt-1–5 | preset: columns · rows · big-top · grid |
 
 symbols are shifted keys — `>` is shift+`.` · `<` shift+`,` ·
 `|` shift+`\` · `!` shift+`1` · `{ }` shift+`[ ]` · `+` shift+`=`
+
+focus on 2–3 panes of many (`!` then `>`): `note-tmux focus`
 
 ## new create
 

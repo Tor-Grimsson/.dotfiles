@@ -2,7 +2,7 @@
 title: kol-media — our actual setup
 type: reference
 status: active
-updated: 2026-06-19
+updated: 2026-10-30
 description: The specific Cloudflare R2 bucket and Pages admin tool used in kol-labs. Domains, repos, commands, limits, gotchas.
 audience: internal
 aliases:
@@ -91,6 +91,21 @@ const objects = await listMedia('')
 ```
 
 `listMedia` calls the admin tool's public `/api/list` endpoint (no auth required for reads). The Library page (`/library`) calls it on load, then partitions client-side into folders + files.
+
+## What's in it
+
+Top-level lanes, 2026-10-30 (2,833 objects):
+
+```
+01.jpg … 07.jpg
+kol-artwork/   kol-image/   kol-quick/   kol-repo/   kol-work/
+labs-render-examples/   meshes/   print-library/   type/   video/   work/
+```
+
+| Full tree | Where |
+|---|---|
+| with file counts | kol-website `docs/documentation/04-media/01-buckets/01-r2-kol-media.md` § Tree |
+| with sizes (local staging copy) | `~/dev/bucket-proxy/r2-bucket-proxy/INDEX.md` |
 
 ## Folder conventions
 

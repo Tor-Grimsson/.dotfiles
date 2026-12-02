@@ -55,7 +55,7 @@ humpty's own rule: a brief's value **is** the user's exact wording. Paraphrasing
 | script | does |
 |---|---|
 | **`bin/lobby`** | fzf menu across every registered lobby — list · open · file · move. `prefix Ctrl+K`. Reads the registry, never a hardcoded list. `--outbox` prints the receipts: what each repo filed elsewhere and what came back with a remainder. `--counts` is the one-screen table; `--lint` checks the six ledger sections everywhere and exits 1 on drift. |
-| **`bin/lobby --watch`** | the live channel, armed by `/ag-init` step 6b as a session `Monitor`. **THIS repo, both directions.** *In:* `LOBBY TICKET — <slug> → <repo> · queued` when one lands in our inbox. *Out:* `LOBBY OUT — <slug> → <dest> · inbox → done` **every time a ticket we filed moves at its destination**, and `LOBBY RECEIPT — …` when the answer is finally written back. Stays armed for the session. |
+| **`bin/lobby --watch`** | the live channel, armed by `/ag-init` step 6b as `lobby --watch --once` in a background job — it exits on the first event and is restarted (a `Monitor` is capped at 30 min; a background job is not). **THIS repo, both directions.** *In:* `LOBBY TICKET — <slug> → <repo> · queued` when one lands in our inbox. *Out:* `LOBBY OUT — <slug> → <dest> · inbox → done` **every time a ticket we filed moves at its destination**, and `LOBBY RECEIPT — …` when the answer is finally written back. Stays armed for the session. |
 | **`bin/clip-drop.sh`** | clipboard image → `<lobby>/inbox/NAME.md` + `<lobby>/_assets/`, **and appends the ledger row**. Flags derive from the registry: `--dotfiles`, `--humpty`, `--kol-website`, `--kol-ds-ui`; `--lobby` lists them. |
 | **`bin/ref-lobby`** | the one-screen card — `ref-lobby states`, `ref-lobby where`, `ref-lobby file` |
 

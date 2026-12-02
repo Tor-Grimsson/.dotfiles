@@ -28,7 +28,7 @@ EXAMPLES
                     # → ./raven-01/{master,print-tif,print-jpg,web-4-5,web-ratio}/...
 
 NOTES
-  Deps: ImageMagick 7 (the `magick` binary), python3 with PyYAML, ffmpeg NOT used.
+  Deps: ImageMagick 7 (the `magick` binary), python3, yq, ffmpeg NOT used.
   Config: art-export.yml sits next to this script and drives EVERYTHING tunable —
     output subdir names (paths.*), print sizes A4–A1 + dpi + jpg_quality (print.*),
     web 4:5 long edges + quality (web_4_5.*), web ratio long edges + quality (web_ratio.*).
@@ -87,20 +87,12 @@ if [ ! -f "$SOURCE_FILE" ]; then
   exit 1
 fi
 
-# ---- YAML reader via PyYAML -----------------------------------------------
+# ---- YAML reader via yq -----------------------------------------------
 # Pull a single value out of art-export.yml by dotted key path (e.g.
-# "print.sizes"). Scalars print bare; lists/dicts print as a Python repr() so the
+# "print.sizes"). Scalars print bare; lists/dicts print as one-line JSON so the
 # downstream python3 heredocs can ast.literal_eval() them straight back into objects.
 read_yaml() {
-  python3 - "$CONFIG_FILE" "$1" << 'PY'
-import sys, yaml
-cfg = yaml.safe_load(open(sys.argv[1], "r"))
-path = sys.argv[2].split(".")
-val = cfg
-for p in path:
-    val = val[p]
-print(repr(val) if isinstance(val, (list, dict)) else val)
-PY
+  yq -r -o=json -I=0 ".$1" "$CONFIG_FILE"
 }
 
 # Resolve the five output subdir names from config (paths.*) so renaming a folder

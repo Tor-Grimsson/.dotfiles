@@ -52,8 +52,8 @@ sqlit
 sqlit --mock sqlite-demo
 
 # Open a file database straight into the UI (temporary connection, auto-connects)
-sqlit --db-type duckdb --file-path games.duckdb
-sqlit --db-type sqlite --file-path app.db
+sqlit --db-type duckdb --file-path=games.duckdb
+sqlit --db-type sqlite --file-path=app.db
 
 # Headless query against a SAVED connection — for scripts and pipes
 sqlit query -c chess -q "select * from games limit 10" -o json
@@ -67,7 +67,7 @@ sqlit docker
 | Flag | Does |
 | --- | --- |
 | `--db-type <engine>` | Temporary connection type — auto-connects in the UI |
-| `--file-path <file>` | The file for file-based engines (sqlite, duckdb) |
+| `--file-path=<file>` | The file for file-based engines (sqlite, duckdb) |
 | `--password-stdin` | Read the password from stdin — keeps it out of history |
 | `-c <name>` | Open a saved connection by name |
 | `query -q / -f` | Headless: inline SQL / a .sql file |

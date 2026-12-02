@@ -18,12 +18,48 @@ dot="$HOME/.dotfiles"
 # picker can never drift out of sync with the engine again (it used to carry a
 # hardcoded array and silently lost skill/humpty/repo). Keep it alphabetical.
 card_list() {
-  printf '%s\n' desk explorer files git grep jargon llm lobby media nvim popup \
+  printf '%s\n' brew cal desk explorer files git grep jargon llm lobby media nvim popup \
                 recovery ref remote repo shell skill system terminal tmux vim yazi
+}
+
+# brew — the one GENERATED card. The brewfiles are the list of what is installed,
+# so the card is written FROM them (on read, when either is newer) and can never
+# drift. It lands in ref/ like every card because the desk widget reads ref/*.md.
+# Sections come from the brewfiles' own `# ── name ───` rules.
+brew_card() {
+  local out="$dot/ref/brew.md" cli="$dot/brewfile-cli" gui="$dot/brewfile-gui"
+  if [ ! -f "$out" ] || [ "$cli" -nt "$out" ] || [ "$gui" -nt "$out" ] || [ "$dot/bin/ref" -nt "$out" ]; then
+    awk '
+      function row(n, from, d) { gsub(/\|/, "\\|", d); printf "| %s | %s | %s |\n", n, from, d }
+      BEGIN {
+        print "# brew — what is installed"
+        print ""
+        print "Filter: `ref-brew <word …>` — a word from a title or from any description."
+        print "GENERATED from `brewfile-cli` and `brewfile-gui` on read: edit those, never this file."
+      }
+      FNR == 1 { kind = (FILENAME ~ /gui$/) ? "gui apps" : "cli tools" }
+      /^# ── / {
+        t = $0; sub(/^# [^ ]+ /, "", t); sub(/ ─.*$/, "", t)
+        printf "\n## brew %s — %s\n\n| tool | from | does |\n|---|---|---|\n", kind, tolower(t); next
+      }
+      /^(brew|cask|vscode) "/ {
+        split($0, q, "\""); d = ""; i = index($0, "#")
+        if (i) { d = substr($0, i + 1); sub(/^ +/, "", d) }
+        row(q[2], $1, d); next
+      }
+      /^ +# +(pipx|uv-tool)-managed/ {
+        from = ($0 ~ /pipx-managed/) ? "pipx" : "uv"
+        d = $0; sub(/^[^:]*: */, "", d); n = d; sub(/ .*/, "", n); sub(/^[^ ]+ +(— +)?/, "", d)
+        row(n, from, d); next
+      }
+    ' "$cli" "$gui" > "$out.tmp" && mv "$out.tmp" "$out"
+  fi
+  printf '%s\n' "$out"
 }
 
 card_def() {
   case "$1" in
+    brew)     printf '%s||glow\n' "$(brew_card)" ;;
     tmux)     printf '%s||glow\n' "$dot/ref/tmux.md" ;;
     files)    printf '%s||glow\n' "$dot/files/folders.md" ;;
     system)   printf '%s||glow\n' "$dot/ref/system.md" ;;
@@ -36,6 +72,7 @@ card_def() {
     yazi)     printf '%s||glow\n' "$dot/ref/yazi.md" ;;
     grep)     printf '%s||glow\n' "$dot/ref/grep.md" ;;
     media)    printf '%s||glow\n' "$dot/ref/media.md" ;;
+    cal)      printf '%s||glow\n' "$dot/ref/cal.md" ;;
     desk)     printf '%s||glow\n' "$dot/ref/desk.md" ;;
     terminal) printf '%s||glow\n' "$dot/ref/terminal.md" ;;
     shell)    printf '%s||glow\n' "$dot/ref/shell.md" ;;
@@ -95,6 +132,8 @@ Glow-rendered tables. One card per subject, narrowed by section-title words.
 | `ref-bingo --help`  | that card's own section list                   |
 | `ref --lint`        | check every card against the dialect           |
 | `ref --grep <word>` | every section, any card, whose TEXT has it     |
+| `ref fzf`           | not a card → every card's titles with "fzf"    |
+| no title has it     | falls back to every section that MENTIONS it   |
 
 Words NARROW, they don't drill — every word is matched against the same
 section title, case-insensitive, substring. Cards have no subsections.
@@ -103,6 +142,8 @@ section title, case-insensitive, substring. Cards have no subsections.
 
 | card     | covers                                          |
 |----------|-------------------------------------------------|
+| brew     | what is installed — every cli tool and gui app  |
+|          |                                                 |
 | tmux     | popover · bookmark · layout · session · pane · copy |
 |          |                                                 |
 | popup    | every floating box — tmux · aerospace stickies  |
@@ -121,6 +162,8 @@ section title, case-insensitive, substring. Cards have no subsections.
 |          |                                                 |
 | media    | rmpc · torrent · media scripts                  |
 |          |                                                 |
+| cal      | gcalcli · view · add · login                    |
+|          |                                                 |
 | desk     | aerospace · magnet · raycast · hidden bar · widgets |
 |          |                                                 |
 | terminal | ghostty · kitty                                 |
@@ -137,7 +180,7 @@ section title, case-insensitive, substring. Cards have no subsections.
 |          |                                                 |
 | system   | kol-theme · clipboard capture · gotchas         |
 |          |                                                 |
-| skill    | tmpl · wl · mode · kolds · lobby                |
+| skill    | tmpl · wl · mode · kol-ds · lobby               |
 |          |                                                 |
 |          |                                                 |
 | repo     | one section per repo · the wiring               |
@@ -268,6 +311,28 @@ ref_grep() {
   done
 }
 
+# Sections of ONE card whose TEXT (title + body) holds every word, printed whole
+# and stamped with the card. The fallback when no TITLE matches: a word typed
+# after `ref-<card>` used to dead-end at "nothing tagged" even when the answer
+# was one table row away (2026-11-28: "tools", "tool", "app" — all nothing).
+grep_one() {                           # $1 = card, $2 = words
+  local file
+  file=$(card_def "$1" | cut -d'|' -f1) || return 1
+  [ -f "$file" ] || return 1
+  awk -v card="$1" -v q="$2" '
+    BEGIN { nq = split(tolower(q), want, " ") }
+    function flush(  hay, ok, i) {
+      if (sec == "") return
+      hay = tolower(sec "\n" body); ok = 1
+      for (i = 1; i <= nq; i++) if (index(hay, want[i]) == 0) ok = 0
+      if (ok) printf "%s — ref-%s%s\n", sec, card, body
+    }
+    /^## / { flush(); sec = $0; body = ""; next }
+    { body = body "\n" $0 }
+    END { flush() }
+  ' "$file"
+}
+
 # ── quick — the daily few, RENDERED FROM their own cards ─────────────────────
 # `ref/quick.list` is a POINTER list: `<card> <word …>`, the same words you would
 # type after `ref-<card>`. Nothing is copied here, so a favourite cannot drift
@@ -341,7 +406,15 @@ case "${1:-}" in
 esac
 
 card="$1"; shift
-def=$(card_def "$card") || { printf 'ref: no card "%s" — try: %s\n' "$card" "$(card_list | tr '\n' ' ')" >&2; exit 1; }
+# Not a card name → the words are tags: every section, on every card, whose
+# title holds them all (`ref fzf`, `ref fuzzy`), stamped with its card.
+if ! card_def "$card" >/dev/null; then
+  out=$(for c in $(card_list); do quick_one "$c" "$card $*"; done)
+  [ -n "$out" ] || out=$(for c in $(card_list); do grep_one "$c" "$card $*"; done)
+  [ -n "$out" ] && { printf '%s\n' "$out" | show; exit 0; }
+  printf 'ref: no card or section "%s" — cards: %s\n' "$card${*:+ $*}" "$(card_list | tr '\n' ' ')" >&2; exit 1
+fi
+def=$(card_def "$card")
 IFS='|' read -r data base renderer <<< "$def"
 [ -f "$data" ] || { printf 'ref: no data at %s\n' "$data" >&2; exit 1; }
 
@@ -380,7 +453,18 @@ out=$(awk -v tags="$base $*" '
 
 if [ -n "$out" ]; then
   printf '%s\n' "$out" | show
+  exit 0
+fi
+
+# No title on this card has the words. Widen instead of dead-ending: this card's
+# text, then every card's titles, then every card's text. First hit wins.
+out=$(grep_one "$card" "$*")
+[ -n "$out" ] || out=$(for c in $(card_list); do quick_one "$c" "$*"; done)
+[ -n "$out" ] || out=$(for c in $(card_list); do grep_one "$c" "$*"; done)
+if [ -n "$out" ]; then
+  printf 'ref: no %s title has "%s" — showing where it is mentioned\n' "$card" "$*" >&2
+  printf '%s\n' "$out" | show
 else
-  printf 'ref: nothing tagged "%s" in %s\n' "$*" "$card" >&2
+  printf 'ref: nothing mentions "%s" on any card\n' "$*" >&2
   exit 1
 fi

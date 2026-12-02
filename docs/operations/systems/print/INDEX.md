@@ -2,7 +2,7 @@
 title: Print — markdown to a Kolkrabbi document
 type: reference
 status: active
-updated: 2026-10-25
+updated: 2026-10-28
 description: The /kol-print pipeline — one kol-docs markdown file to an A4 PDF, DOCX and MD in the studio's document style, from any repo. The commands, the scale rule, and the traps that cost kol-atlas three rebuilds.
 tags:
   - project/dotfiles
@@ -15,13 +15,13 @@ related:
 
 | Do | Command |
 |---|---|
-| Print a doc | `node ~/.dotfiles/claude/packages/kol-packages/kol-print/kol-print.js <doc.md>` |
-| First run on a machine | `npm install --prefix ~/.dotfiles/claude/packages/kol-packages/kol-print` |
-| Check the pipeline | `~/.dotfiles/claude/packages/kol-packages/kol-print/check.sh` |
+| Print a doc | `npx -y @kolkrabbi/kol-print <doc.md> --studio ~/.dotfiles/claude/skills/kol-print/studio/studio.json` |
+| Check the output | `node ~/.dotfiles/claude/skills/kol-print/verify.mjs <out>.pdf <out>.docx` |
+| Check the pipeline | `~/.dotfiles/claude/skills/kol-print/check.sh` |
 | Project details | `.kol/print.json` at the consumer repo's root |
-| Studio details | `assets/studio.json` in the package |
+| Studio details | `claude/skills/kol-print/studio/studio.json` (+ logo) — passed with `--studio`, never in the package |
 
-Driven by the `/kol-print` skill. Output: `~/Downloads/NN-<slug>-<doc>.{pdf,docx,md}`.
+Driven by the `/kol-print` skill. The engine is `@kolkrabbi/kol-print` (kol-ds-ui `packages/print`, since 2026-10-28); the dotfiles copy retired to `_tmp/`. The module names below are the package's `src/`. Output: `~/Downloads/NN-<slug>-<doc>.{pdf,docx,md}`.
 
 ## The flow
 

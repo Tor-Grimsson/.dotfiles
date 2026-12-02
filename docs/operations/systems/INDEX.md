@@ -2,7 +2,7 @@
 title: Systems — the interconnected ones
 type: index
 status: active
-updated: 2026-08-03
+updated: 2026-10-29
 description: One folder per system that spans repos, machines or services — agent OS, agent memory, the Claude harness config, the docs framework, CDN buckets, terminality, the repo map, and the cross-repo lobby queue. Plain names, no sequencing; the shelf grows as the estate does.
 tags:
   - project/dotfiles
@@ -30,6 +30,7 @@ No `NN-` prefixes on these folders — the shelf is deliberately sized to grow, 
 | [[operations/systems/lobby/INDEX\|lobby]] | the cross-repo ticket system — a `lobby/` inbox per repo, one ledger law, the `lobby-*` skills and `bin/lobby` | `lobby/` in dotfiles · humpty · kol-website · kol-ds-ui |
 | [[operations/systems/headless-agents/INDEX\|headless-agents]] | **DRAFT** — running Claude without you: triggers (launchd `QueueDirectories`/`WatchPaths`, `entr`), the `claude -p` contract, use cases, and the safety floor | nothing wired yet; design only |
 | [[operations/systems/apps-tier/INDEX\|apps-tier]] | a tool works before it is consumed — an `apps/*` tier in kol-ds-ui where each product runs over fake mutable data, so function is proved without a publish round trip | `kol-ds-ui` — media first, one app at a time |
+| [[operations/systems/search/INDEX\|search]] | finding things on two Macs — which question goes to which tool (zoxide · fd · rg · fzf · mdfind · doc-find · ff), and why the fast ones build their list ahead of time | the shell (`.zshrc`), `bin/vault-db` · `doc-find` · `drive-index`, the iMac's drives |
 | [[operations/systems/print/INDEX\|print]] | `/kol-print` — one markdown doc to a Kolkrabbi A4 PDF, DOCX and MD from any repo; the scale rule and the traps | `claude/packages/kol-packages/kol-print/` |
 
 ## The rule that keeps this honest

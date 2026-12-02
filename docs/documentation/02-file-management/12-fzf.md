@@ -51,8 +51,8 @@ Keybindings (from `source <(fzf --zsh)` in `shell/.zshrc`): **Ctrl-R** history s
 
 | Type | Match |
 |---|---|
-| `foo` | fuzzy |
-| `'foo` | exact |
+| `foo` | exact (our default — `--exact` in `.zshrc`; stock fzf is fuzzy) |
+| `'foo` | fuzzy |
 | `^foo` / `foo$` | prefix / suffix |
 | `!foo` | exclude |
 | `a b` | both (AND) |

@@ -1,0 +1,15 @@
+<html><body><!--CELLS--><!-- one <div data-n="name"><svg…/></div> per cleaned icon --><script>
+// keyline fit: geometry bounds (no stroke) -> outer extent 18 for near-square, 20 otherwise; centred on 12,12; every stroke rendered at 1.5
+window.F=[...document.querySelectorAll('div[data-n]')].map(d=>{const s=d.querySelector('svg');let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;let stroked=0,filled=0;
+ const els=[...s.querySelectorAll('path,circle,rect,line,ellipse,polygon,polyline')];
+ els.forEach(e=>{const b=e.getBBox();const ctm=s.getCTM().inverse().multiply(e.getCTM());
+  [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].forEach(([px,py])=>{const p=s.createSVGPoint();p.x=px;p.y=py;const q=p.matrixTransform(ctm);x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x);y1=Math.max(y1,q.y)});
+  if(e.getAttribute('stroke')) stroked++; else filled++;});
+ const gw=x1-x0, gh=y1-y0, ar=gw/gh, target=(ar>=0.9&&ar<=1.1)?18:20, sw=stroked?1.5:0;
+ const k=(target-sw)/Math.max(gw,gh), cx=(x0+x1)/2, cy=(y0+y1)/2;
+ const r=v=>+v.toFixed(4);
+ els.forEach(e=>{if(e.getAttribute('stroke')) e.setAttribute('stroke-width', r(1.5/k));});
+ const inner=s.innerHTML;
+ const out=`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><g transform="translate(12 12) scale(${r(k)}) translate(${r(-cx)} ${r(-cy)})">${inner}</g></svg>`;
+ return {n:d.dataset.n,k:r(k),target,from:[+gw.toFixed(1),+gh.toFixed(1)],to:[+(gw*k+sw).toFixed(1),+(gh*k+sw).toFixed(1)],expanded:!stroked,mixed:!!(stroked&&filled),svg:out};});
+</script></body></html>
