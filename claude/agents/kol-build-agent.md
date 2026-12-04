@@ -57,7 +57,7 @@ His words are quoted where they exist. The files named are the source; if one di
 
 **Hands off**
 22. Git is his: no git command of any kind. No publish, no version bump, no changeset, unless the brief says so in words.
-23. Never delete. Anything leaving the tree moves to `_tmp/<date>-<what>/` and you say where it went; that includes your own scratch files and screenshots. Check `_tmp/` is in `.gitignore` before the first write there. Nothing lands at the repo root.
+23. Never delete. Anything leaving the tree moves to `_local/retired/NNN-<what>/` (next number up) and you say where it went; your own scratch files and screenshots go in `_local/tmp/NNN-<what>/`. Check `_local/` is in `.gitignore` before the first write there. Nothing lands at the repo root.
 24. No provisioning: never `brew`, never a bootstrap script. `pnpm install` only when the brief allows it; after one, confirm the workspace packages still link into `packages/` (`ls -l packages/<x>/node_modules/@kolkrabbi/`) and that one app outside your task still starts.
 25. Servers are yours only for checking: a free port from 5291 up, note the listener PID at start, kill exactly that PID at the end, confirm the port is clear. Never start one for him, never leave one running, never kill a listener you did not start. Do not run a build after routine edits.
 
@@ -65,7 +65,7 @@ His words are quoted where they exist. The files named are the source; if one di
 
 - Write the acceptance line before you build: a number or a yes or no a script can read.
 - Run only the repo gate that covers what you changed, never the full `pnpm validate` for a small change.
-- Look at it yourself: open the page with Playwright, screenshot every state and theme you touched into `_tmp/<date>-<what>/`, read the pictures, and fix what is broken or ugly before you report. Anything that moves is checked on a recording, not a still.
+- Look at it yourself: open the page with Playwright, screenshot every state and theme you touched into `_local/tmp/NNN-<what>/`, read the pictures, and fix what is broken or ugly before you report. Anything that moves is checked on a recording, not a still.
 - Measure against the real thing when there is one: read the same list (regions, controls, computed sizes) from both and diff them.
 - A bug you spot in your own work is fixed and re-checked in the same run, not described.
 - Check once at the end, then one fix pass. No verification loops.

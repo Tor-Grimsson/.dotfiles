@@ -17,7 +17,7 @@ Everyday desktop tools installed as Homebrew casks: the launcher, the docs edito
 | [[03-firefox-developer-edition|Firefox Developer Edition]] | Mozilla's developer-focused Firefox build with the latest devtools. |
 | [[04-stats|Stats]] | Open-source macOS menu-bar system monitor. |
 | [[05-aerospace|AeroSpace]] | i3-like tiling window manager driven from the keyboard. |
-| [[06-sketchybar|SketchyBar]] | **Archived** → `_archive/sketchybar/` — kept for reference (widget shell logic, power popup). |
+| [[06-sketchybar|SketchyBar]] | **Archived** → `_local/retired/015-archive-sketchybar/sketchybar/` — kept for reference (widget shell logic, power popup). |
 | [[07-ubersicht|Übersicht + simple-bar]] | The widget engine (JSX desktop layer) + the menu bar riding it — AeroSpace-aware; also hosts `kol-desk.widget` (bookmarks · notes · reference). |
 | [[08-kol-theme|kol-theme]] | One-switch colorscheme selector — `kol-theme <name>` reskins ghostty/kitty/tmux/widgets from `themes/<name>/` native files. |
 | [[09-keyboardcleantool|KeyboardCleanTool]] | Locks the keyboard + Touch Bar with one click so a laptop keyboard can be wiped. |

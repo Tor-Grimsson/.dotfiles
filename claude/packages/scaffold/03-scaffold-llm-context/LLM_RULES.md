@@ -72,8 +72,8 @@ Everything project-specific is under `.kol/llm-context/` — this file never car
 - **Log only when asked.** Session logs + `AGENT-CONTEXT` updates happen via `/log-work` on
   explicit request — never as a reflex at task end.
 - **The user owns git.** Never run git or commit unprompted; leave the tree ready for them.
-- **No over-engineering.** Make only what's asked; edit over create; retire dead code to `_tmp/`,
+- **No over-engineering.** Make only what's asked; edit over create; retire dead code to `_local/retired/`,
   never delete (no backwards-compat hacks); apply exact values when the user gives a concrete number.
-- **Junk → gitignored `_tmp/`.** Scratch, screenshots, quarantined files never hit the repo root.
+- **Junk → gitignored `_local/`.** Scratch and working screenshots in `_local/tmp/`, retired files in `_local/retired/`; none of it hits the repo root.
 - **Filenames.** Protocol files UPPERCASE (`LLM_RULES.md`, `ARCHITECTURE.md`, `AGENT-CONTEXT.md`,
   `HISTORY.md`, `README.md`, `SKILL.md`); content kebab-case (plans `llm-plan/NN-slug.md`, session logs).

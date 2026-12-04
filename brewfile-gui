@@ -57,7 +57,7 @@ cask "openscreen"                  # Screen recorder + video editor (siddharthva
 cask "bitwarden"                   # Password manager (desktop)
 
 # ── Fonts ──────────────────────────────────────────────────────────────────────
-cask "font-meslo-lg-nerd-font"     # Nerd Font (terminal/powerline glyphs)
+# cask "font-meslo-lg-nerd-font"   # Nerd Font (terminal/powerline glyphs) — REMOVED from the Mac 2026-12-03
 cask "font-meslo-for-powerlevel10k" # MesloLGS NF — the exact font iTerm profile + p10k reference
 cask "fontgoggles"                 # Font viewer for many font formats
 

@@ -30,3 +30,4 @@ User-level facts that hold in every repo. Repo facts stay in that project's memo
 - [verify-live-behavior-before-claiming](verify-live-behavior-before-claiming.md) — Test the actual running behavior before asserting a config/code claim as fact — reading the source isn't enough
 - [verify-state-before-handoff](verify-state-before-handoff.md) — Check installed/done state before telling the user to run or install something
 - [workbox-location](workbox-location.md) — Path to the user's Workbox folder in iCloud Drive
+- Figma page setup (every KOL Figma file): ONE SOURCE `~/.claude/skills/kol-figma/PAGE-SETUP.md` — the library Atoms page copied whole; read it, never restate it (2026-12-03)

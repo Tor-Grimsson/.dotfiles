@@ -6,7 +6,7 @@
 // ponytail: geometry by absoluteBoundingBox, instances not descended (their internals are the master's job).
 
 const ROOT_IDS = [];
-const MASTER_PAGES = ['309:88', '1103:28123', '1103:28124', '1103:28125', '1218:87', '29:2', '309:87', '1138:88', '1138:87', '40:8923', '1232:89']; // library: Atoms · Molecules · Organisms · Modules · Utilities · Iconset · Foundations · ❖ 01 Buttons · _util; float file: Parts · library Identity (1232:89, the mark system)
+const MASTER_PAGES = ['309:88', '1103:28123', '1103:28124', '1103:28125', '1218:87', '29:2', '309:87', '1138:88', '1138:87', '40:8923', '1232:89', '2144:9849', '31:16']; // library--util Components (31:16, 2026-12-03); library: Atoms · Molecules · Organisms · Modules · Utilities · Iconset · Foundations · ❖ 01 Buttons · _util; float file: Parts · library Identity (1232:89, the mark system), Styleguide (2144:9849, @kolkrabbi/styleguide masters)
 const ICON_PAGE = '29:2';
 const CAP = 15; // entries per rule; counts are always full. FULL = true lists every error entry (the sweep); warnings stay capped.
 const FULL = false;
@@ -32,8 +32,11 @@ const EXEMPT = [
   { rule: 'sheet-wrapper', fam: /^ToggleCheckbox$/, name: /^indicator$/, why: 'toggle-checkbox-indicator: the drawn box (W12.4)' },
   { rule: 'sheet-wrapper', fam: /^ViewToggle$/, name: /^option$/, why: 'the option button: 32 round, hover fill (W12.4)' },
   { rule: 'sheet-wrapper', fam: /^Delta$/, name: /^change$/, why: 'arrow + value, 4 apart vs 8 to from (W12.4)' },
-  { rule: 'list-no-gap', fam: /^$/, detail: /· _(Role|Type|Token) row/, why: 'Styles doc tables: rows ruled by hairlines (the _util doc parts), not list rows with hover or selection (LAW 16)' },
+  { rule: 'list-no-gap', fam: /^$/, detail: /· _?(Role|Type|Token) row/, why: 'Styles doc tables: rows ruled by hairlines (the library-util doc parts Role row, Type row, Token row), not list rows with hover or selection (LAW 16)' },
   { rule: 'row-selected-filled', fam: /^(LayerRow|LayerStack\/row)$/, why: 'the LayerStack selection is an fg-12 fill, the user\'s pick 2026-11-12 (code: LayerRow selected)' },
+  { rule: 'raw-label', fam: /^PlaybackBar$/, why: 'time and duration are clock readouts beside the scrubber, not labels (PlaybackBar.jsx; his ruling 2026-12-02, code wins)' },
+  { rule: 'list-no-gap', fam: /^(SpecimenLive|SpecimenSpec)$/, why: 'specimen rows ruled by hairlines, no fill (SpecimenLive.jsx, SpecimenSpec.jsx; his ruling 2026-12-02, code wins)' },
+  { rule: 'list-no-gap', fam: /^Table$/, why: 'table rows ruled by hairlines, gap 0 (Table.jsx; his ruling 2026-12-03, code wins)' },
 ];
 const out = { errors: [], warnings: [], info: [], counts: {}, exempt: [] };
 const shown = {};
@@ -87,6 +90,17 @@ async function walk(n, fn) {
   for (const c of n.children) await walk(c, fn);
 }
 
+// A paint list is one visible SOLID bound to library-util's doc variable `name` (inside library--util itself, its local one).
+const DOC_W = 1600; // the default doc frame width
+const DOC_LADDER = [1200, 1600, 2000, 2200, 2400]; // PAGE-SETUP.md row d
+const isUtilDoc = async (paints, name) => {
+  const vis = Array.isArray(paints) ? paints.filter((p) => p.visible !== false) : [];
+  if (vis.length !== 1 || vis[0].type !== 'SOLID') return false;
+  const id = vis[0].boundVariables && vis[0].boundVariables.color && vis[0].boundVariables.color.id;
+  const v = id && (await figma.variables.getVariableByIdAsync(id));
+  // inside util itself figma.root.name reads "Document", so the file key decides (2026-12-03)
+  return !!v && v.name === name && (v.remote || figma.fileKey === 'l0tvnukIzRz2TzVCfmJhav' || /library--util/i.test(figma.root.name));
+};
 const ROOTS = ROOT_IDS.length ? ROOT_IDS : figma.root.children.map((p) => p.id);
 for (const id of ROOTS) {
   const root = await figma.getNodeByIdAsync(id);
@@ -94,7 +108,9 @@ for (const id of ROOTS) {
   if (root.type === 'PAGE') await root.loadAsync();
   const page = pageOf(root);
   curPage = page;
-  const masterPage = page && MASTER_PAGES.includes(page.id);
+  // a consumer file keeps its masters on a page named `↳ Components`; ids differ per file, so the name decides there (2026-12-03, kol-website)
+  const masterPage = page && (MASTER_PAGES.includes(page.id) || /↳[\s\u3000]*Components$/.test(page.name));
+  const trashPage = page && /^_trash/i.test(page.name.trim());
 
   await walk(root, async (n) => {
     // 1. Layout: boards on a free canvas (page, section, a wrapper frame sitting on either) must not overlap or spill.
@@ -110,11 +126,54 @@ for (const id of ROOTS) {
       }
       if (n.type === 'SECTION') for (const c of kids) if (!inside(box(c), box(n))) push('errors', 'spill', c, `outside section ${n.id}`);
     }
+    // 9. Section style (plan-2026-12-03-library-widths W3): a section is filled with library-util's doc/section and has no stroke.
+    if (n.type === 'SECTION' && !trashPage) {
+      if (lit(n.strokes)) push('errors', 'section-style', n, 'stroke on a section; sections carry none');
+      if (!(await isUtilDoc(n.fills, 'doc/section'))) push('errors', 'section-style', n, `fill ${fillDesc(n)}; bind library-util doc/section (FFFFFF 10 %)`);
+      // PAGE-SETUP row c: doc frames stacked down a section, 200 padding, 200 apart. A doc frame is a frame holding a Header and a Footer.
+      const docs = ('children' in n ? n.children : []).filter((c) => c.type === 'FRAME' && c.visible !== false && 'children' in c && c.children.some((k) => k.name === 'Header') && c.children.some((k) => k.name === 'Footer')).sort((a, b) => a.y - b.y);
+      for (let i = 0; i < docs.length; i++) {
+        if (Math.round(docs[i].x) !== 200) push('errors', 'doc-frame-gap', docs[i], `x ${Math.round(docs[i].x)} in its section; the padding is 200`);
+        const gap = i ? Math.round(docs[i].y - (docs[i - 1].y + docs[i - 1].height)) : Math.round(docs[i].y);
+        if (gap !== 200) push('errors', 'doc-frame-gap', docs[i], i ? `${gap} below ${docs[i - 1].name}; doc frames sit 200 apart` : `y ${gap}; the first doc frame sits 200 from the top`);
+      }
+    }
+    // 10. Set gap (W1): a set of several masters is auto layout, 64 apart both ways.
+    if (n.type === 'COMPONENT_SET' && n.children.length > 1 && !trashPage) {
+      const wrap = n.layoutWrap === 'WRAP';
+      // A GRID set (labelled rows and columns) keeps its grid: it passes on 64 row and column gaps.
+      const gridOk = n.layoutMode === 'GRID' && n.gridRowGap === 64 && n.gridColumnGap === 64;
+      if (!gridOk && (n.layoutMode === 'NONE' || n.layoutMode === 'GRID' || n.itemSpacing !== 64 || (wrap && n.counterAxisSpacing !== 64))) push('errors', 'set-gap', n, `layout ${n.layoutMode}, gap ${n.layoutMode === 'GRID' ? n.gridRowGap + ' / ' + n.gridColumnGap : n.itemSpacing}${wrap ? ' / ' + n.counterAxisSpacing : ''}; want auto layout, gap 64`);
+    }
+    // 11. Unused property (W0): every non-variant property drives a layer, or Figma refuses to publish the component.
+    if ((n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && n.parent.type !== 'COMPONENT_SET')) && !n.remote) {
+      const defs = Object.keys(n.componentPropertyDefinitions).filter((k) => n.componentPropertyDefinitions[k].type !== 'VARIANT');
+      if (defs.length) {
+        const used = new Set();
+        for (const v of n.type === 'COMPONENT_SET' ? n.children : [n])
+          for (const x of [v, ...v.findAll(() => true)]) { const r = x.componentPropertyReferences; if (r) for (const k of Object.values(r)) used.add(k); }
+        const unused = defs.filter((k) => !used.has(k));
+        if (unused.length) push('errors', 'unused-property', n, unused.map((k) => k.split('#')[0]).join(', '));
+      }
+    }
     // Sections on the page must not overlap each other.
     if (n.type === 'PAGE') {
       const secs = n.children.filter((c) => c.type === 'SECTION');
       for (let i = 0; i < secs.length; i++) for (let j = i + 1; j < secs.length; j++)
         if (hit(box(secs[i]), box(secs[j]))) push('errors', 'section-overlap', secs[i], `with ${secs[j].id}`);
+      // PAGE-SETUP row b: sections side by side from 0,0, top-aligned, 200 apart; nothing loose beside them.
+      // Cover and `_` pages are exempt (a Cover page holds its one frame; trash has no layout).
+      const pname = n.name.replace(/[\s\u3000]/g, '');
+      if (secs.length && !/^(Cover|---|_)/i.test(pname)) {
+        const row = secs.slice().sort((a, b) => a.x - b.x);
+        if (Math.round(row[0].x) !== 0 || Math.round(row[0].y) !== 0) push('errors', 'section-position', row[0], `first section at ${Math.round(row[0].x)},${Math.round(row[0].y)}; the row starts at 0,0`);
+        for (let i = 0; i < row.length; i++) {
+          if (row[i].x < 0 || row[i].y < 0) push('errors', 'section-position', row[i], `at ${Math.round(row[i].x)},${Math.round(row[i].y)}; nothing sits at a negative position`);
+          else if (Math.round(row[i].y) !== Math.round(row[0].y)) push('errors', 'section-position', row[i], `y ${Math.round(row[i].y)}; sections are top-aligned at ${Math.round(row[0].y)}`);
+          if (i) { const gap = Math.round(row[i].x - (row[i - 1].x + row[i - 1].width)); if (gap !== 200) push('errors', 'section-gap', row[i], `${gap} from ${row[i - 1].name}; sections sit 200 apart`); }
+        }
+        for (const c of n.children) if (c.type !== 'SECTION' && c.visible !== false) push('errors', 'outside-section', c, `${c.type} "${c.name}" at ${Math.round(c.x)},${Math.round(c.y)} sits on the page outside every section`);
+      }
     }
 
     // 2. Component sets: no duplicate combos, same keys on every variant, no duplicate property names.
@@ -249,8 +308,8 @@ for (const id of ROOTS) {
       }
       // [sheet-wrapper] a frame or component whose only job is to wrap a sheet instance
       const vis = kids.filter((k) => k.visible);
-      /* LAW 15: a preset component holding exactly one FloatModule, drawing nothing and not clipping, is allowed (his ruling 2026-11-12, RailSettings) */
-      const presetShell = n.type === 'COMPONENT' && !n.clipsContent && vis.length === 1 && vis[0].type === 'INSTANCE' && /^(RailFloat|FloatModule)$/.test(famName(await mainOf(vis[0])));
+      /* LAW 15: "A preset component may hold exactly one shell instance when its own frame draws nothing (no fill, stroke, shadow, radius, clip)" — any sheet, not only FloatModule (his ruling 2026-11-12, RailSettings; the six Card presets in metrics--kol-ds-ui, 2026-12-02) */
+      const presetShell = n.type === 'COMPONENT' && !n.clipsContent && vis.length === 1 && !painted(n) && !rounded(n) && (await isSheet(vis[0]));
       if (!presetShell && (n.type === 'COMPONENT' || (n.type === 'FRAME' && ownerOf(n))) && vis.length === 1 && !painted(n) && noPad(n) && (await isSheet(vis[0])))
         push('errors', 'sheet-wrapper', n, `wraps only ${famName(await mainOf(vis[0]))} (${vis[0].id}); no fill, shadow or padding of its own`);
       // [clip-off-sheet] the frame that draws the sheet (fill + radius) must clip
@@ -309,6 +368,20 @@ for (const id of ROOTS) {
           for (const c of x.children) await docWalk(c);
         };
         await docWalk(n);
+        // Atoms (309:88): a set with variants carries util Annotation labels in its doc frame (LAW 24 f).
+        { const sets = n.findAll((x) => x.type === 'COMPONENT_SET' && x.children.length > 1);
+          if (sets.length) { const notes = []; for (const x of n.findAll((y) => y.type === 'INSTANCE')) if (/^_?Annotation$/.test(famName(await mainOf(x)))) notes.push(x);
+            if (!notes.length) push('errors', 'doc-no-labels', n, `${sets.map((x) => x.name).join(', ')} has variants and no Annotation label`); } }
+        // Atoms (309:88): a doc frame is exactly Header, Specimen, Footer.
+        { const kids = n.children.filter((k) => !(k.type === 'INSTANCE' && k.layoutPositioning === 'ABSOLUTE')).map((k) => k.name).join(',');
+          if (kids !== 'Header,Specimen,Footer') push('errors', 'doc-frame-tree', n, `[${kids}]; Atoms is [Header,Specimen,Footer]`); }
+        if (!trashPage) {
+          // 06-page-setup.md row d: a doc frame's width is on the ladder.
+          if (!DOC_LADDER.includes(Math.round(n.width))) push('errors', 'doc-frame-too-wide', n, `${Math.round(n.width)} is off the ladder ${DOC_LADDER.join(', ')}`);
+          // W1: nothing in a doc frame reaches past its edges (a fixed frame narrower than its Specimen hides the overflow).
+          { const B = box(n); const spill = n.findAll((x) => x.visible && (x.parent === n || (x.parent && x.parent.parent === n) || (x.layoutPositioning === 'ABSOLUTE' && x.type === 'INSTANCE' && !ownerOf(x) && !x.id.startsWith('I')))).find((x) => { const b = box(x); return b && (b.x < B.x - 1 || b.y < B.y - 1 || b.x + b.width > B.x + B.width + 1 || b.y + b.height > B.y + B.height + 1); });
+            if (spill) push('errors', 'doc-frame-spill', spill, `"${spill.name}" reaches past doc frame ${n.name} (${Math.round(n.width)} wide); let the frame hug or wrap the Specimen`); }
+        }
       }
     }
 

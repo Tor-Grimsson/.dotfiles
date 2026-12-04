@@ -3,7 +3,7 @@
 #   _files/<bucket>/{tree.json, tree.full.txt}   raw — for nvim / machine consumers
 #   NN-<provider>-tree.md                         readable — for Obsidian (tree view + json manifest)
 #
-# Grouped by provider: a B2 write refreshes 02-b2-tree.md (website + vault-media); an R2 write
+# Grouped by provider: a B2 write refreshes 02-b2-tree.md (website + vault-media + print-master); an R2 write
 # refreshes 04-r2-tree.md (kol-media). Source of truth = ~/.dotfiles; the docs→vault mirror
 # carries it to Obsidian and other consumers. Read-only on every bucket:
 #   B2 -> rclone lsjson -R      R2 -> the public admin list API (paginated)
@@ -17,7 +17,7 @@
 set -euo pipefail
 
 DOT="${DOT:-$HOME/.dotfiles}"
-DOCS="$DOT/docs/operations/05-cdn-r2b2"
+DOCS="$DOT/docs/operations/systems/cdn"
 OUT_ROOT="$DOCS/_files"
 TODAY="$(date +%F)"
 
@@ -25,13 +25,14 @@ TODAY="$(date +%F)"
 resolve()     { case "$1" in                       # bucket -> "provider|target"
   website)     echo "b2|kolkrabbi:kolkrabbi/website" ;;
   vault-media) echo "b2|kolkrabbi:kol-vault-media" ;;
+  print-master) echo "b2|kolkrabbi:kol-print-master" ;;
   kol-media)   echo "r2|https://media.kolkrabbi.io" ;;
   *) return 1 ;; esac; }
-buckets_of()  { case "$1" in b2) echo "website vault-media" ;; r2) echo "kol-media" ;; *) return 1 ;; esac; }
-provider_of() { case "$1" in website|vault-media) echo b2 ;; kol-media) echo r2 ;; *) return 1 ;; esac; }
+buckets_of()  { case "$1" in b2) echo "website vault-media print-master" ;; r2) echo "kol-media" ;; *) return 1 ;; esac; }
+provider_of() { case "$1" in website|vault-media|print-master) echo b2 ;; kol-media) echo r2 ;; *) return 1 ;; esac; }
 md_of()       { case "$1" in b2) echo "02-b2-tree.md" ;; r2) echo "04-r2-tree.md" ;; *) return 1 ;; esac; }
 for_remote()  { case "$1" in                       # rclone remote (wrapper $REMOTE) -> provider
-  kolkrabbi:kolkrabbi/website*|kolkrabbi:kol-vault-media*) echo b2 ;;
+  kolkrabbi:kolkrabbi/website*|kolkrabbi:kol-vault-media*|kolkrabbi:kol-print-master*) echo b2 ;;
   *) return 1 ;; esac; }
 
 usage() { sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; }

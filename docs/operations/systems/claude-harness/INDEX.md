@@ -48,6 +48,7 @@ This section explains that layer. It is **not** part of the tool catalog (the ot
 | 06 | [[06-claude|Grim — the persona]] | the character `CLAUDE.md` casts — name, personality, how he works, how his output reads |
 | 07 | [[07-output-formats|Output formats]] | the reply skeleton + a gallery of named worked layouts (one-liner / build report / findings / recommendation / staged) — the visual reference for the Report-shape rules |
 | 08 | [[08-grants-and-gates|Grants & gates]] | the three permission windows (`agent-grant` · `config-grant` · `publish-grant`), the gate hooks that read them, the six live hook scripts, and the hook-snapshot trap |
+| 09 | [[09-local-folder|The _local folder]] | the one folder kept out of a repo — four folders, the names, `README.md` and `SORTED.md`, how an old `_tmp/` is sorted into it, the archive ledger, and the `/arc` skill that runs it |
 
 ## Related
 - [[12-ponytail|ponytail]] — the Claude Code plugin catalogued under Dev & Languages (the laziness layer, always-on via a SessionStart hook).

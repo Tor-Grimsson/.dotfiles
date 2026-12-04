@@ -116,7 +116,7 @@ Only when the user asks (`/log-work`) — never as a reflex at task end:
 ### Code Style
 
 - **No over-engineering** — Make only requested changes
-- **Retire unused code** — move it to `_tmp/`, never delete; no backwards-compat hacks
+- **Retire unused code** — move it to `_local/retired/`, never delete; no backwards-compat hacks
 - **Edit over create** — Prefer modifying existing files
 - **Use existing patterns** — Follow established naming and structure
 - **Apply exact values** — When user specifies a concrete number, use it

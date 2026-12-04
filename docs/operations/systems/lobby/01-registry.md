@@ -2,7 +2,7 @@
 title: The four lobbies — paths, flags, and what belongs where
 type: reference
 status: active
-updated: 2026-10-27
+updated: 2026-12-03
 description: The registered lobbies (dotfiles, humpty, kol-website, kol-ds-ui), how a flag name is derived from a path, what belongs in each queue, and how a fifth repo joins.
 tags:
   - project/dotfiles
@@ -17,7 +17,7 @@ related:
 
 `~/.dotfiles/files/folders.md` § `lobby` is the **single catalog**. `clip-drop.sh` parses it at runtime; the skills read it; `bin/lobby` reads it. Nothing hardcodes the list — a hardcoded copy is exactly how `ref-pick` silently lost three cards.
 
-## The sixteen
+## The seventeen
 
 | lobby | path | flag | skill | holds |
 |---|---|---|---|---|
@@ -37,6 +37,9 @@ related:
 | **kol-studio** | `~/dev/projects/kol-studio/lobby` | `--kol-studio` | — | the studio app — résumé treatments + export kit, business data, dashboard, DS consumption |
 | **kol-atlas** | `~/dev/projects/kol-atlas/lobby` | `--kol-atlas` | — | the Atlas Brand Identity workspace — pages, the markdown engine, the quote, DS consumption |
 | **kol-hq** | `~/dev/projects/kol-hq/lobby` | `--kol-hq` | — | the estate overview — cross-repo planning, structure, the repo map |
+| **kol-foundry** | `~/dev/projects/kol-foundry/lobby` | `--kol-foundry` | — | the TG typefaces, proofs and specimens, the foundry tools — kol-kerner, kol-specimen |
+
+**kol-foundry** joined **2026-12-03**, both directions; its three 2026-11-08 kol-ds-ui tickets (`TypeTester`, `IdentityFoundry`, `KolPageShrinksInPageShell`) have receipts under a ledger.
 
 **kol-hq** joined **2026-10-27**, both directions, the day the repo was scaffolded — the estate overview, so cross-repo plans have a queue of their own.
 

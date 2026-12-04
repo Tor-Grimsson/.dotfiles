@@ -59,9 +59,9 @@ The repo tracks **declarations and config**, not the heavy artifacts a tool down
 | `claude/` config + skills | `~/.claude` history / sessions / plugin cache |
 | package manifests (`brewfile-*`) | the installed Homebrew Cellar |
 | env-var *references* (`${GLIF_API_TOKEN}`) | the real secrets in `~/.secrets` (local, `chmod 600`) |
-| — | `_tmp/` (repo root, gitignored) — quarantined/superseded files kept for reference, never tracked |
+| — | `_local/` (repo root, gitignored) — `retired/` holds quarantined/superseded files kept for reference, never tracked. `_tmp/` is its predecessor (until 2026-12-03) and still holds what was retired before |
 
-Rule of thumb: if it reproduces from a tracked declaration (a lock file, a `@plugin` line, a brewfile), it stays untracked. yazi plugins are the deliberate exception — vendored so they arrive with the whole-dir symlink, no fetch step. `_tmp/` is the other direction — things deliberately taken *out* of tracking (a quarantined skill, removed templates) instead of hard-deleted.
+Rule of thumb: if it reproduces from a tracked declaration (a lock file, a `@plugin` line, a brewfile), it stays untracked. yazi plugins are the deliberate exception — vendored so they arrive with the whole-dir symlink, no fetch step. `_local/retired/` is the other direction — things deliberately taken *out* of tracking (a quarantined skill, removed templates) instead of hard-deleted.
 
 **Secrets never land in a tracked file as literals** — only as `${VAR}` references sourced from Bitwarden / `~/.secrets`.
 

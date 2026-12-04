@@ -1548,6 +1548,16 @@
         "process-dark.svg": 31734,
         "process-light.svg": 31733
       },
+      "photoshoot-thg": {
+        "thg-01.jpg": 846316,
+        "thg-02.jpg": 1762011,
+        "thg-03.jpg": 960890,
+        "thg-04.jpg": 863488,
+        "thg-05.jpg": 846680,
+        "thg-06.jpg": 765432,
+        "thg-07.jpg": 1005504,
+        "thg-08.jpg": 1481337
+      },
       "ql-card-studio": {
         ".DS_Store": 6148,
         "ql-card-dark": {
@@ -1912,6 +1922,28 @@
           },
           "master.m3u8": 503
         }
+      },
+      "hl-monitor": {
+        "hls": {
+          "1080p": {
+            "index.m3u8": 410,
+            "segment_*.ts": "[9 segments]"
+          },
+          "360p": {
+            "index.m3u8": 410,
+            "segment_*.ts": "[9 segments]"
+          },
+          "480p": {
+            "index.m3u8": 410,
+            "segment_*.ts": "[9 segments]"
+          },
+          "720p": {
+            "index.m3u8": 410,
+            "segment_*.ts": "[9 segments]"
+          },
+          "master.m3u8": 503
+        },
+        "monitor-still.png": 933515
       },
       "hl-radial": {
         "hls": {

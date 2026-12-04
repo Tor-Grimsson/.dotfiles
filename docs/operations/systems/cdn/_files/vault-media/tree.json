@@ -4823,6 +4823,66 @@
   "lobby": {
     "20260701-172912-photo.jpg": 76752
   },
+  "project": {
+    "kol-chords": {
+      "_assets": {
+        "pasted-image-20260203230839.jpg": 76342,
+        "pasted-image-20260203231007.jpg": 76227
+      }
+    },
+    "kol-devices": {
+      "_assets": {
+        "pasted-image-20260228221001.jpg": 155276
+      }
+    },
+    "kol-kitchen": {
+      "tor-recipes": {
+        "_assets": {
+          "01-dv-cake": {
+            "ballerinu-bollakokur.jpg": 226745,
+            "bananabraud.jpg": 102380,
+            "brunch-bagels-copy.jpg": 182719,
+            "brunch-bagels.jpg": 70007,
+            "grjonagrautur.jpg": 143624,
+            "sukkuladikaka.jpg": 176191,
+            "vofflur.jpg": 79175
+          },
+          "02-dv-thordargledi": {
+            "01-tg.jpg": 49337,
+            "02-tg.jpg": 568296,
+            "03-tg.jpg": 592572,
+            "04-tg.jpg": 645224,
+            "05-tg.jpg": 453435,
+            "06-thordargledi.pdf": 19141445
+          },
+          "03-dv-meals": {
+            "creamy-mush-a.jpg": 199879,
+            "creamy-mush-b.jpg": 256220,
+            "hasselback-potatoes-a.jpg": 168725,
+            "hasselback-potatoes-b.jpg": 322324,
+            "paella.pdf": 50481573,
+            "reverse-sear-a.jpg": 452718,
+            "reverse-sear-b.jpg": 297965,
+            "tomato-mozza-a.jpg": 249878,
+            "tomato-mozza-b.jpg": 478446
+          },
+          "04-dv-bread": {
+            "braud-nr-1.jpg": 91035,
+            "fokkasia.jpg": 95029,
+            "pizzadeig.jpg": 110824,
+            "sourdough-starter-workbook-final.pdf": 4185474,
+            "sur.jpg": 191254,
+            "surdeigsbraud.jpg": 430679
+          },
+          "05-dv-grids": {
+            "grid-01.jpg": 120557,
+            "grid-02.jpg": 42631,
+            "grid-03.jpg": 71740
+          }
+        }
+      }
+    }
+  },
   "sound": {
     "ae-sounds": {
       "01-ae-lp": {
@@ -4834,32 +4894,81 @@
         "06-take-it-home.mp3": 8739122,
         "07-soft-focus.mp3": 19710549,
         "08-fuck-me-up-and-knock-me-down.mp3": 14878957,
-        "09-sorry.mp3": 11067148
+        "09-sorry.mp3": 11067148,
+        "INDEX.md": 3081,
+        "_assets": {
+          "cover.jpg": 719691,
+          "inside.jpg": 642205,
+          "track-01-image.jpg": 404161,
+          "track-01-info.jpg": 560094,
+          "track-02-image.jpg": 400526,
+          "track-02-info.jpg": 582184,
+          "track-03-image.jpg": 394526,
+          "track-03-info.jpg": 538462,
+          "track-04-image.jpg": 875696,
+          "track-04-info.jpg": 596490,
+          "track-05-image.jpg": 930829,
+          "track-05-info.jpg": 582487,
+          "track-06-image.jpg": 771741,
+          "track-06-info.jpg": 530256,
+          "track-07-image.jpg": 445232,
+          "track-07-info.jpg": 557123,
+          "track-08-image.jpg": 1073593,
+          "track-08-info.jpg": 532721
+        },
+        "tracks": {
+          "01-sunday-driver.md": 1751,
+          "02-if-youre-lonely.md": 1907,
+          "03-give-me-up.md": 1559,
+          "04-lets-spin-together.md": 2110,
+          "05-slide-your-waist.md": 1933,
+          "06-take-it-home.md": 1566,
+          "07-soft-focus.md": 1714,
+          "08-fuck-me-up-and-knock-me-down.md": 1658,
+          "09-sorry.md": 758,
+          "INDEX.md": 2834
+        }
       },
       "02-ae-lp-single": {
         "01-strawberry-letter-23-berlin-demo.mp3": 15593536,
-        "02-strawberry-letter-23-orri-drums.mp3": 15623633
+        "02-strawberry-letter-23-orri-drums.mp3": 15623633,
+        "INDEX.md": 1823,
+        "_assets": {
+          "cover.jpg": 230476
+        }
       },
       "03-ae-live-hhus": {
         "01-part-i.mp3": 53853105,
         "02-part-ii.mp3": 54761129,
         "03-part-iii.mp3": 84432054,
         "04-full-set-v02.mp3": 193310405,
-        "04-full-set.mp3": 192808862
+        "04-full-set.mp3": 192808862,
+        "INDEX.md": 2177,
+        "_assets": {
+          "cover.jpg": 253297
+        }
       },
       "04-ae-parametric-audio": {
         "01-swerve.mp3": 9197275,
         "02-no-time-sometimes.mp3": 15795810,
         "03-fast-lane.mp3": 8553613,
         "04-blunt-force-trauma.mp3": 10908838,
-        "05-airlines.mp3": 10734314
+        "05-airlines.mp3": 10734314,
+        "INDEX.md": 2335,
+        "_assets": {
+          "cover.jpg": 537759
+        }
       },
       "05-ae-russian-sounds": {
         "01-strawberry-queen.mp3": 13494291,
         "02-dance.mp3": 12155758,
         "03-i-hate-your-voice.mp3": 12083672,
         "04-half-half.mp3": 12983323,
-        "05-hey-joe.mp3": 20796021
+        "05-hey-joe.mp3": 20796021,
+        "INDEX.md": 2240,
+        "_assets": {
+          "cover.jpg": 351152
+        }
       },
       "06-ae-phasers": {
         "01-phasers-remake-with-2cp-v2-0-sophusion.mp3": 28948166,
@@ -4871,7 +4980,39 @@
         "07-in-n-out-cafe.mp3": 19429125,
         "08-stable-center-stodumidstodin.mp3": 21137543,
         "09-stable-center.mp3": 20467746,
-        "10-snidmati-til-sideldis-v2-0.mp3": 13534864
+        "10-snidmati-til-sideldis-v2-0.mp3": 13534864,
+        "INDEX.md": 3297
+      },
+      "INDEX.md": 1339,
+      "_assets": {
+        "ae-sounds": {
+          "A&E.jpg": 101631,
+          "Boston 2.jpg": 128191,
+          "a&esounds_5piece_2.jpg": 1705561,
+          "a&esounds_5piece_3.jpg": 1351370,
+          "a&esounds_5piece_4.jpg": 1330249,
+          "a&esounds_5piece_5.jpg": 1289521,
+          "a&esounds_press_1.jpg": 1669806,
+          "ae-berlin.jpg": 339453,
+          "boston1.jpg": 107932,
+          "fender record.jpg": 1512163,
+          "gaukurinn.jpg": 393369,
+          "hafnarhu\u0301si\u00f0.jpg": 100799,
+          "hallgrimskirkja.jpg": 110587,
+          "studio-skulagata-02.jpg": 512651,
+          "studio-skulagata-03.jpg": 491497,
+          "studio-syrland-08.jpg": 833139
+        },
+        "ae-steinar": {
+          "01-sunday-driver.jpg": 259917,
+          "02-if-your-lonely.jpg": 265889,
+          "03-give-me-up-fix.jpg": 301591,
+          "04-lets-spin-together-fix.jpg": 552492,
+          "05-slide-your-waist.jpg": 576069,
+          "06-take-it-home-alt-3.jpg": 484869,
+          "07-soft-focus.jpg": 265038,
+          "08-fuck-me-up-fix.jpg": 1059904
+        }
       }
     },
     "konsulat": {
@@ -4883,14 +5024,23 @@
         "05-dobani.mp3": 13959353,
         "06-vp-taf.mp3": 11662669,
         "07-intellij.mp3": 11402489,
-        "08-attention-workers.mp3": 10281323
+        "08-attention-workers.mp3": 10281323,
+        "INDEX.md": 2944,
+        "_assets": {
+          "back.jpg": 142834,
+          "cover.jpg": 124404
+        }
       },
       "02-knlt-teque-etiquette": {
         "01-bonjo.mp3": 16710094,
         "02-deadline.mp3": 9286102,
         "03-jakuu.mp3": 10831503,
         "04-slow-down.mp3": 15728939,
-        "05-teque.mp3": 11685187
+        "05-teque.mp3": 11685187,
+        "INDEX.md": 1929,
+        "_assets": {
+          "cover.jpg": 229625
+        }
       },
       "03-knlt-ormhole": {
         "01-happy-calm-focus.mp3": 18674930,
@@ -4898,7 +5048,11 @@
         "03-andfelagsmidlar.mp3": 10319943,
         "04-ljosvakar.mp3": 13327147,
         "05-whitney-houston-rocket.mp3": 15915361,
-        "06-wormhole-hail-satus-sophusion.mp3": 12904072
+        "06-wormhole-hail-satus-sophusion.mp3": 12904072,
+        "INDEX.md": 2331,
+        "_assets": {
+          "cover.jpg": 172464
+        }
       },
       "04-knlt-vitaminkur": {
         "01-vor-zuruck.mp3": 10815705,
@@ -4906,7 +5060,11 @@
         "03-husvanur.mp3": 9975599,
         "04-kit-kat-klub.mp3": 15493698,
         "05-marathon.mp3": 16971180,
-        "06-ja-ja-ja-ja-ja.mp3": 18067301
+        "06-ja-ja-ja-ja-ja.mp3": 18067301,
+        "INDEX.md": 2145,
+        "_assets": {
+          "cover.jpg": 164698
+        }
       },
       "05-knlt-kolaport": {
         "01-dagga-dagga.mp3": 17396527,
@@ -4916,7 +5074,12 @@
         "05-lifsblomid.mp3": 13952650,
         "06-lifsblomid-ristilmix.mp3": 12746057,
         "07-lifsblomid-daudablomid-remix.mp3": 6287244,
-        "08-lifsblomid-re-edit.mp3": 13105479
+        "08-lifsblomid-re-edit.mp3": 13105479,
+        "INDEX.md": 3029,
+        "_assets": {
+          "back.jpg": 98844,
+          "cover.jpg": 226220
+        }
       },
       "06-knlt-rosir": {
         "01-hollustufjarki.mp3": 13437682,
@@ -4925,7 +5088,11 @@
         "04-langintes.mp3": 19257684,
         "05-ld5a.mp3": 9678056,
         "06-rip-alan-vega.mp3": 7498406,
-        "07-tropi.mp3": 2398259
+        "07-tropi.mp3": 2398259,
+        "INDEX.md": 2235,
+        "_assets": {
+          "cover.jpg": 585229
+        }
       },
       "07-knlt-no7": {
         "01-traznan.mp3": 9946076,
@@ -4933,7 +5100,31 @@
         "03-maera-globb.mp3": 19192382,
         "04-tuplese.mp3": 15605243,
         "05-motorsport.mp3": 17392021,
-        "06-letter-soup.mp3": 15967826
+        "06-letter-soup.mp3": 15967826,
+        "INDEX.md": 2520,
+        "_assets": {
+          "back.jpg": 420185,
+          "cover.jpg": 361570
+        },
+        "video": {
+          "tuplese-mv": {
+            "clare-01.jpg": 1246320,
+            "clare-02.jpg": 451344,
+            "clare-03.jpg": 1354731,
+            "clare-04.jpg": 779426
+          }
+        }
+      },
+      "INDEX.md": 1327,
+      "_assets": {
+        "konsulat-ajt.jpg": 448938,
+        "konsulat-carbon-k.jpg": 182630,
+        "konsulat-carbon-tor.jpg": 166359,
+        "konsulat-gulli-01.jpg": 169893,
+        "konsulat-gulli-02.jpg": 159808,
+        "konsulat-okg.jpg": 262363,
+        "konsulat-orri.jpg": 144675,
+        "konsulat-torg.jpg": 99873
       }
     },
     "rafidn": {
@@ -4943,10 +5134,25 @@
         "03-capex.mp3": 14181214,
         "04-mountain-hike.mp3": 15185374,
         "05-peep-test.mp3": 12101871,
-        "06-computer-rythm.mp3": 41318273
+        "06-computer-rythm.mp3": 41318273,
+        "INDEX.md": 2016,
+        "_assets": {
+          "cover.jpg": 41710
+        }
       },
       "02-rafidn-samt-hress": {
-        "01-godur-samt-hress.mp3": 24412503
+        "01-godur-samt-hress.mp3": 24412503,
+        "INDEX.md": 846
+      },
+      "INDEX.md": 583,
+      "_assets": {
+        "logo": {
+          "rafidn-01.jpg": 27191,
+          "rafidn-02.jpg": 33264,
+          "rafidn-03.jpg": 45806,
+          "rafidn-04.jpg": 12916
+        },
+        "rafidn-05.jpg": 209425
       }
     },
     "two-step-horror": {
@@ -4958,7 +5164,19 @@
         "05-motel-613.mp3": 8823672,
         "06-hrepressed.mp3": 16863118,
         "07-song-for-you.mp3": 13929046,
-        "08-mental-arithmetic.mp3": 15844349
+        "08-mental-arithmetic.mp3": 15844349,
+        "INDEX.md": 2787,
+        "_assets": {
+          "cover.jpg": 62607,
+          "digipak": {
+            "tsh-lrm-cover-02.jpg": 95303,
+            "tsh-lrm-cover-03.jpg": 273177,
+            "tsh-lrm-cover-04.jpg": 144115,
+            "tsh-lrm-cover-06.jpg": 105114,
+            "tsh-lrm-digipak-01.jpg": 174716,
+            "tsh-lrm-digipak-02.jpg": 257333
+          }
+        }
       },
       "02-tsh-bad-sides-rejects": {
         "01-mute.mp3": 13728522,
@@ -4969,7 +5187,12 @@
         "06-di.mp3": 9463357,
         "07-lenience.mp3": 10499894,
         "08-soft-focus.mp3": 17427570,
-        "09-touch.mp3": 12007679
+        "09-touch.mp3": 12007679,
+        "INDEX.md": 2885,
+        "_assets": {
+          "back.jpg": 630464,
+          "cover.jpg": 650512
+        }
       },
       "03-tsh-nyctophilia": {
         "01-somebody-sleeping.mp3": 4982099,
@@ -4980,7 +5203,58 @@
         "06-resonated.mp3": 5686770,
         "07-try-again.mp3": 7000207,
         "08-lullaby.mp3": 6269194,
-        "09-wonder.mp3": 6128966
+        "09-wonder.mp3": 6128966,
+        "INDEX.md": 2807,
+        "_assets": {
+          "back.jpg": 464222,
+          "cover.jpg": 22929
+        }
+      },
+      "INDEX.md": 1207,
+      "_assets": {
+        "tsh1samanhaloDSC05009.jpg": 25988
+      }
+    }
+  },
+  "studio": {
+    "kol-writing": {
+      "poem": {
+        "00-ljod.pdf": 2456742
+      },
+      "stack": {
+        "article-vcap": {
+          "_assets": {
+            "01-vcap-mascot-4-5.jpg": 271853,
+            "02-vcap-mascot-5-3.jpg": 81678,
+            "03-vcap-mascot-5-3.jpg": 283247,
+            "04-vcap-mascot-5-3.jpg": 165178,
+            "05-vcap-mascot-5-3.jpg": 284872,
+            "mascot": {
+              "gemini": {
+                "Gemini_Generated_Image_19ze6519ze6519ze.jpg": 436415,
+                "Gemini_Generated_Image_1d320e1d320e1d32.jpg": 228267,
+                "Gemini_Generated_Image_c8o35rc8o35rc8o3.jpg": 448312,
+                "Gemini_Generated_Image_ma6nj7ma6nj7ma6n.jpg": 400526,
+                "Gemini_Generated_Image_odwqfodwqfodwqfo.jpg": 335886,
+                "Gemini_Generated_Image_unylauunylauunyl.jpg": 438747
+              },
+              "hal": {
+                "476520-HAL_9000-movies-2001_A_Space_Odyssey-1591659904.jpg": 215008,
+                "50128-2001_A_Space_Odyssey-HAL_9000-1773748649.jpg": 63042,
+                "HAL-9000-screengrab-1024x548-1720115492.jpg": 59112,
+                "francisco-ruiz-hal9000-1-1038887708.jpg": 78874,
+                "hal-9000-1920-x-1080-fua8knm1vaet5c86-3248793947.jpg": 75742,
+                "thumb-1920-153869-4002450974.jpg": 65951
+              }
+            },
+            "vcap-ui": {
+              "vcap-01.jpg": 108937,
+              "vcap-02.jpg": 80539,
+              "vcap-03.jpg": 91704,
+              "vcap-04.jpg": 146865
+            }
+          }
+        }
       }
     }
   },

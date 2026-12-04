@@ -16,7 +16,7 @@ Says: **we are talking about kol-ds-ui**, its packages, its two styles, and ever
 | packages (26) | `ls packages/` is the truth. Today: brand · brand-template · chess · component · content · controls · dashboards · deck · design-editor · foundry · framework · growth · hardware · icons · markdown · media-client · notes · print · resume · scrape · search · shell · store · styleguide · theme · workshop — all `@kolkrabbi/*` |
 | two styles | **default** (the original look) and **float** (detached controls, sheets and windows over a scene). Float is mostly `variant="float"` on the default components, plus float-only parts. Map: `docs/documentation/04-compositions/24-float-system.md` + `25-float-spec.md` |
 | component language | atoms → molecules → organisms (+ system packs). Levels and names: `docs/documentation/03-components/00-taxonomy.md`; every component: `01-inventory.md`. Parts are named by their KOL component (`Button`, `Input`, `Dropdown`, `TreeRow`…), never by what an app uses them for (no "Done", "Tool") |
-| Figma library | ❖ library--kol-ds-ui `n48kE2bJtrFjl7wxst30xH`; the float file `879P1yBsBPqpdGI5a5v2Y5`; all file keys in `docs/operations/10-figma/01-file-setup.md`. Figma work follows `/kol-figma` |
+| Figma library | ❖ library--kol-ds-ui `n48kE2bJtrFjl7wxst30xH`; the float file `879P1yBsBPqpdGI5a5v2Y5`; all file keys in `~/.claude/skills/kol-figma/FILE-SETUP.md`. Figma work follows `/kol-figma` |
 | in-repo consumers | `showcase/` · `workbench/` · `apps/*` — the dogfood; they break first |
 | its own docs | `docs/` (kol-docs framework; the vault is the law) · agent state in `.kol/llm-context/` |
 | boot protocol | `LLM_RULES.md` — ARCHITECTURE → AGENT-CONTEXT → latest session log, then STOP and wait |

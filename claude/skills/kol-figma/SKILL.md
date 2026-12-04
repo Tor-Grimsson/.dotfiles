@@ -9,25 +9,58 @@ The code is the only source (kol-ds-ui ARCHITECTURE §2): values flow code → F
 
 ## Laws
 
-`LAW.md` beside this file is the source (one line per rule, his words); this list mirrors it, and `scripts/audit.js` fails on each one (rule name in brackets).
+**The laws are written in one place: `LAW.md` beside this file** (one line per rule, his words). A hook hands it to every Figma call and every kol-figma-agent launch. Never restate a law here, in the agent file or in a brief: point at its number. Icon work has its own rules in `ICONS.md`, same folder, same terms.
 
-1. Clip content ON on every float master and every screen frame [`clip-off`].
-2. A shell's header, body and footer are SLOTS, never frames [`frame-not-slot`].
-3. A repeated part (header, footer, the selected line) is a component instance, never a frame of loose layers [`not-instance-part`].
-4. Every row is a LabeledControl around a bare control; never a text label beside a control [`raw-label`].
-5. Rails are 264 and 360 wide, nothing else; NavRail's 72 collapse is exempt [`rail-width`].
-6. No unnamed `Frame`, no empty frames, no spacer frames; gaps do spacing [`unnamed-frame`, `empty-frame`, `spacer-frame`].
-7. A property with two options is a boolean toggle, never a variant list [`two-value-variant`].
-8. Folded is the open tree with body and footer hidden, never a separate drawing [`folded-tree`].
-9. Chevrons bind the chevron variable (`size/float/chev-*`, 12 at sm and md) [`chevron-size`].
-10. No Tailwind class names as layer names (`min-w-0`, `flex-1` …) [`tailwind-name`].
+**Every KOL Figma rule lives in this folder, and nowhere else** (plan 05, 2026-12-03):
+
+| File | Holds |
+|---|---|
+| `LAW.md` | the numbered laws |
+| `PAGE-SETUP.md` | how every file and page is set up (law 24) |
+| `FILE-SETUP.md` | which Figma file holds what, every file key |
+| `ICONS.md` | his rulings for icon work in the iconset file |
+| `ICON-WORK.md`, `ICON-FORMS.md` | the iconset file's pages, and how an icon is built: part, form, base, build output, category |
+| `scripts/` | `audit.js`, `invalid-assets.js`, `nesting-check.js`, `one-source.sh` |
+
+Background, not law: kol-ds-ui `docs/documentation/06-research/05-figma-file-setup.md` (what other design systems do). Still in kol-ds-ui because they are about that repo: `docs/operations/10-figma/04-icon-export.md` (the export into `packages/icons`) and `02-issues.md` (his parked questions).
+
+Which check in `scripts/audit.js` fails on which law:
+
+| Law | Audit rule |
+|---|---|
+| 1 | not checked |
+| 2 | `not-instance-part` |
+| 3 | `frame-not-slot` |
+| 4 | `clip-off`, `clip-off-sheet`, `clip-cuts-shadow` |
+| 5 | `raw-label` |
+| 6 | `rail-width` |
+| 7 | `two-value-variant` |
+| 8 | `folded-tree` |
+| 9 | `chevron-size` |
+| 10 | `unnamed-frame`, `empty-frame`, `spacer-frame`, `tailwind-name` |
+| 11 | not checked |
+| 12 | not checked |
+| 13 | not checked |
+| 14 | `instance-unlinked` |
+| 15 | `sheet-wrapper`, `sheet-background` |
+| 16 | `row-selected-filled`, `list-no-gap`, `list-two-lit` |
+| 17 | not checked |
+| 18 | `instance-renamed` |
+| 19 | `loose-text-in-section` |
+| 20 | not checked |
+| 21 | not checked |
+| 22 | not checked |
+| 23 | `local-util-copy` |
+| 24 | `doc-frame-tree`, `doc-frame-spill`, `doc-frame-too-wide`, `doc-no-labels`, `doc-grid-column`, `doc-annotation-in-layout`, `doc-raw-colour`, `section-style`, `section-position`, `section-gap`, `outside-section`, `doc-frame-gap`, `set-gap` |
+
+The audit's other checks guard the canvas and the publish dialog, not a numbered law: `collapse-v`, `fractional-position`, `glyph-stretched`, `label-on-frame`, `master-off-master-page`, `missing-root`, `no-description`, `property-duplicate`, `sample-text`, `section-overlap`, `text-clipped`, `text-unstyled`, `unused-property`, `variant-duplicate`, `variant-keys`, `variant-stacked`.
 
 ## 0. Before the first call
 
 | What | How |
 |---|---|
 | Figma skills | load `figma:figma-use` (+ `figma:figma-generate-library` for components/variables) before the first `use_figma`; pass `skillNames` on every call |
-| The estate | read `docs/operations/10-figma/01-file-setup.md` (kol-ds-ui) FIRST — every file in the folder, its key, what it holds; then the target file's page list (`get_metadata` with no node). Never answer "partly" about what exists |
+| The estate | read `FILE-SETUP.md` beside this file FIRST — every file in the folder, its key, what it holds; then the target file's page list (`get_metadata` with no node). Never answer "partly" about what exists |
 | Session | `create_session` once with the file key; its UUID on every Figma call |
 | The plan | the plan the brief names (`.kol/llm-context/plan-*.md`); read its W whole |
 | Journal | the playbook the brief names — one entry per finished item, real `date` time |
@@ -54,7 +87,7 @@ The code is the only source (kol-ds-ui ARCHITECTURE §2): values flow code → F
 | `---` then | _trash (1544:1773) | retired, `_`-prefixed |
 | (other file) | `❖ library--util` (l0tvnukIzRz2TzVCfmJhav) | **the utility library** (his ruling 2026-11-18: "from now on we use this file for utility"): doc-frame parts (Header, Footer, Annotation, Track), keyline guides. Published and switched on in every file of the org. The library's old `_util` page (1138:87) was cut out into it. Every KOL Figma file takes its doc furniture from here: never a local `_util` page, never a local copy of a doc part |
 
-Dividers are pages named `---`. Screens never live here — they live in the family files (docs/operations/10-figma/01-file-setup.md).
+Dividers are pages named `---`. Screens never live here — they live in the family files (`FILE-SETUP.md`).
 
 - Variables: `color` (Light · Dark, ladders resolved — an alias can't change alpha) · `primitives` · `opacity` · `spacing` · `radius` · `size` (incl. `bp/*`) · `type` (`font/*`; Right Grotesk · Schibsted modes) · `breakpoint` (Phone · Tablet · Desktop) · `ui-font` · `tone/border` (the transparent 1px every control draws) · `glass/dark` · `glass/light` · `float/well`. Styles: text `mono/ helper/ sans/ prose/ doc/ card/ table/ float/`, effects `shadow/*` · `glass/*-s|m`.
 - **Masters live ONLY on Atoms, Molecules, Organisms, Modules, Utilities, Iconset (and styles/variables on Foundations).** Tier = the code tier in `docs/documentation/03-components/01-inventory.md`; app parts by size. Each tier page: one SECTION per family, laid out per the Master-page layout law (§5). Placeholders go to Not yet drawn, never onto a tier page. Every other page holds linked instances — never a loose copy, never a detached instance, never a component.
@@ -76,11 +109,11 @@ Dividers are pages named `---`. Screens never live here — they live in the fam
 - **A screen is an instance of its layout master** — AppShell, AppStudio, ShellLayout, PageShell, SiteLayout, WebsiteLayout, FloatLayout… — with the page's content placed in the **slots**. Chrome (nav Rail, top bar, inspector, footer) is never placed by hand.
 - **A layout with no master yet gets its slotted master FIRST**, on ↳ Modules, measured from the code: one slot per region, every Rail state as a variant, a phone variant. Then the screens.
 - **An app is drawn whole**: one screen per route, its index/home pages included, in its section on ↳ Apps.
-- Screen content is measured against the live route at the frame size (1600 × 1080 unless the brief says else): key boxes within ±4 px — positions come from the DOM, never from a screenshot.
+- Screen content is measured against the live route at the frame size (1440 × 900, LAW 20): key boxes within ±4 px — positions come from the DOM, never from a screenshot.
 - A view that is bare in code (full screen, own chrome) is a screen built from its parts' instances, still no loose copies.
 - **A screen with a source design frame (an exploration he handed over) answers to THAT frame** — code and Figma both. It closes on a side-by-side: the source frame, the live route, the Figma screen, at the same size (2026-11-04: *"not when I spoonfed you the views you should have done"*).
 - **Never repeat master sample text on a screen.** Every row, card and label carries the app's real content; a master without a text property for it gets one first.
-- **A page is screened at its full height** (1600 × its live scrollHeight), never cropped to 1080; each overlay state is its own screen. A multi-page app gets one screen per route/tab.
+- **A screen is one viewport** (LAW 20): content past the fold scrolls inside the clipped frame, the frame never grows. Each overlay state is its own screen. A multi-page app gets one screen per route/tab.
 - **Only views go in an app's section** — an app's own index pages (home lists, group pages) are not screens unless the brief names them.
 - **Set tiles follow their sibling set tiles** on ↳ Sets — the set as the showcase mounts it, never a random sample per family.
 
@@ -94,7 +127,7 @@ Dividers are pages named `---`. Screens never live here — they live in the fam
 
 - Pages: `Cover` · `---` divider (a page named `---`) · `➤　Chapter` · `　　↳　page` (U+3000: two before ↳, one after; one after ➤). Utility pages (`_source`, `_trash`) after a divider, no arrow.
 - **Every canvas is #1E1E1E**, new pages included.
-- **Dark first.** Every screen and section is set to the Dark mode of `color`; a light frame exists only as a named light state beside its dark twin. Captures are taken dark. 2026-11-05: *"everything is set in light mode. we ar dark mode first."*
+- **Dark first.** Dark is set once, on the page, never on a section or a screen (`PAGE-SETUP.md` row a); a light frame exists only as a named light state beside its dark twin. Captures are taken dark. 2026-11-05: *"everything is set in light mode. we ar dark mode first."*
 - **A Cover is the library-util `Cover`, never a drawing of mine.** The `Cover` page holds one instance of the `Cover` set from `❖ library--util` with its `type`, `title`, `subtitle` and `date` filled in, set as the file's thumbnail (§ 5a). No agent designs, restyles or replaces a cover beyond that instance. Was "Covers are his, leave the page empty" (2026-11-04, an agent's cover cost him a redo: *"all for super bad Cover"*); changed 2026-11-21 once the `Cover` component existed, after an empty Cover page was handed over: *"I just see you didnt even put in thumbnail cover ?"*
 - **Few pages, things seen together.** An instance file puts related families on one page in numbered sections, not a page each; split a page only when it would pass ~10 sections. *"13 pages … really??? its often better to see things together."*
 - **Numbered or indexed.** Instance-file pages carry their sequence in the name (`01　Controls`), or the file opens on a contents page whose numbered titles link to each page. Never make him count pages.
@@ -102,26 +135,7 @@ Dividers are pages named `---`. Screens never live here — they live in the fam
 - **File names:** `❖` marks a published library and nothing else (`❖ library--kol-ds-ui`). Every other file is `<what>--<repo>` with no mark (`float--kol-ds-ui`). User, 2026-11-04.
 - Retiring: move to `_trash` AND prefix the name `_` (or `.`) in the same call, or it still publishes. A page can be removed by script (`page.remove()` after switching to another page; verified 2026-11-04) — only on his word.
 
-- **Master-page layout (his ruling 2026-11-07):** family SECTIONS sit side by side left → right on the page (top-aligned, 200 apart, from 0,0); INSIDE a section the doc frames stack DOWN (80 pad, 200 apart). One family section holds doc frames directly — never a section per component. No _Section label, no In use unless the composition isn't obvious (layouts, Rails).
-- **The doc frame (his rule 2026-11-21, reference library--atlas `763:3176`; FigmaDocFrameRule).** Every doc frame is this tree and nothing else:
-
-  ```
-  <doc frame>   vertical, hug / hug (min width 1600 in the KOL library), counter axis centred, fill surface/primary, clip on
-    Header      library-util instance, fills the width (breadcrumb, name, one line, one showcase link)
-    Wrapper     vertical, padding 24 all round, hug / hug, no fill, no stroke: it only gives air
-      Specimen  vertical, gap 40, hug / hug
-        <masters>
-        Annotation  library-util instance, ignore auto layout ON, constraints centre / top, centred on the masters' layer at y 0
-    Footer      library-util instance, fills the width
-  ```
-
-  1. **One layer holds the masters, never two.** A component with variants: the component SET is that layer, with padding 64 all round, gap 64, fill `doc/section`, dashed stroke `doc/annotation` (1, centre, dash 10 / 5, radius 4), clip on; Specimen has no padding and no fill. Several separate components: there is no set, so **Specimen** carries padding 64, the gap, the fill and the dashed stroke instead.
-  2. **The annotation floats.** Its master is 64 tall with 16 on top, exactly the masters' layer's top padding, so the bubble sits 16 under the header and the connector ends on the first master. It takes no space in the layout.
-  3. **No `Grid`, no `Column`** layer, ever: they wrap masters into rows or stack one label on one master and do nothing.
-  4. **Nothing shows as hex.** Every doc colour is a variable in a small `doc` collection hidden from publishing (`doc/annotation`, `doc/section`, and in library-util the keyline colours), one per colour, never one per role.
-  5. **Sections** take `doc/section` as their fill and carry no stroke.
-
-  The audit fails `doc-grid-column`, `doc-annotation-in-layout` and `doc-raw-colour`. This replaces "Specimen (labels in auto-layout)" (2026-11-28).
+- **Page setup, doc frames, sections, labels, doc colours: ONE SOURCE — `PAGE-SETUP.md` beside this file.** Read it before any Figma write and follow it whole (the Template page of library--util copied whole). Do not restate it here or anywhere. The audit enforces it: `doc-frame-tree`, `section-style`, `set-gap`, `doc-frame-too-wide`, `doc-no-labels`, plus `doc-grid-column`, `doc-annotation-in-layout`, `doc-raw-colour`, `unused-property`.
 
 ## 5a. Setting up or tidying a file — the checklist
 
@@ -134,7 +148,7 @@ Run this whole list whenever a KOL Figma file is created, filled for the first t
 | 3 | **Few pages.** What he reviews together sits on one page as sections side by side; never a page per set or per category. Ask "would he have to open two pages to review one thing?" | count pages against sections |
 | 4 | **Cover**: one instance of library-util `Cover` (key `8cbf3798e60a5f8f0f474ab6f36762c603d8e4b4`; `type` Library, Project, Collection, Archive, Template or Assets; `title`, `subtitle` = the file name, `date` today), placed inside a plain 1920 by 1080 frame named `Cover` at 0, 0 (Figma offers "Set as thumbnail" on a frame, not on an instance). **Setting the thumbnail is his click**: the connection refuses `setFileThumbnailNodeAsync`, and he said "ill just set it just place it" (2026-11-21). Place it and say it is ready to set | the frame holds the instance |
 | 5 | **Doc parts come from library-util** (`l0tvnukIzRz2TzVCfmJhav`): `Header` `fd888f7af9317916e6fa754086c9762c3b40a85b`, `Footer` `004b1991d923a5c4aed32cd2019b89ba9ef7aee9`, `Annotation` `c97fb2f4432119130cd005d37b5ec38722562c70`, `KeylineGuide` `827177184bc7a2c38d51a0e32066ff3c30042ba8`, plus `Section label`, `Track`, the row and card parts. No `_util` or `_parts` page, no local copy. A part library-util lacks is plain layers (a text label is a text layer), never a local component, and is named to him | 0 local components named like a util part outside `_trash` |
-| 6 | **Library-util parts read on a dark ground**: the section or frame holding them is set to the `theme` collection's Dark mode, or their text is dark on dark | look at one header |
+| 6 | **Library-util parts read on a dark ground**: the page is set to Dark (`PAGE-SETUP.md` row a, never a section or frame), or their text is dark on dark | look at one header |
 | 7 | **Every canvas #1E1E1E** | `page.backgrounds` on every page |
 | 8 | **Variables as a system**: one collection per thing that switches (size, corner set …), named for what it holds, modes for the values. Never a loose variable added one at a time, never a variable with no use (a color the export bakes anyway) | list collections, modes and variables |
 | 9 | **Real size.** Everything laid out at the size it is used (icons at 24 or 12). An enlarged copy for my own look is temporary and removed in the same step; he is never pointed at one | 0 `_tmp` nodes left |
@@ -156,8 +170,9 @@ Run this whole list whenever a KOL Figma file is created, filled for the first t
 
 ## 7. How work closes
 
-1. **Run `scripts/audit.js`** (this skill's folder) as one read-only `use_figma` per page, `ROOT_IDS` = every section, frame and set you touched. It checks overlaps, spills, labels on frames, section overlaps, duplicate/stacked/mis-keyed variants, duplicate property names, masters off master pages, unlinked instances, stretched glyphs, sample text, raw colours, unstyled and clipped text, clip off on a float master or screen frame, and every rule in **Laws** above. **Any `errors` entry blocks the report**: fix it, re-run on the fixed roots, report the clean run. Warnings go in the report as counts. The script can't see everything — the brief's own checks still apply: every part the brief names present, every fill compared to the live computed colour in both modes, outside strokes never clipped, selectors are real control instances.
+1. **Run `scripts/audit.js`** (this skill's folder) as one read-only `use_figma` per page, `ROOT_IDS` = every section, frame and set you touched. **After anything was pasted or moved onto a page, by you or by him, `ROOT_IDS` is the page id itself**: only a whole-page run checks where sections sit (`section-position`, `section-gap`, `outside-section`), and a paste is touched by no agent, so nothing else would ever look at it. It checks overlaps, spills, labels on frames, section overlaps, duplicate/stacked/mis-keyed variants, duplicate property names, masters off master pages, unlinked instances, stretched glyphs, sample text, raw colours, unstyled and clipped text, clip off on a float master or screen frame, and every rule in **Laws** above. **Any `errors` entry blocks the report**: fix it, re-run on the fixed roots, report the clean run. Warnings go in the report as counts. The script can't see everything — the brief's own checks still apply: every part the brief names present, every fill compared to the live computed colour in both modes, outside strokes never clipped, selectors are real control instances.
    **Then run `scripts/invalid-assets.js`** (one read-only `use_figma`, whole file) — the publish dialog's INVALID ASSETS: unused component properties and corrupt layer/variant names. Both counts must be 0 (trash `_` components included); bind an unused property to the layer the code carries it on, else delete it (2026-11-07: 40 invalid assets blocked a publish).
    **Then run `scripts/nesting-check.js`** (one read-only `use_figma` per master page, `PAGE_ID` set) — the nesting check BY KEY: a layer named after a KOL master (or `Master/variant`) passes only as that master or an INSTANCE whose main component (or its set) is it; a frame, group or other instance carrying the name is a fake. An icon name on an IconLoader instance and `X` on a sibling master `X <qualifier>` (Input → Input float) pass. `fakeCount` must be 0 on every page you touched; a name match is never proof (issue 99, 2026-11-07).
-2. **Look at it legibly**: one screenshot per changed frame or component set (never a whole page or a 7000px section — a thumbnail hides every defect), at a scale where text reads, light and dark, to `_tmp/<date>-<what>/figma/`. Compare each against its source (the code's render or his source frame) and name what differs. One screenshot after a fix; no loops.
+   **After any edit to this folder or the agent file, run `scripts/one-source.sh`** (plain shell, no Figma): it fails when a law or an icon rule is restated outside `LAW.md` / `ICONS.md`, or when a rule is pointed at in another repo.
+2. **Look at it legibly**: one screenshot per changed frame or component set (never a whole page or a 7000px section — a thumbnail hides every defect), at a scale where text reads, light and dark, to `_local/tmp/NNN-<what>/figma/`. Compare each against its source (the code's render or his source frame) and name what differs. One screenshot after a fix; no loops.
 3. Journal one entry; report under 10 lines — built (ids), the audit result (clean + warning counts), what the screenshots showed, skipped and why, calls for his review.

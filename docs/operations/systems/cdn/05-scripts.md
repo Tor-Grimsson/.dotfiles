@@ -30,7 +30,7 @@ related:
 Lives in `~/.dotfiles/bin` (on PATH). Read-only on every bucket.
 
 ```sh
-bucket-tree.sh b2                # snapshot a provider (both B2 buckets) → 02-b2-tree.md
+bucket-tree.sh b2                # snapshot a provider (all B2 buckets) → 02-b2-tree.md
 bucket-tree.sh website           # snapshot one bucket (still renders its provider's md)
 bucket-tree.sh all               # every bucket, both provider docs
 bucket-tree.sh --for-remote "$REMOTE"   # rclone remote → provider (the hook's entry point)

@@ -26,7 +26,7 @@ what, macOS Dock, the round protocol, rejections, precedents — read it before 
    is the app's full name its own wordmark, with the icon as its reduction (Monitor: MONITOR → MON)? If yes, the
    share image and the boot loader use the word, set as real type (the font's own widths and kerning, never
    per-letter columns), and only the small sizes use the mark.
-2. **Draw** in `<repo>/_tmp/<date>-app-icon-proposals/make.cjs` with `bin/lettering.cjs`
+2. **Draw** in `<repo>/_local/tmp/NNN-app-icon-proposals/make.cjs` with `bin/lettering.cjs`
    (fonts `~/Library/Fonts/PPRightGrotesk-*.otf`; opentype.js borrowed from a sibling). Mirror's
    `make.cjs` is the reference generator (`kol-mirror/_tmp/2026-10-14-app-icon-proposals/`). Five or six rows.
 3. **Build** `node ~/.claude/skills/app-icon/bin/propose.cjs spec.json .` → `preview.html`,
@@ -36,7 +36,7 @@ what, macOS Dock, the round protocol, rejections, precedents — read it before 
 4. **Verify** every new row rendered, then publish (`<App> App Icon`; a redo = the same url).
 5. **Wait** for the pick — by row name.
 6. **Land** in the app:
-   - `public/touch-icons/apple-touch-icon-dark.svg` = the picked tile; the old one to `_tmp/<date>-app-icon-before/`.
+   - `public/touch-icons/apple-touch-icon-dark.svg` = the picked tile; the old one to `_local/retired/NNN-app-icon-before/`.
    - Favicon = the glyph + the scheme `<style>`.
    - `scripts/generate-icons.mjs` (copy Mirror's, sharp devDependency, `pnpm icons`) → 180 / 192 / 512 / maskable 512 / OG.
    - `manifest.webmanifest` and the head tags as in `kol-fxr/.kol/llm-plan/11` + `25`.

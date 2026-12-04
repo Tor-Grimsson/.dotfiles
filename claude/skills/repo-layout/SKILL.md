@@ -1,6 +1,6 @@
 ---
 name: repo-layout
-description: Put THIS repo's hand-rolled layout on the KOL frame the user names — `/repo-layout site` (SiteLayout from kol-framework) or `/repo-layout app` (AppShell from kol-shell). The user always picks; a bare call asks, never infers. The local layout, its rail fork and its CSS retire to `_tmp/`. Hub and Studio are not layouts (they are a layout plus a preset set) and are out of scope. Use on /repo-layout, or when the user says to normalise a repo's layout onto the shipped frame.
+description: Put THIS repo's hand-rolled layout on the KOL frame the user names — `/repo-layout site` (SiteLayout from kol-framework) or `/repo-layout app` (AppShell from kol-shell). The user always picks; a bare call asks, never infers. The local layout, its rail fork and its CSS retire to `_local/retired/`. Hub and Studio are not layouts (they are a layout plus a preset set) and are out of scope. Use on /repo-layout, or when the user says to normalise a repo's layout onto the shipped frame.
 ---
 
 # repo-layout — the repo's layout onto the shipped frame
@@ -43,19 +43,19 @@ Run `/scan`. Anything behind → `/bump`. The frame needs the package versions t
 - Rebuild the nav tree in the frame's shape from the old one's labels and routes. Never rename a label.
 - Everything the frame now owns leaves: the local layout, the rail fork, scroll spy, hamburger, backdrop, width and collapse rules, and their CSS.
 
-## 5. What leaves goes to `_tmp/`
+## 5. What leaves goes to `_local/retired/`
 
-Move — never `rm` — each retired file to `_tmp/<YYYY-MM-DD>-<site|app>-frame/`. Check `.gitignore` carries `_tmp/` first and add it if missing. Grep that nothing still imports a moved file.
+Move — never `rm` — each retired file to `_local/retired/NNN-<site|app>-frame/` (next number up). Check `.gitignore` carries `_local/` first and add it if missing. Grep that nothing still imports a moved file.
 
 ## 6. Verify
 
-Walk it at 1440 and 390 with Playwright, against the playbook's verification section. Use his dev server if it is up. If not, start one for the walk, note its PID, and kill exactly that PID when done. Screenshots go in `_tmp/`.
+Walk it at 1440 and 390 with Playwright, against the playbook's verification section. Use his dev server if it is up. If not, start one for the walk, note its PID, and kill exactly that PID when done. Screenshots go in `_local/tmp/`.
 
 ## Report
 
 ```
 frame: SiteLayout (kol-framework 0.53.0)
-moved: src/BrandLayout.jsx, src/SideNav.jsx, src/brand-layout.css → _tmp/2026-10-24-site-frame/
+moved: src/BrandLayout.jsx, src/SideNav.jsx, src/brand-layout.css → _local/retired/004-site-frame/
 walk: 1440 ✓ · 390 ✓ · console clean
 ```
 

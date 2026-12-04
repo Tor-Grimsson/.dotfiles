@@ -109,7 +109,7 @@ The theme references brand fonts at absolute `/fonts/…`; packages don't bundle
 
 - `src/App.jsx` — minimal: an `<h1>` of `PROJECT_NAME` and one KOL `Button` (kol-component), laid out with Tailwind utilities. It exists to prove the wiring renders, not to be the app.
 - `src/main.jsx` — renders `<App />`. No router.
-- `src/App.css` → retire to `_tmp/<date>-scaffold/` (gitignore `_tmp/` first).
+- `src/App.css` → retire to `_local/retired/NNN-scaffold/` (gitignore `_local/` first).
 
 ### 7b. Sidebar shell — only when asked in step 1
 

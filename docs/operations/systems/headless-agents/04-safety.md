@@ -30,7 +30,7 @@ An unattended run may write to:
 
 | allowed | why |
 |---|---|
-| `_tmp/` in the repo | gitignored, disposable by design |
+| `_local/tmp/` in the repo | gitignored, disposable by design |
 | `~/_inbox/` and its subfolders | already the staging area |
 | a dotfile sidecar next to its input (`.triage.md`, `.result.md`) | reviewable, deletable, obvious |
 

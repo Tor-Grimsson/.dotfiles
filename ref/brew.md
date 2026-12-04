@@ -203,7 +203,6 @@ GENERATED from `brewfile-cli` and `brewfile-gui` on read: edit those, never this
 
 | tool | from | does |
 |---|---|---|
-| font-meslo-lg-nerd-font | cask | Nerd Font (terminal/powerline glyphs) |
 | font-meslo-for-powerlevel10k | cask | MesloLGS NF — the exact font iTerm profile + p10k reference |
 | fontgoggles | cask | Font viewer for many font formats |
 

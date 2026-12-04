@@ -5,6 +5,8 @@ LAW="$HOME/.claude/skills/kol-figma/LAW.md"
 [ -f "$LAW" ] || exit 0
 input=$(cat)
 tool=$(printf '%s' "$input" | jq -r '.tool_name // ""')
+# the registration matches "Agent" anywhere in a tool name (ListAgents too), so say exactly which tools get the law
+case "$tool" in mcp__plugin_figma_figma__*|Agent) ;; *) exit 0 ;; esac
 if [ "$tool" = "Agent" ]; then
   sub=$(printf '%s' "$input" | jq -r '.tool_input.subagent_type // ""')
   [ "$sub" = "kol-figma-agent" ] || exit 0

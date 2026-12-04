@@ -1,6 +1,6 @@
 ---
 
-> **Archived 2026-07-11** — config moved to `_archive/sketchybar/` (kept for reference: the pure-shell widget data logic, the power popup, the accent palette). The live bar is now [[07-ubersicht|Übersicht + simple-bar]].
+> **Archived 2026-07-11** — config moved to `_local/retired/015-archive-sketchybar/sketchybar/` (kept for reference: the pure-shell widget data logic, the power popup, the accent palette). The live bar is now [[07-ubersicht|Übersicht + simple-bar]].
 title: SketchyBar
 type: reference
 status: superseded

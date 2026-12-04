@@ -186,7 +186,7 @@ All three omitted from the Brewfile on purpose.
 | orbstack | Docker / Linux VMs |
 | termius | SSH client |
 | bitwarden | Password manager (desktop) |
-| font-meslo-lg-nerd-font, fontgoggles | Font + font viewer |
+| font-meslo-for-powerlevel10k, fontgoggles | Font + font viewer |
 
 > **MBP casks folded in 2026-06-04.** Captured `brew list --cask` from the MBP and added the three it had that the iMac didn't: `visual-studio-code`, `keycastr`, `openscreen` (via `tap "siddharthvaddem/openscreen"`). Cask sets are now reconciled across both machines.
 

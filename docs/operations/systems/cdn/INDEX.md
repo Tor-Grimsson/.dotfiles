@@ -29,6 +29,7 @@ browsable without hitting the bucket. `~/.dotfiles` is the **source of truth**; 
 |----------|--------|----------|-----------|------|
 | **B2** | `website` | `kolkrabbi:kolkrabbi/website` | [`bucket`](../../claude/packages/kol-cdn/kol-bucket-b2/kol-bucket-b2) | [[01-b2|01-b2]] · [[02-b2-tree|tree]] |
 | **B2** | `vault-media` | `kolkrabbi:kol-vault-media` | `bucket` (env override) | [[01-b2|01-b2]] · [[02-b2-tree|tree]] |
+| **B2** | `print-master` | `kolkrabbi:kol-print-master` | `bucket` (env override) | [[01-b2|01-b2]] · [[02-b2-tree|tree]] |
 | **R2** | `kol-media` | `media.kolkrabbi.io` | [`bucket-r2`](../../claude/packages/kol-cdn/kol-bucket-r2/kol-bucket-r2) | [[03-r2|03-r2]] · [[04-r2-tree|tree]] |
 
 ## Docs
@@ -36,7 +37,7 @@ browsable without hitting the bucket. `~/.dotfiles` is the **source of truth**; 
 | # | Doc | What |
 |---|-----|------|
 | 01 | [[01-b2|B2 buckets]] | Backblaze — the two buckets, locations, how to use, consumers, skill |
-| 02 | [[02-b2-tree|B2 bucket tree]] | **generated** — readable tree view for `website` + `vault-media` |
+| 02 | [[02-b2-tree|B2 bucket tree]] | **generated** — readable tree view for `website` + `vault-media` + `print-master` |
 | 03 | [[03-r2|R2 bucket]] | Cloudflare — `kol-media`, locations, how to use, consumers, skill |
 | 04 | [[04-r2-tree|R2 bucket tree]] | **generated** — readable tree view for `kol-media` |
 | 05 | [[05-scripts|Scripts & services]] | `bucket-tree`, the post-write hook, `bucket-drift` |

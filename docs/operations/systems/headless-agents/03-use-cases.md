@@ -77,7 +77,7 @@ Not file-triggered — a timer. The estate drifts: dead nav targets, stale ref c
 | | |
 |---|---|
 | trigger | launchd `StartInterval` (nightly) |
-| prompt | *"Run `repo-map.sh` and `lobby --counts`. Check every path named in `ref/*.md` still exists. Write findings to `_tmp/drift-<date>.md`. Report only — change nothing."* |
+| prompt | *"Run `repo-map.sh` and `lobby --counts`. Check every path named in `ref/*.md` still exists. Write findings to `_local/tmp/drift-<date>.md`. Report only — change nothing."* |
 | tools | `Read, Grep, Glob, Bash(repo-map.sh:*), Bash(lobby:*), Write` |
 | output | a dated drift report |
 | failure mode | a noisy report nobody reads — keep it empty-when-clean |
@@ -91,7 +91,7 @@ Not file-triggered — a timer. The estate drifts: dead nav targets, stale ref c
 | | |
 |---|---|
 | trigger | `WatchPaths` on `aerospace/aerospace.toml`, `tmux/.tmux.conf`, `ghostty/config` |
-| prompt | *"`$f` changed. Validate it (`aerospace reload-config --dry-run` / `tmux -f … -C`). If it fails, write the error to `_tmp/config-error.md` and notify."* |
+| prompt | *"`$f` changed. Validate it (`aerospace reload-config --dry-run` / `tmux -f … -C`). If it fails, write the error to `_local/tmp/config-error.md` and notify."* |
 | tools | `Read, Bash(aerospace:*)` |
 | output | silence on success, a file + notification on failure |
 | failure mode | **the loop.** If the job writes anywhere it watches, it re-triggers itself forever. Output must live outside the watched paths |
@@ -104,5 +104,5 @@ Not file-triggered — a timer. The estate drifts: dead nav targets, stale ref c
 
 - No commits, no pushes, no branch changes — `git` is user-owned, and that doesn't relax because nobody's watching.
 - No installs, no `brew`, no `bootstrap.sh`.
-- No edits to tracked source. Outputs go to `_tmp/`, `~/_inbox/`, or a `.triage.md` — places where a wrong answer costs a `rm`.
+- No edits to tracked source. Outputs go to `_local/tmp/`, `~/_inbox/`, or a `.triage.md` — places where a wrong answer costs a `rm`.
 - No renaming or moving of the user's files.

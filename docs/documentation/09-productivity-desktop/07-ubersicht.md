@@ -21,7 +21,7 @@ related:
 
 ## Purpose
 
-One engine, two jobs: **[Übersicht](https://github.com/felixhageloh/uebersicht)** renders JSX widgets onto the desktop (a WebView layer between wallpaper and windows), **[simple-bar](https://github.com/Jean-Tinland/simple-bar)** is the menu bar built on it — AeroSpace-aware, made of predefined blocks, the look from our reference shots (`_tmp/kol-terminality-refs/13–16`). Replaces SketchyBar (archived → `_archive/sketchybar`, mine its `plugins/*.sh` for data logic).
+One engine, two jobs: **[Übersicht](https://github.com/felixhageloh/uebersicht)** renders JSX widgets onto the desktop (a WebView layer between wallpaper and windows), **[simple-bar](https://github.com/Jean-Tinland/simple-bar)** is the menu bar built on it — AeroSpace-aware, made of predefined blocks, the look from our reference shots (`_tmp/kol-terminality-refs/13–16`). Replaces SketchyBar (archived → `_local/retired/015-archive-sketchybar/sketchybar`, mine its `plugins/*.sh` for data logic).
 
 ## In-point (install chain)
 

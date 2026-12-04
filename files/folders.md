@@ -94,6 +94,7 @@ spec: docs/operations/systems/lobby/ · card: `ref-lobby`
 | ~/dev/projects/kol-studio/lobby           | kol-studio: résumé, business, dashboard     |
 | ~/dev/projects/kol-atlas/lobby            | kol-atlas: Atlas workspace, quote, DS use   |
 | ~/dev/projects/kol-hq/lobby               | kol-hq: estate planning, structure, repo map |
+| ~/dev/projects/kol-foundry/lobby          | kol-foundry: typefaces, proofs, foundry tools |
 | ~/.dotfiles/lobby                         | dotfiles: tooling + config issues           |
 
 ## config — dotfiles bin ref docs scripts

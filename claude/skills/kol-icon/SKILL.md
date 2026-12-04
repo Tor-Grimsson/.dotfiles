@@ -17,7 +17,7 @@ The user may name the batch and the icon names. Otherwise use the source names, 
 
 ## Output
 
-- `<repo>/_tmp/icons/<YYYY-MM-DD>-<batch>/`: one cleaned `<name>.svg` per icon, plus `report.md` (one line per icon: name, flags). Gitignore `_tmp/` first if the repo does not already.
+- `<repo>/_local/tmp/NNN-icons-<batch>/`: one cleaned `<name>.svg` per icon, plus `report.md` (one line per icon: name, flags). Gitignore `_local/` first if the repo does not already.
 - A **review artifact**: every icon on the 24 grid with the keyline square and circle overlaid, at 24 and 96 px, light and dark, flags shown under each. Where the icon came from a reference, show the reference beside it.
   **Built with the app-icon builder, never drawn by hand** (his ruling 2026-10-30, the lock pair: *"find /app-icon skill, use that artifact instead"*, then *"save the artifact for icons in DS skill"*): write a spec like `example-spec.json` in this folder — `"glyphs": true`, candidates as absolute paths to the set's SVGs or the cleaned files, `sizes { big: 96, ramp: [16, 20, 24, 32, 48], ref: 24 }`, one row per icon with its note — and run `node ~/.claude/skills/app-icon/bin/propose.cjs spec.json <outdir>` → `preview.html` (look at it) and `artifact.html` (publish it; a redo = the same url). `example.html` here is the approved lock-pair page as built. Two states of one icon = two rows, nothing else. The guides are solid magenta on light, yellow on dark. The 2026-08-09 hand-built page is kept as `legacy-2026-08-09-*` for the record only. Precedent: https://claude.ai/artifact/DmzGBep2pcarV98PoB8nj4
 
@@ -56,7 +56,7 @@ The artifact carries **Keep · Reject · comment** per icon, saved to the artifa
 
 - **Never writes to kol-ds-ui.** The collision check reads it, nothing more. Moving icons there is `/lobby-icon`, on the user's word only.
 - **Fits, never redraws.** Scaling, centring and stroke weight are the fit above; anything a fit cannot solve (expanded outlines, wrong drawing) is flagged for a Figma fix.
-- **Never deletes.** A replaced batch moves to `_tmp/<date>-<what>/`.
+- **Never deletes.** A replaced batch moves to `_local/retired/NNN-<what>/`.
 - Report: the folder path, the artifact link, and the count of icons that pass vs are flagged. The detail lives in `report.md` and the artifact.
 
 ## Set rules
@@ -65,7 +65,7 @@ His rules for the icon set (2026-11-20, the workshop 2026-11-21; the full text i
 
 - **The set's own drawing wins.** An incoming icon that matches one in the set is dropped, never a replacement.
 - **Base and modifier, in the workshop.** An icon is a base, or a base with a modifier. One base exists once; every turned, flipped, mirrored or badged version is made from it, never drawn again (*"ruler and ruler at 45, or pen and pen flipped share pen base"*). The bases and their live settings (shown or hidden parts, stroke, fill or both, dash, cap, corner radius, turn) are built ONLY in the Figma workshop file `iconset--kol-ds-ui` (`Lud0oSRKPTyHvT9MDVIczN`), laid out as his atlas set: `Icon/<Name>/base` and a set `Icon/<Name>` with `modifier=` variants. Code (`packages/icons/`, one flat file per icon, corners baked) and the library file (`n48kE2bJtrFjl7wxst30xH`, flat components updated in place) receive the finished icons exported from it; no composing in code. A second name for one drawing goes in `packages/icons/src/aliases.json`, never a second file. Names: base word first, then the modifier (`file-search`).
-- **Building in the iconset file: read the system first.** Before building or changing any icon, part, form or base in `iconset--kol-ds-ui`, read `docs/operations/10-figma/05-icon-forms.md` in kol-ds-ui (part › form › base › build output › category) and build exactly that way.
+- **Building in the iconset file: read the system first.** Before building or changing any icon, part, form or base in `iconset--kol-ds-ui`, read `~/.claude/skills/kol-figma/ICON-FORMS.md` and `ICONS.md` beside it (part › form › base › build output › category) and build exactly that way.
 - **Line icons are live 1.5 strokes on the 24 grid.** A solid source is redrawn or rejected, never scaled in and called fitted. A solid icon is a named solid cut (`-solid`).
 - **Variants share a base.** One name, solid is its variant: the plain name is the line drawing, `variant="solid"` draws the solid, `-solid` is only storage.
 - **A review shows the source and the fitted redraw side by side on the keylines.** Words do not stand in for it.

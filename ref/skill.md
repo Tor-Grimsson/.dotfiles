@@ -75,6 +75,7 @@ the whole system — states, where things go, the law: `ref-lobby`
 |---------------|-------------------------------------------|
 | /ref-admin    | add an entry to any ref card              |
 | /log-work     | session log (retrospective)               |
+| /arc          | sort _local into retired or trash         |
 | /playbook     | live work journal entry                   |
 | /log-work-handoff | forward-looking state, mid-arc        |
 | /log-work-milestone | close of an arc                     |

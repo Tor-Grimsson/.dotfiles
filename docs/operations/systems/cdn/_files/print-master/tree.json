@@ -1,0 +1,196 @@
+{
+  "print-tif": {
+    "01-blokk": {
+      "blokk-print-tif": {
+        "blokk-print-print-A1.tif": 412283338,
+        "blokk-print-print-A2.tif": 219645386,
+        "blokk-print-print-A3.tif": 115793518,
+        "blokk-print-print-A4.tif": 60149844
+      }
+    },
+    "02-skovia": {
+      "skovia-print-tif": {
+        "skovia-print-flat-print-A1.tif": 426006053,
+        "skovia-print-flat-print-A2.tif": 226323621,
+        "skovia-print-flat-print-A3.tif": 119140957,
+        "skovia-print-flat-print-A4.tif": 61762191
+      }
+    },
+    "03-midnight": {
+      "midnight-print-tif": {
+        "midnight-print-flat-print-A1.tif": 423732457,
+        "midnight-print-flat-print-A2.tif": 224580539,
+        "midnight-print-flat-print-A3.tif": 117914237,
+        "midnight-print-flat-print-A4.tif": 60886211
+      }
+    },
+    "04-midday": {
+      "midday-print-tif": {
+        "midday-print-print-A1.tif": 56316631,
+        "midday-print-print-A2.tif": 35807575,
+        "midday-print-print-A3.tif": 20745587,
+        "midday-print-print-A4.tif": 11468137
+      }
+    },
+    "05-fvv": {
+      "fvv-print-tif": {
+        "fvv-print-01-print-A1.tif": 69640787,
+        "fvv-print-01-print-A2.tif": 45561573,
+        "fvv-print-01-print-A3.tif": 26176469,
+        "fvv-print-01-print-A4.tif": 14292993
+      }
+    },
+    "06-weissensee": {
+      "weissensee-print-tif": {
+        "weissensee-print-print-A1.tif": 61394455,
+        "weissensee-print-print-A2.tif": 39982119,
+        "weissensee-print-print-A3.tif": 23145431,
+        "weissensee-print-print-A4.tif": 12829037
+      }
+    },
+    "07-tangents": {
+      "tangents-print-tif": {
+        "tangent-print-print-A1.tif": 424415495,
+        "tangent-print-print-A2.tif": 225749941,
+        "tangent-print-print-A3.tif": 119135115,
+        "tangent-print-print-A4.tif": 61859895
+      }
+    },
+    "08-faust": {
+      "faust-print-tif": {
+        "faust-print-print-A1.tif": 439794053,
+        "faust-print-print-A2.tif": 233019203,
+        "faust-print-print-A3.tif": 122220619,
+        "faust-print-print-A4.tif": 63179267
+      }
+    },
+    "09-timi-i": {
+      "timi-i-print-tif": {
+        "timi-i-print-print-A1.tif": 387528671,
+        "timi-i-print-print-A2.tif": 207502295,
+        "timi-i-print-print-A3.tif": 109827813,
+        "timi-i-print-print-A4.tif": 57313277
+      }
+    },
+    "10-timi-ii": {
+      "timi-ii-print-tif": {
+        "timi-ii-print-print-A1.tif": 408338943,
+        "timi-ii-print-print-A2.tif": 217691307,
+        "timi-ii-print-print-A3.tif": 114999571,
+        "timi-ii-print-print-A4.tif": 59841505
+      }
+    },
+    "11-timi-iii": {
+      "timi-iii-print-tif": {
+        "timi-iii-print-print-A1.tif": 398968143,
+        "timi-iii-print-print-A2.tif": 212697243,
+        "timi-iii-print-print-A3.tif": 112352853,
+        "timi-iii-print-print-A4.tif": 58579537
+      }
+    },
+    "12-timi-iv": {
+      "timi-iv-print-tif": {
+        "timi-iv-print-print-A1.tif": 423625097,
+        "timi-iv-print-print-A2.tif": 225886305,
+        "timi-iv-print-print-A3.tif": 119205137,
+        "timi-iv-print-print-A4.tif": 61863813
+      }
+    },
+    "13-mytar": {
+      "mytar-print-tif": {
+        "mytar-print-print-A1.tif": 430450099,
+        "mytar-print-print-A2.tif": 229863421,
+        "mytar-print-print-A3.tif": 121027787,
+        "mytar-print-print-A4.tif": 62712005
+      }
+    },
+    "14-borg": {
+      "borg-print-tif": {
+        "borg-print-print-A1.tif": 458660851,
+        "borg-print-print-A2.tif": 238545779,
+        "borg-print-print-A3.tif": 123520151,
+        "borg-print-print-A4.tif": 63115759
+      }
+    },
+    "15-traum": {
+      "traum-print-tif": {
+        "traum-print-print-A1.tif": 428755959,
+        "traum-print-print-A2.tif": 227265939,
+        "traum-print-print-A3.tif": 119159481,
+        "traum-print-print-A4.tif": 61482855
+      }
+    },
+    "16-uburoi": {
+      "uburoi-print-tif": {
+        "uburoi-print-print-A1.tif": 441163613,
+        "uburoi-print-print-A2.tif": 233424727,
+        "uburoi-print-print-A3.tif": 122360369,
+        "uburoi-print-print-A4.tif": 63193267
+      }
+    },
+    "17-skinnalon": {
+      "skinnalon-print-tif": {
+        "skinnalon-print-print-A1.tif": 476774721,
+        "skinnalon-print-print-A2.tif": 246675879,
+        "skinnalon-print-print-A3.tif": 127329951,
+        "skinnalon-print-print-A4.tif": 64877915
+      }
+    },
+    "18-hornhimna": {
+      "hornhimna-print-tif": {
+        "hornhimna-print-print-A1.tif": 431197203,
+        "hornhimna-print-print-A2.tif": 229344843,
+        "hornhimna-print-print-A3.tif": 120317727,
+        "hornhimna-print-print-A4.tif": 62012243
+      }
+    },
+    "19-himnuhorn": {
+      "himnuhorn-print-tif": {
+        "himnuhorn-print-print-A1.tif": 432295881,
+        "himnuhorn-print-print-A2.tif": 229617321,
+        "himnuhorn-print-print-A3.tif": 120416431,
+        "himnuhorn-print-print-A4.tif": 61995099
+      }
+    },
+    "20-himbrak": {
+      "himbrak-print-tif": {
+        "himbrak-print-print-A1.tif": 422766947,
+        "himbrak-print-print-A2.tif": 224516273,
+        "himbrak-print-print-A3.tif": 118016093,
+        "himbrak-print-print-A4.tif": 60901723
+      }
+    },
+    "21-trolla": {
+      "trolla-print-tif": {
+        "trolla-print-print-A1.tif": 431853600,
+        "trolla-print-print-A2.tif": 227926594,
+        "trolla-print-print-A3.tif": 119009464,
+        "trolla-print-print-A4.tif": 61233034
+      }
+    },
+    "22-myrkvi": {
+      "myrkvi-print-tif": {
+        "myrkvi-print-print-A1.tif": 406496907,
+        "myrkvi-print-print-A2.tif": 216913523,
+        "myrkvi-print-print-A3.tif": 114617173,
+        "myrkvi-print-print-A4.tif": 59748021
+      }
+    },
+    "23-frank": {
+      "frank-print-tif": {
+        "frank-print-print-A1.tif": 403742511,
+        "frank-print-print-A2.tif": 215234893,
+        "frank-print-print-A3.tif": 113859671,
+        "frank-print-print-A4.tif": 59334349
+      }
+    },
+    "24-launrad": {
+      "launrad-print-tif": {
+        "launrad-print-print-A1.tif": 417366755,
+        "launrad-print-print-A2.tif": 224948867,
+        "launrad-print-print-A3.tif": 118582521,
+        "launrad-print-print-A4.tif": 61554391
+      }
+    }
+  }
+}

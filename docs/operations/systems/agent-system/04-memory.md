@@ -24,7 +24,7 @@ The one module already extracted and shipped: **memory-glass** (public template)
   lens          kol-glass memory/            all tiers, one grep-able surface
 ```
 
-**Global tier retired 2026-10-17.** The redirect symlinks were never made, so `claude/memory/` never loaded. Its live rules now sit in `claude/CLAUDE.md`, and the files are in `_tmp/2026-10-15-global-memory/`.
+**Global tier retired 2026-10-17.** The redirect symlinks were never made, so `claude/memory/` never loaded. Its live rules now sit in `claude/CLAUDE.md`, and the files are in `_local/trash/007-global-memory/` (trashed 2026-12-03).
 
 ## What the other modules assume of memory
 

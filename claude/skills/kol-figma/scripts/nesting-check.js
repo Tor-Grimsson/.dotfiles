@@ -10,13 +10,15 @@
 
 const PAGE_ID = 'REPLACE';
 const ROOT_IDS = []; // empty = the whole page
-const MASTER_PAGES = ['29:2', '309:88', '1103:28123', '1103:28124', '1103:28125', '1218:87']; // Iconset · Atoms · Molecules · Organisms · Modules · Utilities
+const MASTER_PAGES = ['29:2', '309:88', '1103:28123', '1103:28124', '1103:28125', '1218:87', '2144:9849']; // Iconset, Atoms, Molecules, Organisms, Modules, Utilities, Styleguide
 const CAP = 200;
 
 // 1. every master: name → [ids] (a set, or a component that is not a variant); icon names kept apart
 const masters = new Map();
 const iconNames = new Set();
-for (const pid of MASTER_PAGES) {
+// plus any page named `↳ Components` in this file: a consumer file's masters live there, and ids differ per file (2026-12-03)
+const masterPages = [...new Set([...MASTER_PAGES, ...figma.root.children.filter((p) => /↳[\s\u3000]*Components$/.test(p.name)).map((p) => p.id)])];
+for (const pid of masterPages) {
   const p = await figma.getNodeByIdAsync(pid);
   if (!p) continue;
   await p.loadAsync();
@@ -54,7 +56,8 @@ async function walk(n) {
       const mc = await n.getMainComponentAsync();
       const key = mc && (mc.parent && mc.parent.type === 'COMPONENT_SET' ? mc.parent.id : mc.id);
       const base = masters.has(n.name) ? n.name : n.name.split('/')[0].trim();
-      ok = !!mc && (ids.includes(mc.id) || ids.includes(key) || (iconNames.has(base) && loaderIds.includes(key)) || siblingIds(base).includes(key));
+      // a remote main (library-util `Swatch`, `Header`…) is another library's component by key, never a fake of a local name
+      ok = !!mc && (mc.remote || ids.includes(mc.id) || ids.includes(key) || (iconNames.has(base) && loaderIds.includes(key)) || siblingIds(base).includes(key));
     }
     if (ok) out.passed++;
     else {

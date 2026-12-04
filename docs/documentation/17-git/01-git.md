@@ -196,7 +196,7 @@ If you write commit messages as `feat:`, `fix:`, `chore:`, `feat!:` / `BREAKING 
 ```gitignore
 node_modules/      # a directory anywhere
 *.log              # by extension
-_tmp/              # scratch dirs
+_local/            # retired, tmp, screenshots, trash
 build/             # generated output
 .env               # secrets — never commit
 !keep.log          # negate: DON'T ignore this one
@@ -210,7 +210,7 @@ git rm -r --cached <dir>      # untrack a directory
 git check-ignore -v <path>    # debug: which rule ignores this?
 ```
 
-Then commit the removal. Reflex: **new `_tmp/`? add the ignore line in the same breath** before writing into it.
+Then commit the removal. Reflex: **new `_local/`? add the ignore line in the same breath** before writing into it.
 
 ## The commands that lose work — handle with care
 

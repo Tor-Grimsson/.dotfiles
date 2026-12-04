@@ -26,7 +26,7 @@ Anything that spans repos, machines or services lives in **[[operations/systems/
 |---|---------|----------------|
 | 01 | [[operations/01-dotfiles/INDEX|How this repo works]] | The dotfiles repo itself — the two-machine symlink model, and how `bootstrap-cli.sh`/`bootstrap.sh` + `brewfile-cli`/`brewfile-gui` provision a machine (CLI-only for a foreign/SSH box, full for a daily driver). |
 | 04 | [[operations/04-remote-machine/INDEX|Remote machine]] | Working over SSH once a box is provisioned — `~/.ssh/config` power features (auto-attach tmux, ControlMaster, ProxyJump, agent forwarding) and alternative tools (mosh/autossh/et/sshrc/sshfs), then the dev workflow on top. |
-| 06 | [[operations/06-explorations|explorations]] | Design surveys for things not yet built — the bookmark-sidebar / TUI-plugin exploration (OSC-8 links, yazi bookmark plugins, AeroSpace-window vs tmux-pane); logged so the option survey isn't lost. |
+| 06 | [[operations/06-explorations/INDEX|explorations]] | Design surveys for things not yet built — the bookmark-sidebar / TUI-plugin exploration (OSC-8 links, yazi bookmark plugins, AeroSpace-window vs tmux-pane); logged so the option survey isn't lost. |
 | 07 | [[operations/07-ponytail-fork/INDEX|Ponytail fork]] | The ponytail plugin (4.8.1) evaluated for forking — full inventory from disk, the two-hook mode mechanics, the keep/cut/rename fork plan, and the MIT provenance that makes it clean. |
 | 08 | [[operations/08-research/INDEX\|Research]] | Tool **surveys** — what exists, what each actually does, and the install command, for tools considered but not installed. 06 explores things to *build*; 08 surveys things to *install*. |
 

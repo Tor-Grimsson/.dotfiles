@@ -15,6 +15,7 @@ tags:
   - domain/ai/llm
 related:
   - "[[06-claude|the Grim persona]]"
+  - "[[09-local-folder|the _local folder]]"
   - "[[07-output-formats|output formats]]"
   - "[[INDEX|claude & agents]]"
   - "[[01-agent-context-protocol|agent-context protocol]]"
@@ -37,7 +38,7 @@ related:
 | Debugging | isolate the broken path before fixing; profile before guessing |
 | Running things | no reflexive build/dev; **never run git unless asked** |
 | Session logs | never log unprompted; terse |
-| Repo hygiene | no artifacts at repo root; gitignore `_tmp/` |
+| Repo hygiene | no artifacts at repo root; gitignore `_local/` (retired, tmp, screenshots, trash); layout and sort in [[09-local-folder\|09]], run with `/arc` |
 | Docs in kol-system projects | conform to `docs/_framework/` (frontmatter, archetypes, wikilinks) |
 
 ## Changes

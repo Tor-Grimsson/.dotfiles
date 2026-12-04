@@ -80,6 +80,7 @@ related:
 | studio app · résumé · business · dashboard | kol-studio | — | `--kol-studio` |
 | Atlas workspace · pages · engine · quote | kol-atlas | — | `--kol-atlas` |
 | estate planning · structure · repo map | kol-hq | — | `--kol-hq` |
+| typefaces · proofs · foundry tools | kol-foundry | — | `--kol-foundry` |
 
 ## Commands
 

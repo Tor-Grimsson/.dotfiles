@@ -147,6 +147,8 @@ List-form, hierarchical, **2 levels typical / 3 max**. Reuse existing leaves. Ad
 
 At any level you have: `INDEX.md` (**always — always a router**) + `_assets/`/`_files/` (when needed) + **either subfolders OR loose content files — never both.** (Finder/Obsidian sort folders before files; mixing breaks numeric order visually.)
 
+- **`docs/documentation/` and `docs/operations/` hold only `NN-<topic>/` folders plus `INDEX.md`. Never a loose doc**, not even one. A single doc there still gets its own topic folder (`INDEX.md` + `01-<thing>.md`); the "skip the folder" allowance below applies inside a topic folder, never at these two roots (ruled 2026-12-03).
+
 - **An INDEX is never the content** — a one-doc folder is `INDEX.md` (router) + `01-<thing>.md` (the doc). If that feels like ceremony, skip the folder and put the doc in the parent as a numbered file.
 - **An INDEX explains the other files in its folder — that is its whole job.** Always `type: index`, always routes, never carries content. No "when it adds signal" test and no single-doc exception: the conditional is what let content into routers (ruled 2026-08-15). An INDEX past a screen is content wearing a router's name.
 
@@ -186,7 +188,7 @@ ISO `YYYY-MM-DD`. No timestamps, no timezones. One date field required (`updated
 ## Non-negotiables
 
 1. **Closed tag set** — fit an existing namespace before inventing; a genuinely new top-level means editing the taxonomy first.
-2. **Subfolders XOR loose files** at every level.
+2. **Subfolders XOR loose files** at every level, and **folders only** directly under `docs/documentation/` and `docs/operations/`.
 3. **INDEX is a position, not a default** — add only where a child listing isn't enough.
 4. **Explicit wikilinks always.** Run the maintenance pass after any bulk move.
 5. For exact starting shapes, copy the nearest type from `claude/packages/kol-docs/kol-docs-md/_example/` — but the rules above are sufficient to author/normalise without it.

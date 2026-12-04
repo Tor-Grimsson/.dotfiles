@@ -35,6 +35,7 @@ docs/
 **The split (load-bearing):**
 - `documentation/` = what the repo *is about*, in numbered sections.
 - **Repo machinery** (release pipeline, CI, tooling) is *not* design/subject content → its own **sibling** folder in `docs/` (`operations/`, etc.), never a numbered section inside `documentation/`.
+- **Both `documentation/` and `operations/` hold only `NN-<topic>/` folders plus `INDEX.md`**, never a loose doc.
 - `.kol/` = agent context + docs-framework machinery, outside the Obsidian vault entirely.
 
 ## Non-negotiables (repo layer)

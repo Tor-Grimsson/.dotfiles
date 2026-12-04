@@ -12,12 +12,12 @@ tags:
 related:
   - "[[02-tmux|tmux]]"
   - "[[02-tmux-dashboards|tmux dashboards]]"
-  - "[[06-explorations|bookmark sidebar exploration]]"
+  - "[[operations/06-explorations/01-bookmark-sidebar|bookmark sidebar exploration]]"
 ---
 
 # Bookmarks
 
-A minimal bookmark system: one plain-text list of favourite **paths and URLs**, reached from three tmux keybinds. No database, no plugin — a file plus three small scripts. This is the on-demand-popup first cut of the [[06-explorations|bookmark sidebar exploration]] (the persistent sidebar, worktree entries, and clickable OSC-8 links are still unbuilt).
+A minimal bookmark system: one plain-text list of favourite **paths and URLs**, reached from three tmux keybinds. No database, no plugin — a file plus three small scripts. This is the on-demand-popup first cut of the [[operations/06-explorations/01-bookmark-sidebar|bookmark sidebar exploration]] (the persistent sidebar, worktree entries, and clickable OSC-8 links are still unbuilt).
 
 ## 0. The pieces
 

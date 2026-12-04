@@ -2,6 +2,7 @@
 bin/tor-jackett
 brewfile-mirror.txt
 _tmp/
+_local/
 **/node_modules/
 docs/.obsidian/
 

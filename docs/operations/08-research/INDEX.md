@@ -9,7 +9,7 @@ tags:
   - domain/tooling
 related:
   - "[[operations/INDEX|operations/]]"
-  - "[[operations/06-explorations|explorations]]"
+  - "[[operations/06-explorations/INDEX|explorations]]"
   - "[[documentation/INDEX|tooling catalog]]"
 ---
 
@@ -17,7 +17,7 @@ related:
 
 Tool **surveys** — the field as it stands when a question came up, with install commands kept ready. Nothing here is installed; the moment something is, it earns a `reference` doc under [[documentation/INDEX|documentation/]] and this entry becomes history.
 
-The sibling shelf [[operations/06-explorations|06-explorations]] holds *design* explorations (things to maybe build). This one holds *tool* surveys (things to maybe install).
+The sibling shelf [[operations/06-explorations/INDEX|06-explorations]] holds *design* explorations (things to maybe build). This one holds *tool* surveys (things to maybe install).
 
 | # | Survey | Covers |
 |---|---|---|
